@@ -1,0 +1,6 @@
+{
+  "name": "InflameCop",
+  "description": "An anti-inflammatory food analyzer and chronic inflammation checker based on functional medicine.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
