@@ -298,25 +298,25 @@ Instead of embedding every diagnostic capability into a single prompt, a **Coord
 
 ```text
 ┌──────────────────────────────────────────────────────────────┐
-│ 1. User Input                                                 │
+│ 1. User Input                                                │
 │    Meal Image + User Context + Health Tags                   │
 └──────────────────────────────────────────────────────────────┘
                            │
                            ▼
 ┌──────────────────────────────────────────────────────────────┐
-│ 2. Coordinator Agent                                          │
+│ 2. Coordinator Agent                                         │
 │    Context Routing & Dynamic Skill Selection                 │
 └──────────────────────────────────────────────────────────────┘
                            │
                            ▼
 ┌──────────────────────────────────────────────────────────────┐
-│ 3. Progressive Disclosure                                     │
+│ 3. Progressive Disclosure                                    │
 │    Load Only Required SKILL.md Files                         │
 └──────────────────────────────────────────────────────────────┘
                            │
                            ▼
 ┌──────────────────────────────────────────────────────────────┐
-│ 4. Gemini 2.5 Flash                                           │
+│ 4. Gemini 2.5 Flash                                          │
 │    Multi-Skill Clinical Reasoning                            │
 └──────────────────────────────────────────────────────────────┘
                            │
@@ -330,7 +330,7 @@ Instead of embedding every diagnostic capability into a single prompt, a **Coord
                            │
                            ▼
 ┌──────────────────────────────────────────────────────────────┐
-│ 6. Responsible AI Guardrails                                  │
+│ 6. Responsible AI Guardrails                                 │
 │    • Non-food Detection                                      │
 │    • Calorie Leakage Prevention                              │
 │    • Structured Clinical Validation                          │
@@ -370,7 +370,58 @@ Instead of embedding every diagnostic capability into a single prompt, a **Coord
 
 **Security Features Flow Chart** <br>
 
-<img width="431" height="563" alt="image" src="https://github.com/user-attachments/assets/92523018-834e-4795-8cb5-035c6cdea80c" />
+```text
+
+📸 User Upload Input
+(Image + User Context + Health Tags)
+          │
+          ▼
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 🛡️ 1. Active Input Guard: Edible Food Validation                             │
+│ ──────────────────────────────────────────────────────────────────────────── │
+│ Layer: Active Defense                                                        │
+│                                                                              │
+│ ✓ Strictly filters out non-food images.                                      │
+└──────────────────────────────────────────────────────────────────────────────┘
+                                │
+                                │ ✅ Validated
+                                ▼
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 🧹 2. Payload Sanitization: SVG/XML Vector Guard                             │
+│ ──────────────────────────────────────────────────────────────────────────── │
+│ Layer: Egress & Sandboxing                                                   │
+│                                                                              │
+│ ✓ Replaces risky vectors with a 1×1 safe PNG.                                │
+└──────────────────────────────────────────────────────────────────────────────┘
+                                │
+                                │ ✅ Sanitized
+                                ▼
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ ⚡ 3. Resilient Model Fallback Pool & Low-Latency Matrix                      │
+│ ──────────────────────────────────────────────────────────────────────────── │
+│ Layer: App Runtime & Observability                                           │
+│                                                                              │
+│ ✓ Automatic failover across 5 Gemini models.                                 │
+└──────────────────────────────────────────────────────────────────────────────┘
+                                │
+                                │ 🧠 Structured Inference
+                                ▼
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 📋 4. Structured Response Schema (Type Safety)                               │
+│ ──────────────────────────────────────────────────────────────────────────── │
+│ Layer: Data & Model Integrity                                                │
+│                                                                              │
+│ ✓ Strict JSON Schema defines boundary outputs.                               │
+└──────────────────────────────────────────────────────────────────────────────┘
+                                │
+                                ▼
+
+🔒 Safe Clinical Report
+```
 
 <br>
 
