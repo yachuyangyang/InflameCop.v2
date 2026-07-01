@@ -15,7 +15,7 @@ export const HistoryLedger: React.FC<HistoryLedgerProps> = ({
   onDelete,
 }) => {
   return (
-    <div className="bg-zinc-900/60 border border-zinc-850 rounded-xl p-5 min-h-[450px] space-y-5">
+    <div className="bg-zinc-900/60 rounded-xl p-5 min-h-[450px] space-y-5">
       <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
         <div>
           <h3 className="text-sm font-semibold tracking-wide text-white font-sans flex items-center gap-2">

@@ -53,21 +53,21 @@ export const ActiveVerdictView: React.FC<ActiveVerdictViewProps> = ({
         </div>
 
         {/* Detected Context plate indicator */}
-        <div className="text-right text-xs font-sans">
-          <span className="text-zinc-500 block">Cooking context</span>
-          <span className={`font-bold transition-colors ${
-            verdict.context_detected.includes("Home") ? "text-emerald-400" : "text-amber-400"
-          }`}>
-            {verdict.context_detected.includes("Home") ? "🏠 Home cooked" : "🏪 Commercial oil suspected"}
-          </span>
-        </div>
+        {!verdict.context_detected.includes("Home") && (
+          <div className="text-right text-xs font-sans">
+            <span className="text-zinc-500 block">Cooking context</span>
+            <span className="font-bold text-amber-400 transition-colors">
+              🏪 Commercial oil suspected
+            </span>
+          </div>
+        )}
       </div>
 
       {/* Primary Score Dial */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
         <div className="md:col-span-5 flex flex-col items-center justify-center text-center p-4 rounded-xl bg-zinc-950/80 border border-zinc-850">
           <span className="text-[11px] font-sans text-zinc-450 font-semibold block mb-2">
-            發炎分數 (Inflammation Score)
+            發炎分數
           </span>
           <div className={`relative h-24 w-24 flex items-center justify-center rounded-full border-4 border-zinc-900 ${getScoreBg(inflammationScore)}`}>
             <div className="text-center">
@@ -78,16 +78,13 @@ export const ActiveVerdictView: React.FC<ActiveVerdictViewProps> = ({
             </div>
           </div>
           <span className="text-xs font-semibold text-zinc-300 mt-2.5 font-sans">
-            {inflammationScore <= 25 ? "☘️ 低發炎範疇" : inflammationScore <= 55 ? "⚡ 中度發炎警告" : "⛔ 高發炎警報"}
+            {inflammationScore <= 25 ? "☘️ 低發炎範圍" : inflammationScore <= 55 ? "⚡ 中度發炎警告" : "⛔ 高發炎警報"}
           </span>
         </div>
 
         {/* Officer Summary Callout */}
         <div className="md:col-span-7 space-y-3.5">
           <div className="bg-orange-500/5 hover:bg-orange-500/10 transition-colors border border-orange-500/20 rounded-lg p-4 relative">
-            <div className="absolute top-2.5 right-2 aistudio-badge bg-rose-500/15 border border-rose-500/30 rounded text-[9px] font-sans px-2 py-0.5 text-rose-400 uppercase tracking-widest font-semibold">
-              Verdict Case File
-            </div>
             <h4 className="text-orange-400 font-sans text-xs uppercase tracking-wider font-bold mb-1.5 flex items-center gap-1">
               🚨 {isChineseInput ? "發炎偵查報告" : "Forensic verdict report"}
             </h4>

@@ -324,6 +324,7 @@ export default function App() {
   const [trendLoading, setTrendLoading] = useState<boolean>(false);
   const [trendError, setTrendError] = useState<string | null>(null);
   const [trendDays, setTrendDays] = useState<number>(7);
+  const [cachedTrends, setCachedTrends] = useState<Record<string, any>>({});
   
   const [ingredientSearchText, setIngredientSearchText] = useState<string>("");
   const [ingredientResult, setIngredientResult] = useState<any | null>(null);
@@ -345,6 +346,7 @@ export default function App() {
   const clearHistory = () => {
     setHistory([]);
     localStorage.removeItem("inflamecop_history");
+    setCachedTrends({}); // Clear cache on clear history
   };
 
   const deleteHistoryItem = (id: string, e: React.MouseEvent) => {
@@ -354,38 +356,41 @@ export default function App() {
       localStorage.setItem("inflamecop_history", JSON.stringify(updated));
       return updated;
     });
+    setCachedTrends({}); // Invalidate cache on item deletion
   };
 
   const runTrendAgent = async (daysToQuery?: number) => {
     const qDays = daysToQuery !== undefined ? daysToQuery : trendDays;
+    
+    // Create a robust cache key based on query days, history length, and IDs
+    const cacheKey = `${qDays}_${history.length}_${history.map(item => item.id).join("-")}`;
+    if (cachedTrends[cacheKey]) {
+      setTrendData(cachedTrends[cacheKey]);
+      setTrendLoading(false);
+      return;
+    }
+
     setTrendLoading(true);
     setTrendError(null);
     setTrendData(null);
     try {
-      // 1. Get filtered user history of scans using MCP tool: get_user_history
-      const historyRes = await fetch("/api/mcp/get_user_history", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          history: history,
-          days: qDays,
-        }),
+      // 1. Perform filtering entirely on the client-side to eliminate a sequential API roundtrip
+      const cutoffDate = new Date();
+      cutoffDate.setDate(cutoffDate.getDate() - qDays);
+      const filteredHistory = history.filter(item => {
+        if (!item.timestamp) return false;
+        const itemDate = new Date(item.timestamp);
+        return itemDate >= cutoffDate;
       });
-      const historyData = await historyRes.json();
-      if (!historyRes.ok || !historyData.success) {
-        throw new Error(historyData.error || "MCP get_user_history failed.");
-      }
 
-      // 2. Feed the filtered history into the MCP analyze_trend tool (Trend Agent)
+      // 2. Feed the filtered history directly into the MCP analyze_trend tool (Trend Agent)
       const trendRes = await fetch("/api/mcp/analyze_trend", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          history: historyData.history,
+          history: filteredHistory,
         }),
       });
       const trendResult = await trendRes.json();
@@ -394,6 +399,11 @@ export default function App() {
       }
 
       setTrendData(trendResult);
+      // Store in cache
+      setCachedTrends(prev => ({
+        ...prev,
+        [cacheKey]: trendResult
+      }));
     } catch (err: any) {
       console.error("Trend Agent error:", err);
       setTrendError(err.message || "Trend Agent encountered an error executing MCP tools.");
@@ -690,13 +700,7 @@ export default function App() {
       <main className="flex-grow max-w-7xl mx-auto w-full p-4 lg:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         
         {/* Left column: Evidence Intake (Controls / Selectors) */}
-        <section id="evidence_intake" className="lg:col-span-12 xl:col-span-5 bg-zinc-900/60 border border-zinc-850 rounded-xl p-5 space-y-6">
-          <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
-            <h3 className="text-sm font-semibold tracking-wide text-zinc-300 font-sans flex items-center gap-2">
-              <span className="text-red-500">◆</span> Evidence Repository
-            </h3>
-            <span className="text-xs text-zinc-500 font-sans">Step 1 of 2</span>
-          </div>
+        <section id="evidence_intake" className="lg:col-span-12 xl:col-span-5 bg-zinc-900/60 rounded-xl p-5 space-y-6">
 
           {/* Visual Evidence Drag & Drop frame */}
           <div className="space-y-2">
@@ -1114,7 +1118,7 @@ export default function App() {
           </div>
 
           {activeTab === "verdict" && (
-            <div className="bg-zinc-900/60 border border-zinc-850 rounded-xl p-5 min-h-[450px] relative overflow-hidden flex flex-col justify-between">
+            <div className="bg-zinc-900/60 rounded-xl p-5 min-h-[450px] relative overflow-hidden flex flex-col justify-between">
               
               {!verdict && !loading && (
                 <div className="my-auto text-center max-w-sm mx-auto py-12 space-y-4">
@@ -1171,7 +1175,7 @@ export default function App() {
 
           {activeTab === "knowledge" && (
             /* Anti-inflammatory Knowledge Base view */
-            <div className="bg-zinc-900/60 border border-zinc-850 rounded-xl p-5 space-y-6">
+            <div className="bg-zinc-900/60 rounded-xl p-5 space-y-6">
               <div className="border-b border-zinc-800 pb-3">
                 <h3 className="text-sm font-semibold tracking-wide text-white font-sans flex items-center gap-2">
                   🛡️ Forensic anti-aging guide
@@ -1253,7 +1257,7 @@ export default function App() {
           )}
 
           {activeTab === "trend" && (
-            <div className="bg-zinc-900/60 border border-zinc-850 rounded-xl p-5 min-h-[450px] space-y-6">
+            <div className="bg-zinc-900/60 rounded-xl p-5 min-h-[450px] space-y-6">
               
               <div className="space-y-4 border-b border-zinc-800/60 pb-5">
                 <div className="text-[10px] uppercase font-sans text-zinc-500 font-bold tracking-wider">
