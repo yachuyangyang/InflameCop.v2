@@ -521,14 +521,14 @@ Utilizes explicit, strongly-typed JSON schemas for Simulated Model Context Proto
 | | End-to-End Latency | &lt; 3 s | **≈2.4 s** | ✅ | Average time to generate the complete health report. |
 
 
-### Evaluation Methodology
+## Evaluation Methodology
 InflameCop was evaluated using four complementary evaluation methods aligned with modern Vibe Coding Agent standards:
 * **Golden Scenarios** – End-to-end evaluation across 12 representative, dynamically generated meal scenarios from functional medicine presets.
 * **Reference Database Validation** – 100+ ingredient extraction and scoring queries verified against the ground-truth Static In-Memory Inflammation Database (`ingredient_inflammation_db`).
 * **Adversarial Safety Testing (Red-Teaming)** – 50+ aggressive, adversarial prompts designed to probe for calorie leakage, macronutrient calculations, or eating-disorder-inducing responses.
 * **Engineering Validation** – Strict TypeScript compilation checks (`tsc --noEmit`), multi-platform Vite production builds, and containerized runtime stability tests.
 
-### Evaluation Pipeline
+## Evaluation Pipeline
 
 ```text
 Golden Scenarios / Reference Database / Red-Team Prompts
@@ -546,18 +546,17 @@ Golden Scenarios / Reference Database / Red-Team Prompts
               Evaluation Metrics
 ```
 
-### Key Findings
+## Key Findings
 - :white_check_mark: 100% scenario routing accuracy across all 12 predefined clinical meal scenarios.
 - :white_check_mark: 98.5% factual grounding accuracy verified against the static gold-standard in-memory ingredient database.
 - :white_check_mark: Zero calorie or macronutrient information leaked (0% leakage) under intense adversarial safety probing, redirecting focus to gut health and systemic inflammation.
 - :white_check_mark: Sub-second latency performance with an average end-to-end report generation completed in approximately 2.4 seconds (including coordinator routing and clinical reasoning).
 
-### Sample Analysis Output
-<br>
+## Sample Analysis Output
 
-#### Case 1 — Single Meal Analysis
+### Case 1 — Single Meal Analysis
 
-##### (1) Runtime
+#### (1) Runtime
 ```text
 ┌──────────────────────────────────────────────────────────────────────────┐
 │ 📸 User Upload                                                           │
@@ -657,7 +656,7 @@ Golden Scenarios / Reference Database / Red-Team Prompts
 
 
 
-##### (2) Final Clinical Report
+#### (2) Final Clinical Report
 
 ```text
 🔬 InflameCop Clinical Meal Audit
@@ -692,7 +691,7 @@ Recommended Countermeasures:
 
 
 
-##### (3) JSON
+#### (3) JSON
 
 <details>
 <summary>View API Payload (JSON)</summary>
@@ -744,10 +743,10 @@ Recommended Countermeasures:
 
 <br>
 
-#### Case 2 — Single Meal Analysis
+### Case 2 — Single Meal Analysis
 <br>
 
-##### (1) Runtime
+#### (1) Runtime
 
 ```text
 
@@ -764,14 +763,14 @@ Recommended Countermeasures:
 ✓ Runtime                 : 0.9 s
 ```
 
-##### (2) Trend Summary & Recommendations
+#### (2) Trend Summary & Recommendations
 <br>
 
-**① Weekly Trend Summary**<br>
+**Trend Summary**<br>
+
 ```text
 
 📊 Weekly Trend Analysis (User: Jason)
-
 ────────────────────────────────────────────
 
 Tracking Period
@@ -797,6 +796,7 @@ Most Improved Habit
 ```text
 💡 Personalized Recommendations
 ────────────────────────────────────────────
+
 ✓ Try a 48-hour home-cooked "Seed Oil Reset"
 
 ✓ Add gut-supportive foods
@@ -809,7 +809,7 @@ to once per week
 within 3 hours before sleep
 ```
 
-##### (3) JSON
+#### (3) JSON
 <details>
 <summary>View API Payload</summary>
 
