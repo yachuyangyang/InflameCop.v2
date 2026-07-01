@@ -52,7 +52,7 @@ Instead of focusing on calories or macronutrients, InflameCop applies evidence-b
 
 ---
 # 4. Architecture
-## Agents/Skills Architecture
+## Agent and Agent Skills Architecture
 
 ```mermaid
 flowchart TD
