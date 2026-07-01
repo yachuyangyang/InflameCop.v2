@@ -158,35 +158,35 @@ InflameCop implements a production-grade Agent Skills architecture designed to m
 
 🧱 Group A: Core Defense & Environmental Parsing
 - **Skill 1 (Image Content Guard)**: Filters out non-food images at the gateway. 
-  * Path: [`/skills/skill-01-image-guard/SKILL.md`](/skills/skill-01-image-guard/SKILL.md)
+  * Source: [`/skills/skill-01-image-guard/SKILL.md`](/skills/skill-01-image-guard/SKILL.md)
 - **Skill 2 (Cook Classifier)**: Detects plating cues to differentiate home-cooked meals from restaurant preparations.
-  * Path: [`/skills/skill-02-cook-classifier/SKILL.md`](/skills/skill-02-cook-classifier/SKILL.md)
+  * Source: [`/skills/skill-02-cook-classifier/SKILL.md`](/skills/skill-02-cook-classifier/SKILL.md)
 - **Skill 3 (Witty Cop-Verdict Engine)**: Generates a witty police verdict with exactly one action item.
-  * Path: [`/skills/skill-03-cop-verdict/SKILL.md`](/skills/skill-03-cop-verdict/SKILL.md)
+  * Source: [`/skills/skill-03-cop-verdict/SKILL.md`](/skills/skill-03-cop-verdict/SKILL.md)
 
 🧪 Group B: Nutrition & Biochemical Toxicology
 - **Skill 4 (Micronutrient Estimator)**: Quantifies key cellular-defense vitamins and polyphenols.
-  * Path: [`/skills/skill-04-micronutrient-estimator/SKILL.md`](/skills/skill-04-micronutrient-estimator/SKILL.md)
+  * Source: [`/skills/skill-04-micronutrient-estimator/SKILL.md`](/skills/skill-04-micronutrient-estimator/SKILL.md)
 - **Skill 5 (AGEs Detector)**: Maps glycotoxin accumulation based on cooking temperatures.
-  * Path: [`/skills/skill-05-age-detector/SKILL.md`](/skills/skill-05-age-detector/SKILL.md)
+  * Source: [`/skills/skill-05-age-detector/SKILL.md`](/skills/skill-05-age-detector/SKILL.md)
 - **Skill 6 (Seed Oil Hazard Analyst)**: Exposes unstable commercial seed oils and lipid peroxidation risk.
-  * Path: [`/skills/skill-06-seed-oil-analyst/SKILL.md`](/skills/skill-06-seed-oil-analyst/SKILL.md)
+  * Source: [`/skills/skill-06-seed-oil-analyst/SKILL.md`](/skills/skill-06-seed-oil-analyst/SKILL.md)
 
 🧘 Group C: Physiological & Biometric Alignment
 - **Skill 7 (Gut Mucosal Shield)**: Evaluates traditional gut-healing "neba-neba" mucilaginous foods.
-  * Path: [`/skills/skill-07-gut-mucosal-shield/SKILL.md`](/skills/skill-07-gut-mucosal-shield/SKILL.md)
+  * Source: [`/skills/skill-07-gut-mucosal-shield/SKILL.md`](/skills/skill-07-gut-mucosal-shield/SKILL.md)
 - **Skill 8 (User Traits Contextualizer)**: Cross-references food chemistry with user environmental sensitivities (e.g. histamines).
-  * Path: [`/skills/skill-08-user-traits-contextualizer/SKILL.md`](/skills/skill-08-user-traits-contextualizer/SKILL.md)
+  * Source: [`/skills/skill-08-user-traits-contextualizer/SKILL.md`](/skills/skill-08-user-traits-contextualizer/SKILL.md)
 - **Skill 9 (Biometric Overlay Adjuster)**: Adapts cellular inflammation scores to active body state (e.g. sleep debt).
-  * Path: [`/skills/skill-09-biometric-overlay-adjuster/SKILL.md`](/skills/skill-09-biometric-overlay-adjuster/SKILL.md)
+  * Source: [`/skills/skill-09-biometric-overlay-adjuster/SKILL.md`](/skills/skill-09-biometric-overlay-adjuster/SKILL.md)
 
 📈 Group D: Long-Term Trend & Clinical Synthesis
 - **Skill 10 (DII Engine)**: Executes a deterministic peer-reviewed Dietary Inflammatory Index calculation.
-  * Path: [`/skills/skill-10-dii-engine/SKILL.md`](/skills/skill-10-dii-engine/SKILL.md)
+  * Source: [`/skills/skill-10-dii-engine/SKILL.md`](/skills/skill-10-dii-engine/SKILL.md)
 - **Skill 11 (Historic Trend Analyzer)**: Retrieves longitudinal logs to calculate a rolling 7-day DII average.
-  * Path: [`/skills/skill-11-historic-trend-analyzer/SKILL.md`](/skills/skill-11-historic-trend-analyzer/SKILL.md)
+  * Source: [`/skills/skill-11-historic-trend-analyzer/SKILL.md`](/skills/skill-11-historic-trend-analyzer/SKILL.md)
 - **Skill 12 (Clinical Narrative Synthesizer)**: Consolidates outputs into an authoritative clinical report with medical citations.
-  * Path: [`/skills/skill-12-clinical-narrative-synthesizer/SKILL.md`](/skills/skill-12-clinical-narrative-synthesizer/SKILL.md)
+  * Source: [`/skills/skill-12-clinical-narrative-synthesizer/SKILL.md`](/skills/skill-12-clinical-narrative-synthesizer/SKILL.md)
 
 <br>
 
