@@ -554,8 +554,9 @@ Golden Scenarios / Reference Database / Red-Team Prompts
 
 ### Sample Analysis Output
 
+#### Case 1 — Single Meal Analysis
 
-### 1. Runtime Trace
+##### 1. Runtime
 ```text
 ┌──────────────────────────────────────────────────────────────────────────┐
 │ 📸 User Upload                                                           │
@@ -655,7 +656,7 @@ Golden Scenarios / Reference Database / Red-Team Prompts
 
 
 
-### 2. Final Clinical Report
+##### 2. Final Clinical Report
 
 ```text
 🔬 InflameCop Clinical Meal Audit
@@ -690,7 +691,7 @@ Recommended Countermeasures:
 
 
 
-### 3. API Payload
+##### 3. JSON
 
 <details>
 <summary>View API Payload (JSON)</summary>
@@ -737,6 +738,104 @@ Recommended Countermeasures:
   ]
 }
 ```
+
+</details>
+
+#### Case 2 — Single Meal Analysis
+
+##### 1. Runtime
+
+```text
+
+⚙️ Trend Analysis Runtime
+
+✓ Historical Meals Loaded : 12
+
+✓ Active Skills           : 2 / 12
+   • Skill 11 Historic Trend Analyzer
+   • Skill 12 Clinical Narrative Synthesizer
+
+✓ Time Window             : 7 Days
+
+✓ Runtime                 : 0.9 s
+```
+
+##### 2. Trend Dashboard + Recommendations
+**① Weekly Trend Summary**<br>
+```text
+
+📊 Weekly Trend Analysis (User: Jason)
+
+────────────────────────────────────────────
+
+Tracking Period
+7 Days (12 Meals)
+
+Average Inflammation Score
+🟡 42 / 100
+
+Weekly Trend
+📉 Improving (+12 vs. previous week)
+
+Top Risk Factors
+🥇 Commercial Deep Frying (64%)
+🥈 Oxidized Seed Oils
+🥉 Refined Carbohydrates
+
+Most Improved Habit
+🟢 Increased home-cooked meals
+```
+<br>
+
+**AI Health Coach**<br>
+```text
+💡 Personalized Recommendations
+────────────────────────────────────────────
+✓ Try a 48-hour home-cooked "Seed Oil Reset"
+
+✓ Add gut-supportive foods
+(okra, natto, chia seeds)
+
+✓ Reduce restaurant deep-fried meals
+to once per week
+
+✓ Avoid high-inflammatory meals
+within 3 hours before sleep
+```
+
+##### 3. JSON
+<details>
+<summary>View API Payload</summary>
+
+{
+  "success": true,
+  "user_profile": {
+    "name": "Jason",
+    "days_tracked": 7,
+    "total_scans": 12
+  },
+  "trend_metrics": {
+    "weekly_average_score": 42,
+    "primary_inflammatory_driver": "Oxidized Omega-6 Seed Oils (Restaurant Eating)",
+    "accumulated_glycation_load": "High",
+    "mucosal_integrity_index": "Sub-optimal"
+  },
+  "trend_insights": [
+    "A 64% restaurant meal ratio is driving systemic lipid peroxide accumulation.",
+    "Severe depletion of prebiotic fiber intake on days with high-stress biometric overlays.",
+    "Glycotoxin accumulation peaked on consecutive mid-week commercial dinner scans."
+  ],
+  "personalized_recommendations": [
+    "Execute a 48-hour home-cooked extra virgin olive oil reset protocol to suppress inflammatory cytokines.",
+    "Consume mucilaginous protective foods (okra, chia seeds) prior to restaurant dining to coat the mucosal barrier.",
+    "Utilize acidic marinades (lemon/ACV) on high-temp cooked proteins to block active advanced glycation.",
+    "Restrict eating window to a minimum 12-hour overnight cellular repair window to aid gut epithelial healing."
+  ],
+  "activated_trend_skills": [
+    "skill-11-historic-trend-analyzer",
+    "skill-12-clinical-narrative-synthesizer"
+  ]
+}
 
 </details>
 
