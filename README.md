@@ -553,10 +553,11 @@ Golden Scenarios / Reference Database / Red-Team Prompts
 - :white_check_mark: Sub-second latency performance with an average end-to-end report generation completed in approximately 2.4 seconds (including coordinator routing and clinical reasoning).
 
 ### Sample Analysis Output
+<br>
 
 #### Case 1 — Single Meal Analysis
 
-##### 1. Runtime
+##### (1) Runtime
 ```text
 ┌──────────────────────────────────────────────────────────────────────────┐
 │ 📸 User Upload                                                           │
@@ -656,7 +657,7 @@ Golden Scenarios / Reference Database / Red-Team Prompts
 
 
 
-##### 2. Final Clinical Report
+##### (2) Final Clinical Report
 
 ```text
 🔬 InflameCop Clinical Meal Audit
@@ -691,7 +692,7 @@ Recommended Countermeasures:
 
 
 
-##### 3. JSON
+##### (3) JSON
 
 <details>
 <summary>View API Payload (JSON)</summary>
@@ -741,9 +742,12 @@ Recommended Countermeasures:
 
 </details>
 
-#### Case 2 — Single Meal Analysis
+<br>
 
-##### 1. Runtime
+#### Case 2 — Single Meal Analysis
+<br>
+
+##### (1) Runtime
 
 ```text
 
@@ -760,7 +764,9 @@ Recommended Countermeasures:
 ✓ Runtime                 : 0.9 s
 ```
 
-##### 2. Trend Dashboard + Recommendations
+##### (2) Trend Summary & Recommendations
+<br>
+
 **① Weekly Trend Summary**<br>
 ```text
 
@@ -803,7 +809,7 @@ to once per week
 within 3 hours before sleep
 ```
 
-##### 3. JSON
+##### (3) JSON
 <details>
 <summary>View API Payload</summary>
 
