@@ -428,6 +428,123 @@ Utilizes explicit, strongly-typed JSON schemas for Model Context Protocol (MCP) 
 </details>
 
 # 4. The Build
+## 🛠️ Tech Stack & Architecture
+
+| Layer | Technology | Purpose | Cost |
+|:------|:-----------|:--------|:----:|
+| **🧠 AI Model** | Gemini 2.5 Flash / Gemini 3.5 Flash | Core multimodal reasoning, nutrition analysis, and clinical report generation | 🆓 Free Tier / Pay-as-you-go |
+| **🤖 Agent Framework** | Progressive Disclosure | Dynamically activates only the required Agent Skills, reducing context size by ~98% and improving inference efficiency | 🆓 |
+| **🎼 Orchestration** | Coordinator Agent (Context Router) | Classifies requests and routes them to the appropriate combination of specialized Agent Skills | 🆓 |
+| **📚 Knowledge Layer** | Model Context Protocol (MCP) + SQLite | Deterministic retrieval of ingredient knowledge, clinical references, and user history to improve factual grounding | 🆓 |
+| **🎨 Frontend** | React 19 + Vite + Tailwind CSS v4 | Responsive single-page application with modern UI components and animations | 🆓 |
+| **⚙️ Backend** | Express.js | API routing, MCP integration, and secure server orchestration | 🆓 |
+| **✨ UI Animation** | Motion (`motion/react`) | Smooth transitions and interactive user experience | 🆓 |
+| **🎯 Icons** | Lucide React | Lightweight SVG icon library | 🆓 |
+| **📦 Build Tool** | Vite + Esbuild | Fast development server and optimized production builds | 🆓 |
+| **🚀 Runtime** | Node.js + TSX | Type-safe TypeScript execution during development | 🆓 |
+| **☁️ Deployment** | Google AI Studio | AI-native development, preview, and cloud deployment | 🆓 |
+| **🌿 Version Control** | GitHub | Source control with AI Studio synchronization | 🆓 |
+
+## 🚀 Quick Start
+
+### Option 1. Run in Google AI Studio (Recommended)
+
+1. Fork or clone this repository.
+2. Open the project in **Google AI Studio**.
+3. Create a `.env.local` file and add your Gemini API key.
+4. Click **Run** to launch InflameCop.
+
+---
+
+### Option 2. Run Locally
+
+#### Prerequisites
+
+- Node.js **v20+**
+- npm
+- Git
+
+---
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/yourusername/InflameCop.git
+
+cd InflameCop
+```
+
+---
+
+### 2. Install Dependencies
+
+```bash
+npm install
+```
+
+---
+
+### 3. Configure Environment Variables
+
+Create a `.env.local` file in the project root.
+
+```env
+# Required
+GEMINI_API_KEY=your_gemini_api_key
+
+# Optional
+PORT=3000
+```
+
+Get your Gemini API key from:
+
+https://aistudio.google.com/app/apikey
+
+---
+
+### 4. Start the Development Server
+
+```bash
+npm run dev
+```
+
+Open your browser:
+
+```
+http://localhost:3000
+```
+
+---
+
+### 5. Build for Production
+
+```bash
+npm run build
+```
+
+Start the production server:
+
+```bash
+npm run start
+```
+
+---
+
+### 6. Run Evaluation
+
+Run the built-in evaluation suite:
+
+```bash
+npm run eval
+```
+
+The evaluation includes:
+
+- 📊 Scenario Accuracy
+- 🧠 Factual Grounding
+- 🔧 Tool Reliability
+- 🛡️ Safety Validation
+- ⚡ Runtime Performance
 
 # 5. Evaluation
 
@@ -481,11 +598,12 @@ Golden Scenarios / Reference Database / Red-Team Prompts
 
 # 6. Values & Impacts
 
-## 💰 Cost Efficiency
+## 💰 Cost Efficiency & Scalability
 
 | Metric | Result | Description |
 |:-------|:------:|:------------|
-| **Average Cost per Analysis** | **≈ $0.01** | Low-cost inference powered by Gemini Flash with dynamic skill routing. |
+| **Development Cost** | *Covered by Google AI Pro** | Developed and tested entirely using Google AI Studio and Google AI Pro. |
+| **Estimated Production Cost** | **Low (<$0.01 / analysis)** | Estimated inference cost using Gemini Flash with Progressive Disclosure. |
 | **Context Window Reduction** | **≈98%** | Progressive Disclosure loads only the skills required for the current request. |
 | **MCP Database Queries** | **$0 API Cost** | Local deterministic MCP databases eliminate external retrieval costs. |
 | **Token Efficiency** | **Dynamic Load-on-Demand** | Only active skill prompts are included in the context window, minimizing token usage. |
