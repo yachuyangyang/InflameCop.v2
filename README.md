@@ -1,14 +1,29 @@
-# 1. Executive Summary
-## Core Concept & Value
-**InflameCop** is a multi-agent system that autonomously audits cellular inflammation risks from food photography by combining multi-modal perception with context-aware functional medicine reasoning.
+# 1. Project Overview
 
-| Section | Description |
-| :--- | :--- |
-| **Market Opportunity** | **$4.3T global wellness market.** 68% of urban professionals suffer from fatigue or brain fog, which is clinically rooted in **Neuroinflammation** and **Mitochondrial Dysfunction**. Yet 100% of mass-market nutrition apps miss these cellular inflammation triggers. |
-| **Solution Type** | Privacy-first personal health concierge powered by a specialized **3-agent system (Security Guard, Context Router, Medical Analyzer)**. |
-| **Key Innovation** | Context-aware molecular logic that dynamically infers hidden restaurant cooking patterns combined with zero-friction image-payload guardrails. |
-| **Time to Value** | Reduces 10-minute stressful manual meal-logging or blind guesswork to a **< 5-second personalized biological verdict**. |
-| **Cost Efficiency** | $0 user maintenance or app subscription fees, costing only **~$0.005 token overhead** per dish analysis using `gemini-2.5-flash`. |
+**InflameCop** is a production-oriented AI nutrition agent that helps users identify hidden inflammatory risks in everyday meals using **12 specialized Agent Skills**, **Progressive Disclosure**, and **Gemini multimodal reasoning**.
+
+Instead of focusing on calories or macronutrients, InflameCop applies evidence-based functional medicine principles to detect inflammatory ingredients, evaluate physiological vulnerabilities, and generate personalized clinical insights through a modular, dynamically orchestrated agent architecture.
+
+
+### 🏆 Key Features
+
+✅ **12 Modular Agent Skills** following the Agent Skills Standard
+
+✅ **Coordinator Agent** with dynamic routing & Progressive Disclosure (~98% context reduction)
+
+✅ **Gemini Multimodal Analysis** for food image understanding and clinical reasoning
+
+✅ **MCP-compatible Grounding Layer** for deterministic ingredient knowledge and user history
+
+✅ **Responsible AI by Design** (non-food detection, calorie blocking, factual grounding)
+
+✅ **Golden Scenario Evaluation Framework** with safety, grounding, and latency benchmarks
+
+✅ **Spec-Driven Development** using **AGENTS.md**, **SKILL.md**, and `/specs`
+
+✅ **Production-ready Architecture** built with React, Express, TypeScript, and Google AI Studio
+
+
 
 ---
 
