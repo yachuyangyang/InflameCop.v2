@@ -1,3 +1,11 @@
+![Gemini](https://img.shields.io/badge/Gemini-2.5%20Flash-orange)
+![12 Agent Skills](https://img.shields.io/badge/Agent%20Skills-12-success)
+![Progressive Disclosure](https://img.shields.io/badge/Progressive-Disclosure-blueviolet)
+![MCP Compatible](https://img.shields.io/badge/MCP-Compatible-blue)
+![Local First](https://img.shields.io/badge/Privacy-Local%20First-success)
+![Functional Medicine](https://img.shields.io/badge/Domain-Functional%20Medicine-brightgreen)
+
+
 # 1. Project Overview
 
 **InflameCop** is a production-oriented AI nutrition agent that helps users identify hidden inflammatory risks in everyday meals using **12 specialized Agent Skills**, **Progressive Disclosure**, and **Gemini multimodal reasoning**.
