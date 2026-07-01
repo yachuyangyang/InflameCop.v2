@@ -35,22 +35,20 @@ Instead of focusing on calories or macronutrients, InflameCop applies evidence-b
 * **The Dietary Triggers**: **70%–80%** of these conditions are diet-driven. Modern restaurant dining exposes consumers to a toxic **20:1 Omega-6 ratio** (via cheap seed oils) and a **2,200% surge in Advanced Glycation End-products (AGEs)** from high-temperature frying, which actively shuts down cellular energy (mitochondria).
 * **The Legacy Blindspot**: In a $4.3T wellness market, 100% of mass-market nutrition apps are completely blind to these molecular triggers. They force users into tedious calorie-counting while letting hidden inflammatory damage slip through.
 ---
-# 3. Why Agents & Solutions
+# 3. Why an Agentic Architecture?
 
 
 
 🎯 Consumer Pain Points vs. Agentic Solutions
 
-| No | Core Agent Trait | Consumer Pain Point | InflameCop Product Feature |
-| :--- | :--- | :--- | :--- |
-| 1 | **Domain Specialization**<br/><br/>Isolated field experts over a single generic LLM. | **Invisible Toxins**<br/><br/>Hidden molecular triggers (AGEs, Omega-6). | **Culinary Feature Vector Extraction**<br/><br/>Vision Perception Agent converts raw pixels into structured ingredient vectors. |
-| 2 | **Parallel Processing**<br/><br/>Concurrent execution cuts audit time to seconds. | **Monolithic Delay**<br/><br/>Slow sequential data processing destroys UX. | **Asynchronous Multi-Agent Ingestion**<br/><br/>Security, Vision, and Context fields process concurrently at user entry. |
-| 3 | **Transparency & Explainability**<br/><br/>Visible, traceable routing with confidence logic. | **AI Black Box**<br/><br/>Users distrust unverified, hallucinated advice. | **Multi-Signal Diagnostic Auditing**<br/><br/>Every metric cites exact contributing agents, lifestyle parameters, and DII lookup scores. |
-| 4 | **Contextual Modularity**<br/><br/>Independent, decoupled operational frameworks. | **Rigid Nutrition Tracking**<br/><br/>Static apps ignore lifestyle/chrono variables. | **Dynamic Context Modifier**<br/><br/>Context Penalty Agent runs custom behavioral scoring without resetting core architecture. |
-| 5 | **A2A Protocol Standards**<br/><br/>Loosely coupled, message-based standard routing. | **Fragile Ecosystem**<br/><br/>Point-to-point data connections crash under load. | **Express-Hosted API Gateway**<br/><br/>Knowledge Retrieval routes standardize database interop to secure, locally hosted ports. |
-| 6 | **Persona Personalization**<br/><br/>Behavioral customization over clinical detachment. | **User Disengagement**<br/><br/>Boring data dumps lead to 2-week dropouts. | **Empathetic Companion Interface**<br/><br/>Biomarker Analyzer Agent outputs complex path analysis using an encouraging "Health Bestie" tone. |
-
-
+| # | Agent Principle | Consumer Pain Point | InflameCop Solution |
+|:-:|-----------------|---------------------|---------------------|
+| **1** | 🧩 **Domain Expertise** | Hidden inflammatory ingredients are difficult to recognize from appearance alone. | **12 Specialized Agent Skills** independently analyze seed oils, AGEs, DII, gut health, biomarkers, and physiological context. |
+| **2** | 🧠 **Dynamic Orchestration** | Generic nutrition apps apply the same analysis to every meal. | A **Coordinator Agent** dynamically routes requests and activates only the required Agent Skills for each meal. |
+| **3** | ⚡ **Efficient Context Management** | Monolithic prompts increase latency, cost, and hallucination risk. | **Progressive Disclosure** loads only the relevant skills, reducing context size by ~98% while improving reasoning quality. |
+| **4** | 📚 **Deterministic Grounding** | LLMs may hallucinate ingredient properties or health claims. | An **MCP-compatible Grounding Layer** provides deterministic ingredient knowledge, clinical references, and user history. |
+| **5** | 🛡️ **Responsible AI** | Traditional nutrition apps encourage calorie obsession and unsafe dietary behaviors. | Multi-layer guardrails enforce **non-food detection**, **calorie leakage prevention**, and evidence-based functional medicine recommendations. |
+| **6** | 📈 **Continuous Evaluation** | Users cannot verify whether AI recommendations are reliable. | A built-in **Golden Scenario Evaluation Framework** validates routing accuracy, factual grounding, safety, and latency. |
 
 ---
 # 4. Architecture
