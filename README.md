@@ -150,9 +150,12 @@ flowchart TD
     %% Output
     DataLayer --> FinalOutput([📋 Output: Dynamic Clinical Report & Witty Chinese Polish Output]):::output
 ```
-### Orchestration Layer
+
+**Orchestration Layer** <br>
 - Coordinator Agent: Processes the raw user upload through the Context Router, which coordinates processing by utilizing the Resilient Model Fallback Pool to guarantee zero downtime and maximum reliability.
-### Secialist Skills Layer
+
+**Secialist Skills Layer** <br>
+
  **Secialist Skills List**
  <br>
 InflameCop implements a production-grade Agent Skills architecture designed to mitigate **Context Rot** and eliminate the attention dilution inherent in traditional LLM pipelines. Instead of relying on a fragile, single monolithic prompt—which frequently triggers **stochastic hallucinations** and cost overruns—the system utilizes **Progressive Disclosure** via a centralized Context Router. 
@@ -247,7 +250,7 @@ By executing 12 highly codified clinical and biochemical skills as isolated sema
 
 <br>
 
-### Data & Knowledge Layer
+**Data & Knowledge Layer** <br>
 - 🗄️ Mount Sinai AGE DB (STATIC_INGREDIENTS):
      - A curated dataset based on clinical studies from the Mount Sinai School of Medicine mapping advanced glycation end-products (AGEs) across food groups.
 - 📚 WHO Chronic Disease Index (& Anti-Aging Literature):
@@ -263,7 +266,9 @@ InflameCop follows a **Coordinator–Specialist Agent Architecture** that dynami
 
 Instead of embedding every diagnostic capability into a single prompt, a **Coordinator Agent** first determines the required Agent Skills through **Progressive Disclosure**, then combines deterministic grounding with Gemini's multimodal reasoning to generate a clinically structured report.
 
-### Runtime Inference Pipeline
+ <br>
+ 
+**Runtime Inference Pipeline** <br>
 
 ```text
 ┌──────────────────────────────────────────────────────────────┐
@@ -312,7 +317,9 @@ Instead of embedding every diagnostic capability into a single prompt, a **Coord
 └──────────────────────────────────────────────────────────────┘
 ```
 
-### Runtime Characteristics
+ <br>
+ 
+ **Runtime Characteristics** <br>
 
 | Component | Implementation |
 |:----------|:---------------|
@@ -332,9 +339,14 @@ Instead of embedding every diagnostic capability into a single prompt, a **Coord
 
 
 ## Security Architecture
-### Security Features Flow Chart
+
+<br>
+
+**Security Features Flow Chart** <br>
 
 <img width="431" height="563" alt="image" src="https://github.com/user-attachments/assets/92523018-834e-4795-8cb5-035c6cdea80c" />
+
+<br>
 
 InflameCop implements a strict **Defense-in-Depth** pipeline directly mapped to the **Google x Kaggle Framework**.
 
@@ -362,9 +374,12 @@ Locks model outputs via strict <code>responseSchema</code> to hardcoded enums (<
 <b>→ 100% eliminates LLM hallucinations and structured data corruption.</b>
 </details>
 
+<br>
 
+**🛡️ Deep Dive: Static Controls & Development Safeguards** 
+<br>
+<br>
 
-### 🛡️ Deep Dive: Static Controls & Development Safeguards
 <img width="696" height="416" alt="image" src="https://github.com/user-attachments/assets/0ad2b753-79f0-4046-bd3a-e1ef332f53b5" />
 
 
