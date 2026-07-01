@@ -194,9 +194,9 @@ InflameCop implements a production-grade Agent Skills architecture designed to m
 By executing 12 highly codified clinical and biochemical skills as isolated semantic APIs, InflameCop dynamically loads prompt fragments and data structures on demand. This runtime orchestration architecture achieves up to a **98% reduction in active context windows** and strictly enforces **deterministic data boundaries** across all tool, database, and inference layers.
 
 > [!NOTE]
-> For more technical reference of specialist skills, check below
+> For more Technical Reference, check below
 <details >
-<summary><i>【Click to See Technical Implementation Reference】</i></summary>    
+<summary><i>【Click to See Technical Implementation Reference(API Contracts & Core Logic)】</i></summary>    
     
 ##### 🧱 Group A: Core Defense & Environmental Parsing
 *Initial gatekeeping, input validation, and gamified UX rendering.*
