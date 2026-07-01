@@ -464,9 +464,9 @@ Utilizes explicit, strongly-typed JSON schemas for Model Context Protocol (MCP) 
 - npm
 - Git
 
----
 
-### 1. Clone the Repository
+
+#### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/yourusername/InflameCop.git
@@ -474,17 +474,17 @@ git clone https://github.com/yourusername/InflameCop.git
 cd InflameCop
 ```
 
----
 
-### 2. Install Dependencies
+
+#### 2. Install Dependencies
 
 ```bash
 npm install
 ```
 
----
 
-### 3. Configure Environment Variables
+
+#### 3. Configure Environment Variables
 
 Create a `.env.local` file in the project root.
 
@@ -500,9 +500,9 @@ Get your Gemini API key from:
 
 https://aistudio.google.com/app/apikey
 
----
 
-### 4. Start the Development Server
+
+#### 4. Start the Development Server
 
 ```bash
 npm run dev
@@ -514,9 +514,9 @@ Open your browser:
 http://localhost:3000
 ```
 
----
 
-### 5. Build for Production
+
+#### 5. Build for Production
 
 ```bash
 npm run build
@@ -528,9 +528,9 @@ Start the production server:
 npm run start
 ```
 
----
 
-### 6. Run Evaluation
+
+#### 6. Run Evaluation
 
 Run the built-in evaluation suite:
 
