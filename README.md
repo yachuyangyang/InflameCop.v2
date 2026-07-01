@@ -312,9 +312,9 @@ InflameCop follows a **Coordinator–Specialist Agent Architecture** that dynami
 
 Instead of embedding every diagnostic capability into a single prompt, a **Coordinator Agent** first determines the required Agent Skills through **Progressive Disclosure**, then combines deterministic grounding with Gemini's multimodal reasoning to generate a clinically structured report.
 
- <br>
  
-**Runtime Inference Pipeline** <br>
+ 
+### Runtime Inference Pipeline
 
 ```text
 ┌──────────────────────────────────────────────────────────────┐
@@ -363,9 +363,7 @@ Instead of embedding every diagnostic capability into a single prompt, a **Coord
 └──────────────────────────────────────────────────────────────┘
 ```
 
- <br>
- 
- **Runtime Characteristics** <br>
+ ### Runtime Characteristics
 
 | Component | Implementation |
 |:----------|:---------------|
@@ -386,9 +384,9 @@ Instead of embedding every diagnostic capability into a single prompt, a **Coord
 
 ## Security Architecture
 
-<br>
 
-**Security Features Flow Chart** <br>
+
+### Security Features Flow Chart
 
 ```text
 
@@ -473,14 +471,18 @@ Locks model outputs via strict <code>responseSchema</code> to hardcoded enums (<
 
 <br>
 
-**🛡️ Deep Dive: Static Controls & Development Safeguards** 
+### Security Deep Dive: Static Controls & Development Safeguards
+
 <br>
+
+While live traffic goes through runtime checks, InflameCop simultaneously infuses the remaining framework pillars into its **development lifecycle and underlying architecture**:
+
 <br>
 
 <img width="696" height="416" alt="image" src="https://github.com/user-attachments/assets/0ad2b753-79f0-4046-bd3a-e1ef332f53b5" />
 
-
-The diagram above illustrates how InflameCop's 4-step dynamic runtime workflow maps directly to the comprehensive security layers defined in the Google x Kaggle Framework. While live traffic goes through runtime checks, InflameCop simultaneously infuses the remaining framework pillars into its **development lifecycle and underlying architecture**:
+<br>
+<br>
 
 <details >
 <summary><b>[5] Infrastructure (Pillar 1)</b></summary>
@@ -512,7 +514,7 @@ Utilizes explicit, strongly-typed JSON schemas for Simulated Model Context Proto
 <b>→ Establishes absolute payload validation so malicious third-party prompt payloads can never forge backend commands or spoof admin boundaries.</b>
 </details>
 
-
+<br>
 
 # 6. Evaluation
 
