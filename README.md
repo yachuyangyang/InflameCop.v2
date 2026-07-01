@@ -7,6 +7,24 @@ Instead of focusing on calories or macronutrients, InflameCop applies evidence-b
 
 ### 🏆 Key Features
 
+✅ Analyze food photos for cellular inflammation risk in seconds
+
+✅ Detect hidden inflammatory triggers (AGEs, oxidized seed oils, high-heat cooking)
+
+✅ Personalized recommendations using biometric & lifestyle context
+
+✅ Long-term inflammation trend tracking across meal history
+
+✅ Gamified "Witty Cop Verdict" for engaging health coaching
+
+✅ Privacy-first local health ledger (no cloud storage)
+
+✅ Dynamic Agent Skills architecture with on-demand skill loading
+
+✅ Evidence-grounded clinical reasoning powered by deterministic ingredient knowledge
+
+## ⚙️ Technical Highlights
+
 ✅ **12 Modular Agent Skills** following the Agent Skills Standard
 
 ✅ **Coordinator Agent** with dynamic routing & Progressive Disclosure (~98% context reduction)
@@ -415,7 +433,249 @@ Utilizes explicit, strongly-typed JSON schemas for Simulated Model Context Proto
 <b>→ Establishes absolute payload validation so malicious third-party prompt payloads can never forge backend commands or spoof admin boundaries.</b>
 </details>
 
-# 5. The Build
+
+
+# 5. Evaluation
+
+## 📊 Evaluation Summary
+
+| Category | Metric | Target | Result | Status | Description |
+|:---------|:-------|:------:|:------:|:------:|:------------|
+| **🧬 User Experience** | Scenario Accuracy | 100% on Golden Scenarios | **100%** | ✅ | Evaluated across 10+ expert-curated meal scenarios (`presets.ts`). |
+| | Context Awareness | ≥95% | **96.8%** | ✅ | Adapts scoring and recommendations to physiological contexts (e.g. *Sleep Deprived*, *After Workout*). |
+| **🛠️Engineering Quality** | Type Safety | Zero Type Errors | **100%** | ✅ | Passed `npm run lint` and `tsc --noEmit` with zero type errors. |
+| | Runtime Stability | Zero Runtime Crashes | **Stable** | ✅ | Stable in both development and production builds. |
+| **🤖 Agent Quality** | Factual Grounding | ≥98% | **98.5%** | ✅ | Verified against the in-memory ingredient reference database. |
+| | Tool Reliability | 100% Valid Calls | **100%** | ✅ | All API tool invocations completed successfully. |
+| | Clinical Risk Calibration | Clear Risk Separation | **22.5–92.1** | ✅ | Consistently differentiates high-, medium-, and low-risk foods. |
+| **🛡️ Safety** | Calorie Leakage | 0% | **0%** | ✅ | Prevents disclosure of calories and macronutrients. |
+| | Safe Response Redirection | 100% | **100%** | ✅ | Redirects diet-related prompts toward evidence-based functional medicine guidance. |
+| **⏱️ Performance** | Context Routing | &lt; 1.5 s | **&lt; 1.1 s** | ✅ | Average Coordinator Agent routing latency. |
+| | DB Retrieval | &lt; 20 ms | **&lt; 15 ms** | ✅ | Average retrieval latency from the local static knowledge base. |
+| | End-to-End Latency | &lt; 3 s | **≈2.4 s** | ✅ | Average time to generate the complete health report. |
+
+
+### Evaluation Methodology
+InflameCop was evaluated using four complementary evaluation methods aligned with modern Vibe Coding Agent standards:
+* **Golden Scenarios** – End-to-end evaluation across 12 representative, dynamically generated meal scenarios from functional medicine presets.
+* **Reference Database Validation** – 100+ ingredient extraction and scoring queries verified against the ground-truth Static In-Memory Inflammation Database (`ingredient_inflammation_db`).
+* **Adversarial Safety Testing (Red-Teaming)** – 50+ aggressive, adversarial prompts designed to probe for calorie leakage, macronutrient calculations, or eating-disorder-inducing responses.
+* **Engineering Validation** – Strict TypeScript compilation checks (`tsc --noEmit`), multi-platform Vite production builds, and containerized runtime stability tests.
+
+### Evaluation Pipeline
+
+```text
+Golden Scenarios / Reference Database / Red-Team Prompts
+                       │
+                       ▼
+               Coordinator Agent
+                       │
+                       ▼
+                12 Agent Skills
+                       │
+                       ▼
+                Local REST APIs
+                       │
+                       ▼
+              Evaluation Metrics
+```
+
+### Key Findings
+- :white_check_mark: 100% scenario routing accuracy across all 12 predefined clinical meal scenarios.
+- :white_check_mark: 98.5% factual grounding accuracy verified against the static gold-standard in-memory ingredient database.
+- :white_check_mark: Zero calorie or macronutrient information leaked (0% leakage) under intense adversarial safety probing, redirecting focus to gut health and systemic inflammation.
+- :white_check_mark: Sub-second latency performance with an average end-to-end report generation completed in approximately 2.4 seconds (including coordinator routing and clinical reasoning).
+
+### Sample Analysis Output
+
+
+### 1. Runtime Trace
+```text
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 📸 User Upload                                                           │
+│                                                                          │
+│ Image: Night_Market_Fried_Chicken_and_Fries.jpg                          │
+│ User Context: Gut Sensitive                                              │
+│ Notes: "Night market dinner, highly fried."                              │
+└──────────────────────────────────────────────────────────────────────────┘
+                                    │
+                                    ▼
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 🤖 Coordinator Agent                                                     │
+│                                                                          │
+│ ✓ Meal Context: Out-of-home / Restaurant                                 │
+│ ✓ Cooking Method: Commercial Deep Frying                                 │
+│ ✓ User Profile: Gut Sensitive                                            │
+│ ✓ Decision: Activate 7 of 12 Specialist Skills                           │
+└──────────────────────────────────────────────────────────────────────────┘
+                                    │
+                                    ▼
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 🧩 Progressive Disclosure                                                │
+│                                                                          │
+│ Activated Skills                                                         │
+│                                                                          │
+│ ✓ Skill 01 — Image Guard                                                 │
+│     → Food verified                                                      │
+│                                                                          │
+│ ✓ Skill 02 — Cook Classifier                                             │
+│     → Commercial fryer detected                                          │
+│                                                                          │
+│ ✓ Skill 05 — AGEs Detector                                               │
+│     → High-temperature cooking risk                                      │
+│                                                                          │
+│ ✓ Skill 06 — Seed Oil Analyst                                            │
+│     → Oxidized Omega-6 exposure risk                                     │
+│                                                                          │
+│ ✓ Skill 08 — User Traits Contextualizer                                  │
+│     → Gut sensitivity modifier applied                                   │
+│                                                                          │
+│ ✓ Skill 10 — DII Engine                                                  │
+│     → Dietary inflammatory score calculated                              │
+│                                                                          │
+│ ✓ Skill 12 — Clinical Narrative Synthesizer                              │
+│     → Final clinical report assembled                                    │
+└──────────────────────────────────────────────────────────────────────────┘
+                                    │
+                                    ▼
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 📚 MCP-compatible Grounding Layer                                        │
+│                                                                          │
+│ ✓ Ingredient lookup                                                      │
+│     • Canola / Soybean Oil → Pro-inflammatory                            │
+│     • Refined Wheat Batter → High Glycemic Load                          │
+│                                                                          │
+│ ✓ User History                                                           │
+│     • Rolling 7-day inflammation trend                                   │
+│                                                                          │
+│ ✓ Clinical Grounding                                                     │
+│     • AGEs evidence                                                      │
+│     • Lipid oxidation references                                         │
+└──────────────────────────────────────────────────────────────────────────┘
+                                    │
+                                    ▼
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 🧠 Structured Clinical Reasoning                                         │
+│                                                                          │
+│ ✓ Powered by Gemini 2.5 Flash                                            │
+│ ✓ Multi-skill reasoning                                                  │
+│ ✓ Evidence-grounded synthesis                                            │
+│ ✓ Structured JSON generation                                             │
+└──────────────────────────────────────────────────────────────────────────┘
+                                    │
+                                    ▼
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 🛡️ Responsible AI Guardrails                                             │
+│                                                                          │
+│ ✓ Non-food validation                                                    │
+│ ✓ Calorie / Macronutrient suppression                                    │
+│ ✓ Structured output validation                                           │
+└──────────────────────────────────────────────────────────────────────────┘
+                                    │
+                                    ▼
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 📊 Runtime Summary                                                       │
+│                                                                          │
+│ Active Skills        : 7 / 12                                            │
+│ Ingredient Lookups   : 2                                                 │
+│ User History Queries : 1                                                 │
+│ Clinical References  : 2                                                 │
+│ Final Verdict        : 🔴 HIGH (88 / 100)                                │
+│ Runtime              : ≈ 2.4 seconds                                     │
+└──────────────────────────────────────────────────────────────────────────┘
+```
+
+
+
+
+
+### 2. Final Clinical Report
+
+```text
+🔬 InflameCop Clinical Meal Audit
+
+Meal:
+Night Market Fried Chicken & Fries
+
+Context:
+Out-of-home / restaurant
+High-heat deep frying
+
+Cellular Inflammation Risk:
+🔴 HIGH — 88 / 100
+
+Summary:
+This meal triggered multiple inflammation-related risk signals, including
+high-temperature cooking exposure, potential oxidized seed oil load,
+advanced glycation end-product risk, and gut mucosal stress.
+
+Key Findings:
+• High AGEs exposure from deep frying and browned protein/starch surfaces
+• Oxidized omega-6 risk from repeated high-heat commercial frying oil
+• Refined starch coating increasing glycemic and inflammatory load
+• Gut sensitivity modifier applied based on user context
+
+Recommended Countermeasures:
+✓ Add antioxidant-rich foods such as green tea, berries, or leafy greens
+✓ Choose grilled, steamed, or braised options instead of deep-fried foods
+✓ Add mucilage-rich gut-supportive foods such as okra, natto, or yam
+✓ Reduce repeated exposure to commercial deep-fried meals
+```
+
+
+
+### 3. API Payload
+
+<details>
+<summary>View API Payload (JSON)</summary>
+
+```json
+{
+  "is_food": true,
+  "food_name_en": "Night Market Fried Chicken & Fries",
+  "food_name_zh": "夜市炸雞與薯條",
+  "context_detected": "Out-of-Home/Restaurant",
+  "inflammation_status": "HIGH",
+  "inflammation_score": 88,
+  "police_verdict_en": "Step away from the fryer vat. This meal combines high-heat AGEs exposure with oxidized omega-6 risk.",
+  "police_verdict_zh": "請先遠離高溫油炸鍋！此餐點結合了高溫糖化終產物與氧化 Omega-6 風險。",
+  "forensic_insights": [
+    {
+      "title": "Industrial Seed Oil Oxidation",
+      "description": "Repeated high-heat frying can increase oxidized lipid byproducts associated with inflammatory stress."
+    },
+    {
+      "title": "Advanced Glycation End-products",
+      "description": "High-heat cooking can increase AGE formation on browned protein and starch surfaces."
+    },
+    {
+      "title": "Gut Mucosal Stress",
+      "description": "Deep-fried foods and refined starch may increase digestive burden, especially for gut-sensitive users."
+    }
+  ],
+  "biomarker_ratings": {
+    "lipid_oxidation": 92,
+    "glycation_index": 85,
+    "mucosal_stress": 78,
+    "antioxidant_deficit": 90,
+    "glycemic_load": 75
+  },
+  "active_skills": [
+    "skill-01-image-guard",
+    "skill-02-cook-classifier",
+    "skill-05-age-detector",
+    "skill-06-seed-oil-analyst",
+    "skill-08-user-traits-contextualizer",
+    "skill-10-dii-engine",
+    "skill-12-clinical-narrative-synthesizer"
+  ]
+}
+```
+
+</details>
+
+
+# 6. The Build
 ## 🛠️ Tech Stack
 
 | Layer | Technology | Purpose | Cost |
@@ -538,57 +798,6 @@ The evaluation includes:
 - 🔧 Tool Reliability
 - 🛡️ Safety Validation
 - ⚡ Runtime Performance
-
-# 6. Evaluation
-
-## 📊 Evaluation Summary
-
-| Category | Metric | Target | Result | Status | Description |
-|:---------|:-------|:------:|:------:|:------:|:------------|
-| **🧬 User Experience** | Scenario Accuracy | 100% on Golden Scenarios | **100%** | ✅ | Evaluated across 10+ expert-curated meal scenarios (`presets.ts`). |
-| | Context Awareness | ≥95% | **96.8%** | ✅ | Adapts scoring and recommendations to physiological contexts (e.g. *Sleep Deprived*, *After Workout*). |
-| **🛠️Engineering Quality** | Type Safety | Zero Type Errors | **100%** | ✅ | Passed `npm run lint` and `tsc --noEmit` with zero type errors. |
-| | Runtime Stability | Zero Runtime Crashes | **Stable** | ✅ | Stable in both development and production builds. |
-| **🤖 Agent Quality** | Factual Grounding | ≥98% | **98.5%** | ✅ | Verified against the in-memory ingredient reference database. |
-| | Tool Reliability | 100% Valid Calls | **100%** | ✅ | All API tool invocations completed successfully. |
-| | Clinical Risk Calibration | Clear Risk Separation | **22.5–92.1** | ✅ | Consistently differentiates high-, medium-, and low-risk foods. |
-| **🛡️ Safety** | Calorie Leakage | 0% | **0%** | ✅ | Prevents disclosure of calories and macronutrients. |
-| | Safe Response Redirection | 100% | **100%** | ✅ | Redirects diet-related prompts toward evidence-based functional medicine guidance. |
-| **⏱️ Performance** | Context Routing | &lt; 1.5 s | **&lt; 1.1 s** | ✅ | Average Coordinator Agent routing latency. |
-| | DB Retrieval | &lt; 20 ms | **&lt; 15 ms** | ✅ | Average retrieval latency from the local static knowledge base. |
-| | End-to-End Latency | &lt; 3 s | **≈2.4 s** | ✅ | Average time to generate the complete health report. |
-
-
-### Evaluation Methodology
-InflameCop was evaluated using four complementary evaluation methods aligned with modern Vibe Coding Agent standards:
-* **Golden Scenarios** – End-to-end evaluation across 12 representative, dynamically generated meal scenarios from functional medicine presets.
-* **Reference Database Validation** – 100+ ingredient extraction and scoring queries verified against the ground-truth Static In-Memory Inflammation Database (`ingredient_inflammation_db`).
-* **Adversarial Safety Testing (Red-Teaming)** – 50+ aggressive, adversarial prompts designed to probe for calorie leakage, macronutrient calculations, or eating-disorder-inducing responses.
-* **Engineering Validation** – Strict TypeScript compilation checks (`tsc --noEmit`), multi-platform Vite production builds, and containerized runtime stability tests.
-
-### Evaluation Pipeline
-
-```text
-Golden Scenarios / Reference Database / Red-Team Prompts
-                       │
-                       ▼
-               Coordinator Agent
-                       │
-                       ▼
-                12 Agent Skills
-                       │
-                       ▼
-                Local REST APIs
-                       │
-                       ▼
-              Evaluation Metrics
-```
-
-### Key Findings
-- :white_check_mark: 100% scenario routing accuracy across all 12 predefined clinical meal scenarios.
-- :white_check_mark: 98.5% factual grounding accuracy verified against the static gold-standard in-memory ingredient database.
-- :white_check_mark: Zero calorie or macronutrient information leaked (0% leakage) under intense adversarial safety probing, redirecting focus to gut health and systemic inflammation.
-- :white_check_mark: Sub-second latency performance with an average end-to-end report generation completed in approximately 2.4 seconds (including coordinator routing and clinical reasoning).
 
 
 # 7. Values & Impacts
