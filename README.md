@@ -190,13 +190,13 @@ InflameCop implements a production-grade Agent Skills architecture designed to m
 
 <br>
 
-#### Specialist Skills Registry
+#### Specialist Skills Catalog
 By executing 12 highly codified clinical and biochemical skills as isolated semantic APIs, InflameCop dynamically loads prompt fragments and data structures on demand. This runtime orchestration architecture achieves up to a **98% reduction in active context windows** and strictly enforces **deterministic data boundaries** across all tool, database, and inference layers.
 
 > [!NOTE]
-> For more specifications of specialist skills, check below
+> For more technical reference of specialist skills, check below
 <details >
-<summary><i>【Click to See Detailed Specialist Skills Spec】</i></summary>    
+<summary><i>【Click to See Technical Implementation Reference】</i></summary>    
     
 ##### 🧱 Group A: Core Defense & Environmental Parsing
 *Initial gatekeeping, input validation, and gamified UX rendering.*
@@ -254,131 +254,79 @@ By executing 12 highly codified clinical and biochemical skills as isolated sema
 
 
 
+## Runtime Architecture
 
+InflameCop follows a **Coordinator–Specialist Agent Architecture** that dynamically orchestrates specialized reasoning while minimizing token usage, latency, and context degradation.
 
+Instead of embedding every diagnostic capability into a single prompt, a **Coordinator Agent** first determines the required Agent Skills through **Progressive Disclosure**, then combines deterministic grounding with Gemini's multimodal reasoning to generate a clinically structured report.
 
-## Architectural Implementation
-To guarantee strict type safety and eliminate systemic context rot, InflameCop rejects the fragile anti-pattern of hardcoded point-to-point APIs or chaotic, unconstrained single-massive prompts. 
+### Runtime Inference Pipeline
 
-Instead, the entire multi-agent pipeline is consolidated into a **Single, Unified Node.js API Server** (`server.ts`). The central LLM acts purely as a decoupled runtime client (Context Router). To operate perfectly within single-port container constraints and ensure zero cold-start latency, the system simulates and implements the Model Context Protocol (MCP) design patterns natively as RESTful micro-endpoints under `/api/mcp/*`. These endpoints provide standard, structured responses for **Tools** (deterministic calculations), **Resources** (in-memory & static datasets), and **Prompts** (structured schema-validated generations).
-
-### 1. Interoperability Architecture Flow Diagram
-
-```mermaid
-graph TD
-    %% 全域字體清晰度與圓角微調
-    classDef component fill:#ffffff,stroke:#0f172a,stroke-width:2.5px,font-weight:bold,color:#0f172a,font-size:15px;
-    classDef protocol fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,font-weight:bold,color:#0369a1,font-size:15px;
-    classDef skill fill:#ffffff,stroke:#10b981,stroke-width:1.5px,color:#065f46,font-size:14px;
-    classDef promptSkill fill:#f5f3ff,stroke:#7c3aed,stroke-width:2px,color:#4c1d95,font-weight:bold,font-size:14px;
-    classDef db fill:#ffffff,stroke:#f59e0b,stroke-width:1.5px,color:#92400e,font-size:14px;
-
-    %% ==========================================
-    %% 1. ORCHESTRATION LAYER (置中居頂)
-    %% ==========================================
-    subgraph Orchestration ["1. Orchestration & Routing Layer"]
-        direction LR
-        Input["📥 User Uploads Image + Tags"]:::component --> Router["🧠 Context Router (Coordinator)"]:::component
-        Router <--> LLM["⚡ Gemini 3.5 Flash Engine"]:::component
-    end
-
-    %% ==========================================
-    %% 2. NATIVE EXPRESS INTEROPERABILITY HUB
-    %% ==========================================
-    subgraph MCP_Bridge ["2. Express-Hosted MCP Interoperability Gateway"]
-        direction LR
-        JSONRPC["🔌 Native REST API Endpoints (/api/mcp/*)"]:::protocol
-    end
-
-    Router --> |"API Request"| JSONRPC
-
-    %% ==========================================
-    %% 3. REFACTORING PRODUCTION BACKEND (橫向緊湊化排版)
-    %% ==========================================
-    subgraph MasterEngine ["🛠️ Master Ingestion Engine: /api/analyze"]
-        direction LR
-        
-        subgraph GroupA_Core ["🧱 Core Defense & Parsing"]
-            direction TB
-            S1["🔍 Skill 1: Image Content Guard<br>(Inlined validation)"]:::skill
-            S2["🍳 Skill 2: Cook Classifier<br>(Context Parsing)"]:::skill
-            S3["👮 Skill 3: Cop Verdict<br>(Witty Narrative Prompt)"]:::promptSkill
-        end
-
-        subgraph GroupB_Nutri ["🧪 Nutrition & Toxicology"]
-            direction TB
-            S4["🌿 Skill 4: Micronutrient Est"]:::skill
-            S5["🔥 Skill 5: AGEs Detector"]:::skill
-            S6["🫒 Skill 6: Seed Oil Analyst"]:::skill
-        end
-
-        subgraph GroupC_Physio ["🧘 Physiological Alignment"]
-            direction TB
-            S7["🧘 Skill 7: Gut Shield"]:::skill
-            S8["🍱 Skill 8: Traits Context"]:::skill
-            S9["💪 Skill 9: Biometric Adjust"]:::skill
-        end
-    end
-    style MasterEngine fill:#faf5ff,stroke:#6366f1,stroke-width:2px
-
-    subgraph GroupD ["📈 Group D: Long-Term Trend & Clinical Synthesis (Mixed)"]
-        direction TB
-        S10["📊 Skill 10: DII Engine<br>(Inlined Math Scoring)"]:::skill
-        S11["✍️ Skill 11: Trend Analyzer<br>(/api/mcp/analyze_trend)"]:::skill
-        S12["🔮 Skill 12: Clinical Synth<br>(Schema-Validated Generation)"]:::promptSkill
-    end
-
-    subgraph Data_Knowledge ["📂 Dynamic Knowledge & State Layer"]
-        direction TB
-        DB1["📁 Session Metadata"]:::db
-        DB2["📚 /api/mcp/ingredient_inflammation_db"]:::db
-        DB3["💾 Local Storage (Scan Ledger)"]:::db
-        DB1 ~~~ DB2 ~~~ DB3
-    end
-
-    %% 完美的網格對齊（讓 GroupD 與 Data_Knowledge 並排，消除空洞）
-    GroupD ~~~ Data_Knowledge
-
-    %% 精準分流線條
-    JSONRPC --> |"Executes Core Pipeline"| MasterEngine
-    JSONRPC --> |"Dispatches Analytical Engine"| S10
-    JSONRPC --> |"Exposes URIs"| Data_Knowledge
-
-    %% ==========================================
-    %% PRODUCTION DATA FLOW ENHANCEMENTS (整理後的線條)
-    %% ==========================================
-    DB3 --> |"Feeds Chrono Data"| S11
-    MasterEngine --> |"Pipelines Meal Payload"| S10
-    S10 --> S11 --> S12
-
-    %% ==========================================
-    %% 4. OUTPUT
-    %% ==========================================
-    Output["🎯 Final Synthesized Clinical Report & Witty Verdict (Output)"]:::component
-    GroupA_Core --> Output
-    S12 --> Output
-    Data_Knowledge -.-> Output
+```text
+┌──────────────────────────────────────────────────────────────┐
+│ 1. User Input                                                 │
+│    Meal Image + User Context + Health Tags                   │
+└──────────────────────────────────────────────────────────────┘
+                           │
+                           ▼
+┌──────────────────────────────────────────────────────────────┐
+│ 2. Coordinator Agent                                          │
+│    Context Routing & Dynamic Skill Selection                 │
+└──────────────────────────────────────────────────────────────┘
+                           │
+                           ▼
+┌──────────────────────────────────────────────────────────────┐
+│ 3. Progressive Disclosure                                     │
+│    Load Only Required SKILL.md Files                         │
+└──────────────────────────────────────────────────────────────┘
+                           │
+                           ▼
+┌──────────────────────────────────────────────────────────────┐
+│ 4. Gemini 2.5 Flash                                           │
+│    Multi-Skill Clinical Reasoning                            │
+└──────────────────────────────────────────────────────────────┘
+                           │
+                           ▼
+┌──────────────────────────────────────────────────────────────┐
+│ 5. MCP-compatible Grounding Layer                            │
+│    • Ingredient Knowledge                                    │
+│    • Clinical References                                     │
+│    • User History                                            │
+└──────────────────────────────────────────────────────────────┘
+                           │
+                           ▼
+┌──────────────────────────────────────────────────────────────┐
+│ 6. Responsible AI Guardrails                                  │
+│    • Non-food Detection                                      │
+│    • Calorie Leakage Prevention                              │
+│    • Structured Clinical Validation                          │
+└──────────────────────────────────────────────────────────────┘
+                           │
+                           ▼
+┌──────────────────────────────────────────────────────────────┐
+│ 7. Clinical Report & Local History                           │
+│    Structured Report + Browser localStorage                  │
+└──────────────────────────────────────────────────────────────┘
 ```
 
-### 🔌 2. Core Architectural Mapping
+### Runtime Characteristics
 
-To achieve maximum performance and flawless local-runtime isolation, the system maps all core components into three protocol-aligned constructs served natively by our backend:
+| Component | Implementation |
+|:----------|:---------------|
+| **Orchestration** | Coordinator–Specialist Agent Architecture |
+| **Reasoning** | Gemini 2.5 Flash |
+| **Skill Execution** | Progressive Disclosure (dynamic `SKILL.md` loading) |
+| **Grounding** | MCP-compatible deterministic local knowledge layer |
+| **Safety** | Multi-layer Responsible AI guardrails |
+| **Persistence** | Browser `localStorage` (privacy-first design) |
+| **Deployment** | React + Express + Google AI Studio |
 
-#### 🧱 A. Mock Tools Registration (Specialist Skills Layer)
-* **Native Tool Exposure:** The 12 Specialist Skills are implemented as schema-validated backend route controllers, simulating decoupled tools.
-* **Deterministic Calculations:** Dynamic scoring is performed in code (e.g. subtracting glycemic index penalties or multiplying age multipliers based on physical activity) rather than relying on loose LLM vibes.
-* **Defensive Schema Boundaries:** The router validates all inputs against strict schemas before dispatching them, completely neutralizing prompt injection and out-of-bounds parameter crashes.
+> **Design Note**
+>
+> InflameCop adopts **MCP-compatible design patterns** instead of implementing a full MCP server. Deterministic ingredient knowledge, clinical references, and user history are exposed through lightweight local services, providing modular grounding while keeping the architecture simple, efficient, and ready for future migration to a native MCP ecosystem if external tools are introduced.
 
-#### 📂 B. Mock Resources Registration (Data & Knowledge Layer)
-* **In-Memory Knowledge Base:** Instead of managing external SQLite files or network databases, the high-fidelity Mount Sinai AGE dataset is compiled directly as `STATIC_INGREDIENTS` inside `server.ts` for lightning-fast lookup operations.
-* **Local State Persistence:** The historical ledger is stored directly within the client's secure local-storage, preventing personal biometric markers or food images from leaking onto external servers (Privacy-by-Design).
-* **REST API Resource Mapping:**
-  * `/api/mcp/ingredient_inflammation_db`: Performs fuzzy string matching against the embedded static dictionary of 100+ items and falls back to structured Gemini estimation if an unknown ingredient is searched.
-  * `/api/mcp/get_user_history`: Handles chronologically ordered filtering of the user's historical scans.
 
-#### ✍️ C. Structured Generation Prompts (System Integration)
-* **Standardized Generation Templates:** Pre-structured clinical reasoning flows and behavioral personality profiles are registered as decoupled system templates.
-* **Dynamic Generation Orchestration:** The backend pulls the witty-cop-verdict template (Skill 3) or the clinical-synthesis-narrative template (Skill 12) on demand, using Gemini's `responseSchema` parameters to force formatting into strict JSON payloads without semantic drift.
+
 
 ## Security Architecture
 ### Security Features Flow Chart
