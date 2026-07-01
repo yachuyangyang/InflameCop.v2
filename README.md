@@ -401,7 +401,7 @@ Utilizes explicit, strongly-typed JSON schemas for Simulated Model Context Proto
 </details>
 
 # 4. The Build
-## 🛠️ Tech Stack & Architecture
+## 🛠️ Tech Stack
 
 | Layer | Technology | Purpose | Cost |
 |:------|:-----------|:--------|:----:|
@@ -427,37 +427,37 @@ Utilizes explicit, strongly-typed JSON schemas for Simulated Model Context Proto
 3. Create a `.env.local` file and add your Gemini API key.
 4. Click **Run** to launch InflameCop.
 
----
+
 
 ### Option 2. Run Locally
 
-#### Prerequisites
+**Prerequisites** <br>
 
 - Node.js **v20+**
 - npm
 - Git
 
+<br>
 
-
-#### 1. Clone the Repository
+**1. Clone the Repository** <br>
 
 ```bash
 git clone https://github.com/yourusername/InflameCop.git
 
 cd InflameCop
 ```
+<br>
 
 
-
-#### 2. Install Dependencies
+**2. Install Dependencies** <br>
 
 ```bash
 npm install
 ```
 
+<br>
 
-
-#### 3. Configure Environment Variables
+**3. Configure Environment Variables** <br>
 
 Create a `.env.local` file in the project root.
 
@@ -473,9 +473,9 @@ Get your Gemini API key from:
 
 https://aistudio.google.com/app/apikey
 
+<br>
 
-
-#### 4. Start the Development Server
+**4. Start the Development Server** <br>
 
 ```bash
 npm run dev
@@ -486,10 +486,10 @@ Open your browser:
 ```
 http://localhost:3000
 ```
+<br>
 
 
-
-#### 5. Build for Production
+**5. Build for Production** <br>
 
 ```bash
 npm run build
@@ -501,9 +501,9 @@ Start the production server:
 npm run start
 ```
 
+<br>
 
-
-#### 6. Run Evaluation
+**6. Run Evaluation** <br>
 
 Run the built-in evaluation suite:
 
