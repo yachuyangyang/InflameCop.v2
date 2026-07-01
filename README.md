@@ -153,7 +153,8 @@ flowchart TD
 ### Orchestration Layer
 - Coordinator Agent: Processes the raw user upload through the Context Router, which coordinates processing by utilizing the Resilient Model Fallback Pool to guarantee zero downtime and maximum reliability.
 ### Secialist Skills Layer
-#### Secialist Skills List
+ **Secialist Skills List**
+ <br>
 InflameCop implements a production-grade Agent Skills architecture designed to mitigate **Context Rot** and eliminate the attention dilution inherent in traditional LLM pipelines. Instead of relying on a fragile, single monolithic prompt—which frequently triggers **stochastic hallucinations** and cost overruns—the system utilizes **Progressive Disclosure** via a centralized Context Router. 
 
 🧱 Group A: Core Defense & Environmental Parsing
@@ -190,16 +191,18 @@ InflameCop implements a production-grade Agent Skills architecture designed to m
 
 <br>
 
-#### Specialist Skills Catalog
+**Specialist Skills Catalog** 
+<br>
 By executing 12 highly codified clinical and biochemical skills as isolated semantic APIs, InflameCop dynamically loads prompt fragments and data structures on demand. This runtime orchestration architecture achieves up to a **98% reduction in active context windows** and strictly enforces **deterministic data boundaries** across all tool, database, and inference layers.
 
 > [!NOTE]
 > For more Technical Reference, check below
 <details >
 <summary><i>【Click to See Technical Implementation Reference(API Contracts & Core Logic)】</i></summary>    
+<br>
     
-##### 🧱 Group A: Core Defense & Environmental Parsing
-*Initial gatekeeping, input validation, and gamified UX rendering.*
+**🧱 Group A: Core Defense & Environmental Parsing** <br>
+*Initial gatekeeping, input validation, and gamified UX rendering.* <br>
 
 | Skill ID | API Contract (Schema) | Core Logic & Deterministic Tools | Value / Impact |
 | :--- | :--- | :--- | :--- |
@@ -207,10 +210,10 @@ By executing 12 highly codified clinical and biochemical skills as isolated sema
 | **`skill-02-cook-classifier`** | **In:**<br/>`{ context: string }`<br/><br/>**Out:**<br/>`{ context_detected: "Out-of-Home/Restaurant" \| "Home-Cooked" }` | • Parses visual presentation cues (paper boxes, slate boards).<br/>• **Calibration:** Sets seed oil factor to `2.5x` for restaurants vs. `1.0x` for home. | **Context-Aware Precision:** Eliminates the "hidden restaurant oil" blindspot of standard diet apps. |
 | **`skill-03-cop-verdict`** | **In:**<br/>`{ anti_inflammatory_score: int }`<br/><br/>**Out:**<br/>`{ police_verdict_en: string, police_verdict_zh: string }` | • Maps final DII score to police-style ratings.<br/>• Uses `/assets/cop_jokes.json` to deliver **exactly one** witty, biochemistry-backed advice. | **High UX Retention:** Translates dry medical markers into a viral, gamified narrative without cognitive overload. |
 
----
+<br>
 
-##### 🧪 Group B: Nutrition & Biochemical Toxicology
-*Biochemical profiling and deep inflammatory defense mapping.*
+**🧪 Group B: Nutrition & Biochemical Toxicology** <br>
+*Biochemical profiling and deep inflammatory defense mapping.* <br>
 
 | Skill ID | API Contract (Schema) | Core Logic & Deterministic Tools | Value / Impact |
 | :--- | :--- | :--- | :--- |
@@ -218,10 +221,10 @@ By executing 12 highly codified clinical and biochemical skills as isolated sema
 | **`skill-05-age-detector`** | **In:**<br/>`{ ingredients, cookingMethod }`<br/><br/>**Out:**<br/>`{ forensic_insights: Array<{title, description}> }` | • **Cooking Multiplier:** Boiled = `1.0x`, Deep-Fried = `10.0x`. <br/>• Clinical lookup table measuring glycotoxins (CML). | **True Longevity Science:** Shows how cooking methods dictate food toxicity, anchoring the app in anti-aging science. |
 | **`skill-06-seed-oil-analyst`** | **In:**<br/>`{ rawFoodText, locationContext }`<br/><br/>**Out:**<br/>`{ forensic_insights: Array<{title, description}> }` | • Fuzzy string matching against restaurant menus.<br/>• Calculates lipid peroxidation risk via smoke point & PUFA content. | **Modern Diet Shield:** Directly exposes hidden industrial seed oils (canola, soybean) that typical apps ignore. |
 
----
+<br>
 
-##### 🧘 Group C: Physiological & Biometric Alignment
-*Dynamic inflammatory threshold tuning based on real-time body state.*
+**🧘 Group C: Physiological & Biometric Alignment** <br>
+*Dynamic inflammatory threshold tuning based on real-time body state.* <br>
 
 | Skill ID | API Contract (Schema) | Core Logic & Deterministic Tools | Value / Impact |
 | :--- | :--- | :--- | :--- |
@@ -229,10 +232,10 @@ By executing 12 highly codified clinical and biochemical skills as isolated sema
 | **`skill-08-user-traits-contextualizer`** | **In:**<br/>`{ foodItems, userProfileTraits }`<br/><br/>**Out:**<br/>`{ forensic_insights: Array<{title, description}> }` | • Cross-matches lifestyle to food chemistry.<br/>• *Rule example:* Triggers histamine alert if user has sensitivities and food contains "leftovers". | **Hyper-Personalization:** Guarantees that the exact same meal yields completely different risks based on individual traits. |
 | **`skill-09-biometric-overlay-adjuster`** | **In:**<br/>`{ baselineDii, userBiometrics }`<br/><br/>**Out:**<br/>`{ anti_inflammatory_score: int }` | • **Shift Left (Math Constraint):** Low sleep (< 6h) automatically penalizes baseline DII. Intense workout lowers glycemic penalty. | **Adaptive Physiology:** Reflects real biology—the same meal is biochemically more toxic when sleep-deprived and stressed. |
 
----
+<br>
 
-##### 📈 Group D: Long-Term Trend & Clinical Synthesis
-*Time-series data aggregation and high-fidelity scientific report compilation.*
+**📈 Group D: Long-Term Trend & Clinical Synthesis** <br>
+*Time-series data aggregation and high-fidelity scientific report compilation.* <br>
 
 | Skill ID | API Contract (Schema) | Core Logic & Deterministic Tools | Value / Impact |
 | :--- | :--- | :--- | :--- |
