@@ -1,5 +1,6 @@
 import express from "express";
 import path from "path";
+import fs from "fs";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI, Type } from "@google/genai";
 import dotenv from "dotenv";
@@ -33,6 +34,158 @@ function getGemini(): GoogleGenAI {
     });
   }
   return aiClient;
+}
+
+interface SkillMetadata {
+  name: string;
+  description: string;
+  path: string;
+}
+
+// Dynamically discover all active Agent Skills on the system
+function discoverSkills(): SkillMetadata[] {
+  const skillsDir = path.join(process.cwd(), "skills");
+  if (!fs.existsSync(skillsDir)) {
+    console.warn("[InflameCop Server] Warning: /skills directory does not exist!");
+    return [];
+  }
+  
+  const subdirs = fs.readdirSync(skillsDir);
+  const skills: SkillMetadata[] = [];
+  
+  for (const dir of subdirs) {
+    const skillPath = path.join(skillsDir, dir, "SKILL.md");
+    if (fs.existsSync(skillPath)) {
+      try {
+        const content = fs.readFileSync(skillPath, "utf-8");
+        // Robust frontmatter parser
+        const frontmatterMatch = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+        let name = dir;
+        let description = "";
+        
+        if (frontmatterMatch) {
+          const yamlLines = frontmatterMatch[1].split("\n");
+          for (const line of yamlLines) {
+            const parts = line.split(":");
+            if (parts.length >= 2) {
+              const key = parts[0].trim();
+              const value = parts.slice(1).join(":").trim();
+              if (key === "name") name = value;
+              if (key === "description") description = value.replace(/^['"]|['"]$/g, "");
+            }
+          }
+        }
+        
+        skills.push({ name, description, path: skillPath });
+      } catch (err) {
+        console.error(`[InflameCop Server] Failed to read skill at ${skillPath}:`, err);
+      }
+    }
+  }
+  
+  console.log(`[InflameCop Server] Dynamically discovered ${skills.length} expert Agent Skills:`, skills.map(s => s.name));
+  return skills;
+}
+
+// Coordinate and select which Agent Skills are triggered based on user inputs (Progressive Disclosure)
+async function routeSkills(
+  ai: GoogleGenAI,
+  skills: SkillMetadata[],
+  inputs: {
+    isHomeCooked: boolean;
+    context?: string;
+    additionalNotes?: string;
+    selectedTags?: string[];
+    biometricTags?: string[];
+  }
+): Promise<string[]> {
+  const coreSkills = [
+    "skill-01-image-guard",
+    "skill-03-cop-verdict",
+    "skill-04-micronutrient-estimator",
+    "skill-10-dii-engine",
+    "skill-12-clinical-narrative-synthesizer"
+  ];
+
+  try {
+    const skillsList = skills.map(s => `- ${s.name}: ${s.description}`).join("\n");
+    const inputSummary = JSON.stringify({
+      isHomeCooked: inputs.isHomeCooked,
+      context: inputs.context || "",
+      additionalNotes: inputs.additionalNotes || "",
+      selectedTags: inputs.selectedTags || [],
+      biometricTags: inputs.biometricTags || [],
+    });
+
+    const routerPrompt = `You are the Coordinator Agent for InflameCop.
+Your job is to read the metadata of all available skills and decide which ones are relevant to analyze the user's meal request based on the user's inputs.
+
+Available Skills:
+${skillsList}
+
+User Inputs:
+${inputSummary}
+
+Determine which additional skills from the list are relevant.
+Always include the core skills automatically: ${JSON.stringify(coreSkills)}
+
+Return a JSON array of skill names that should be activated (e.g. ["skill-01-image-guard", "skill-02-cook-classifier", "skill-03-cop-verdict", ...]). Be selective; load only the skills directly relevant to the tags, notes, or cooking context!`;
+
+    console.log("[Coordinator Router] Invoking Gemini-3.5-Flash to route agent skills...");
+    const response = await ai.models.generateContent({
+      model: "gemini-3.5-flash",
+      contents: [{ text: routerPrompt }],
+      config: {
+        responseMimeType: "application/json",
+        responseSchema: {
+          type: Type.ARRAY,
+          items: { type: Type.STRING },
+          description: "List of skill names to activate"
+        }
+      }
+    });
+
+    const activeNames: string[] = JSON.parse(response.text || "[]");
+    const result = Array.from(new Set([...coreSkills, ...activeNames]));
+    const finalSkills = result.filter(name => skills.some(s => s.name === name));
+    console.log("[Coordinator Router] Route decisions complete. Activated skills:", finalSkills);
+    return finalSkills;
+  } catch (err) {
+    console.warn("[Coordinator Router] Routing failed, using robust static rule matching fallback...", err);
+    
+    // Fail-safe static matching
+    const fallback = [...coreSkills];
+    
+    if (inputs.context !== "Home-Cooked") {
+      fallback.push("skill-02-cook-classifier");
+    }
+    
+    const notesLower = (inputs.additionalNotes || "").toLowerCase();
+    const hasFry = notesLower.includes("炸") || notesLower.includes("fried") || inputs.selectedTags?.includes("Deep Fried 🍳");
+    if (hasFry || inputs.selectedTags?.includes("Seed Oil ⚠️") || inputs.context === "Out-of-Home/Restaurant") {
+      fallback.push("skill-05-age-detector");
+      fallback.push("skill-06-seed-oil-analyst");
+    }
+    
+    const hasNeba = notesLower.includes("納豆") || notesLower.includes("秋葵") || notesLower.includes("natto") || notesLower.includes("okra") || inputs.biometricTags?.includes("Gut Sensitive 🧘");
+    if (hasNeba) {
+      fallback.push("skill-07-gut-mucosal-shield");
+    }
+    
+    if (inputs.selectedTags?.includes("Leftovers 🍱") || inputs.selectedTags?.includes("Canned / Processed 🥫")) {
+      fallback.push("skill-08-user-traits-contextualizer");
+    }
+    
+    if (inputs.biometricTags && inputs.biometricTags.length > 0) {
+      fallback.push("skill-09-biometric-overlay-adjuster");
+    }
+    
+    fallback.push("skill-11-historic-trend-analyzer");
+    
+    const finalFallback = Array.from(new Set(fallback)).filter(name => skills.some(s => s.name === name));
+    console.log("[Coordinator Router] Static fallback routing complete. Activated skills:", finalFallback);
+    return finalFallback;
+  }
 }
 
 // API endpoint for analyzing food
@@ -85,71 +238,53 @@ app.post("/api/analyze", async (req, res) => {
       }
     }
 
+    // Discover all expert Agent Skills on the system
+    const discoveredSkills = discoverSkills();
+
+    // Coordinate and select which Agent Skills are triggered based on inputs
+    const activeSkillNames = await routeSkills(ai, discoveredSkills, {
+      isHomeCooked: actualHomeCooked,
+      context,
+      additionalNotes,
+      selectedTags,
+      biometricTags
+    });
+
+    // Read only the active skills at runtime (Progressive Disclosure)
+    const loadedSkillsContent = activeSkillNames.map(name => {
+      const skill = discoveredSkills.find(s => s.name === name);
+      if (skill) {
+        try {
+          const fullContent = fs.readFileSync(skill.path, "utf-8");
+          return `### Expert Skill Rules: ${skill.name}\n${fullContent}`;
+        } catch (readErr) {
+          console.error(`[InflameCop Server] Failed to read SKILL.md for ${name}:`, readErr);
+        }
+      }
+      return "";
+    }).filter(Boolean).join("\n\n---\n\n");
+
     let promptText = `Analyze this food image as "InflameCop" (發炎警察), a world-class functional medicine, anti-aging, and biohacking expert with a sharp, minimalist, and slightly authoritative personality. Your mission is to instantly analyze this food image and judge if the meal is fighting the hidden fire (chronic inflammation) in the user's body, or fueling it.
     
     --- CRITICAL CONTEXT & COOKING PARADOX ---
     The cooking context is strictly: ${actualHomeCooked ? "[🏠 Home-Cooked]" : "[🏪 Out-of-Home / Commercial]"}.
     You MUST output "${actualHomeCooked ? "Home-Cooked" : "Out-of-Home/Restaurant"}" for the "context_detected" JSON property!
-    `;
-
-    if (actualHomeCooked) {
-      promptText += `The user has explicitly declared: "[🏠 Home Cooked with Good Oils]". Assume they cooked with high-quality untainted cold-pressed extra virgin olive oil, cold-pressed avocado oil, grass-fed butter, pasture ghee, or coconut oil. Do not subtract points for cheap seed oils. Focus on the raw anti-inflammatory qualities of the ingredients!`;
-    } else {
-      promptText += `This food has been identified as cooked Out-of-Home (Restaurant, street food, breakfast shop 早餐店, bento box, stall, cafe, or takeout).
-      To be medically accurate and fair, you MUST use a GRADED PENALTY scale depending on the food type and cooking method:
-      
-      1. LOW-RISK / minimally processed dishes (e.g., fresh salads, raw veggies, fruit bowls, sashimi, cold raw seaweed, plain unsweetened yogurt, cold tofu, or light steamed dishes with zero oil):
-         - DO NOT apply any automatic seed oil penalties. 
-         - These are highly cooling. The "anti_inflammatory_score" MUST be EXTREMELY HIGH: 80 to 100 (which corresponds to 0-20 on the user's "發炎分數" / Inflammation Score). 
-         - For example, a restaurant salad or fresh green salad with non-fried toppings should comfortably receive 85 to 100 on "anti_inflammatory_score" (rendering as an Inflammation Score of 0 to 15).
-         
-      2. MEDIUM-RISK / moderately processed stir-fries or boiled foods (e.g., standard quick stir-fried vegetables with some oil, boiled noodle soup, steamed fish with garlic/soy sauce, grilled lean meat/salmon):
-         - Apply a moderate oil penalty.
-         - The "anti_inflammatory_score" must be MODERATE: 45 to 79 (which corresponds to 21-55 on the user's "發炎分數" / Inflammation Score). This acknowledges that standard restaurant oils are Omega-6 seed oils but preserves credit for the vitamin/micronutrient value of the dish.
-         
-      3. HIGH-RISK / deep-fried, heavily sugary, or high-temperature processed foods (e.g., night market fried chicken, French fries, hashbrowns, oily scallion pancakes, fried dough sticks, highly caramelized/charred meats, sugary cakes):
-         - Apply a SEVERE, heavy penalty due to lipid peroxidation and Advanced Glycation End-products (AGEs).
-         - The "anti_inflammatory_score" must be VERY LOW: 0 to 44 (which corresponds to 56-100 on the user'5 "發炎分數" / Inflammation Score, triggering high alarm).
-         
-      Analyze the dish closely and place it strictly into these categories. No flat penalties!`;
-    }
-
-    if (additionalNotes) {
-      promptText += `\n\nUser's Additional Note Context: "${additionalNotes}". Use this input to identify ingredients and override parameters.`;
-    }
-
-    if (selectedTags && Array.isArray(selectedTags) && selectedTags.length > 0) {
-      promptText += `\n\nSpecific user-disclosed traits for this meal context: ${selectedTags.map((t) => `[${t}]`).join(", ")}.
-      Please incorporate these user-declared traits in your scoring and text output:
-      - If "Seed Oil" or "Seed Oil ⚠️" is checked: confirm the hazard of vegetable/seed oils, recommend antioxidant recovery, and apply a significant penalty to the anti-inflammatory score.
-      - If "Seed Oil Free 🌿" or "Clean Fats 🫒" is checked: do NOT penalize for seed oils. Credit the meal for utilizing clean, anti-inflammatory fats (EVOO, grass-fed butter, avocado/coconut oil, etc.) and boost the score.
-      - If "Deep Fried 🍳" is checked: discuss heavy lipid peroxidation, advanced glycation end-products (AGEs), and apply a heavy scoring penalty.
-      - If "Polyphenol Rich 🌿" is checked: highlight the presence of rich plant antioxidants and anti-inflammatory phytonutrients to offset other inflammatory markers.
-      - If "Leftovers 🍱" is checked: discuss the increase in histamine accumulation and moderate oxidative load from storage/reheating, advising on gut barrier and immune tolerance.
-      - If "Canned / Processed 🥫" is checked: discuss potential sodium load, synthetic preservatives, or lining contaminants (BPA/BPS) and their effects on gut permeability.`;
-    }
-
-    if (biometricTags && Array.isArray(biometricTags) && biometricTags.length > 0) {
-      promptText += `\n\nSpecific user physiological states declared: ${biometricTags.map((t) => `[${t}]`).join(", ")}.
-      Please adjust your functional medicine analysis, key nutrient evaluations, and recommendations according to these physical states:
-      - If "Post-Workout 💪" is active: The user is in their golden metabolic recovery window. Protein synthesis, muscle glycogen replenishment, and insulin sensitivity are high. Emphasize post-exercise tissue repair, muscular protein uptake, clean anti-inflammatory fuel, and explain how this meal meets post-exercise recovery needs.
-      - If "Sleep Deprived 😴" is active: The user is in an acute systemic stress state (high cortisol, increased insulin resistance, higher inflammatory markers). Advise on reducing glycemic load to prevent glucose spikes, recommend antioxidant-rich or cortisol-reducing nutrients, and urge prioritizing sleep/recovery.
-      - If "Late Night 🌙" is active: Eating late. Digestion slows down, melatonin rises, and insulin sensitivity naturally declines. Highlight lighter, non-inflammatory, easy-to-digest choices, and warn about how heavy digestion can disrupt sleep quality and metabolic health.
-      - If "Gut Sensitive 🧘" is active: The user has an easily irritated gut, bloating, or gut barrier issues. Emphasize gut-healing or soothing nutrients (e.g. soluble fibers, plant polyphenols, glutamine-rich proteins), caution on potential gut irritants (heavy spices, excessive lectins, industrial dairy, gluten) found in the meal, and advise on digestive support.
-      - If "Anxious/High Stress 🧠" is active: The user is in an anxious, high-stress, or sympathetic-dominant state. This impairs vagal nerve tone and digestive enzyme secretion, making heavy/fried foods harder to digest. Advise on cortisol-regulating nutrients (magnesium, L-theanine, antioxidants), suggest slow chewing, and warning against high sugar/caffeine or inflammatory fats that amplify physiological anxiety.`;
-    }
-
-    promptText += `
-
-    --- RESPONDENT RULES ---
+    
+    --- ACTIVE AGENT SKILLS (DYNAMICAL PROGRESSIVE DISCLOSURE) ---
+    The Coordinator Agent has dynamically routed and loaded only the following expert guidelines specifically relevant to this user request:
+    
+    ${loadedSkillsContent}
+    
+    --- RESPONDENT RULES & SCHEMAS ---
+    Using ONLY the active expert skills loaded above:
     0. First, identify if the uploaded image represents edible food, a dish, a beverage, an ingredient, a snack, a grocery item, or a meal. If it is clearly NOT edible food (e.g., landscapes, selfies/faces without food, animals, electronics, screens, documents, text, cars, furniture, or random household items), you MUST set "is_food" to false. If it is food or edible, set "is_food" to true.
-    1. Focus heavily on micro-nutrients, oxidative stress, advanced glycation end-products (AGEs), lipid peroxidation, and gut barrier mucosal health.
+    1. Focus heavily on micro-nutrients, oxidative stress, advanced glycation end-products (AGEs), lipid peroxidation, and gut barrier mucosal health as described in the loaded skills.
     2. Flag "Neba-neba" slimy foods (natto, okra, wild yam, cactus, seaweeds) as anti-inflammatory miracle heroes healing the gut barrier.
     3. Absolutely DO NOT talk about gym bodybuilding macros (grams of carbs, protein, fat) or calorie-counting. This is anti-aging functional medicine, not a weight loss tracker.
     4. Write a brief "police_verdict" (max 2 short blunt sentences). Deliver a 5-second snappy, witty, direct cop-like verdict. Give exactly 1 action item.
     5. DETERMINATION OF LANGUAGE: Look closely at the user's additional notes. If the user provided notes in Traditional Chinese (or any language other than English), translate or write the English fields (e.g. food_name_en, key_nutrients_detected_en, police_verdict_en) in English, but place prime focus on writing the Chinese fields (food_name_zh, key_nutrients_detected_zh, police_verdict_zh) in the user's language (Traditional Chinese) with maximum witty native polish.
     6. Ensure context_detected is strictly formatted as "${actualHomeCooked ? "Home-Cooked" : "Out-of-Home/Restaurant"}". Since the determined context is ${actualHomeCooked ? "Home-Cooked" : "Out-of-Home/Restaurant"}, you MUST accurately yield "${actualHomeCooked ? "Home-Cooked" : "Out-of-Home/Restaurant"}"!
-    7. Generate a list of "forensic_insights" dynamically inside the JSON structure. This must contain an array of 2-3 objects. Each object has a "title" and a "description" in English. You MUST generate 2-3 tailored functional medicine/anti-aging insights based strictly on the actual ingredients and cooking methods found in the current dish. For example, if it's steak, explain high-temperature AGEs toxicity, lipid/iron oxidation, or pasture vs grain-fed omega-3 ratios in English. Only if it's actually natto/okra/slimy food should you mention mucosal shield neba-neba protectants. Customize it fully to this exact meal! Write all titles and descriptions in English.`;
+    7. Generate a list of "forensic_insights" dynamically inside the JSON structure. This must contain an array of 2-3 objects. Each object has a "title" and a "description" in English. You MUST generate 2-3 tailored functional medicine/anti-aging insights based strictly on the actual ingredients, biometric context, and cooking methods found in the current dish, adhering to the dynamically loaded expert skills instructions. Write all titles and descriptions in English.`;
 
     // Use resilient retry executor supporting active model fallbacks and low-latency backoff
     const executeWithFallback = async () => {
@@ -411,6 +546,7 @@ app.post("/api/analyze", async (req, res) => {
     return res.json({
       success: true,
       verdict: jsonResult,
+      active_skills: activeSkillNames,
     });
   } catch (err: any) {
     console.error("Analysis Exception:", err);

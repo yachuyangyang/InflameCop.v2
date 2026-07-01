@@ -15,6 +15,9 @@ import {
   HelpCircle
 } from "lucide-react";
 import { InflameVerdict } from "./types";
+import { ActiveVerdictView } from "./components/ActiveVerdictView";
+import { HistoryLedger } from "./components/HistoryLedger";
+import { MetricRadarChart } from "./components/MetricRadarChart";
 
 // Helper to bold text inside **...**
 function parseBoldText(text: string) {
@@ -309,6 +312,7 @@ export default function App() {
   };
   const [loading, setLoading] = useState<boolean>(false);
   const [verdict, setVerdict] = useState<InflameVerdict | null>(null);
+  const [activeSkills, setActiveSkills] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [liveUtcTime, setLiveUtcTime] = useState<string>("");
   const [activeTab, setActiveTab] = useState<"verdict" | "knowledge" | "history" | "trend">("verdict");
@@ -607,6 +611,7 @@ export default function App() {
       }
 
       setVerdict(data.verdict);
+      setActiveSkills(data.active_skills || []);
       setActiveTab("verdict");
 
       // Save to localStorage scan ledger
@@ -618,7 +623,8 @@ export default function App() {
         additionalNotes: additionalNotes,
         selectedTags: isHomeCooked ? homeCookedTags : restaurantTags,
         biometricTags: biometricTags,
-        verdict: data.verdict
+        verdict: data.verdict,
+        active_skills: data.active_skills || []
       };
 
       setHistory(prev => {
@@ -1141,159 +1147,23 @@ export default function App() {
                 </div>
               )}
 
-              {verdict && !loading && (() => {
-                const isChineseInput = /[\u4e00-\u9fa5]/.test(additionalNotes || "");
-                const inflammationScore = 100 - verdict.anti_inflammatory_score;
-                return (
-                   <div className="space-y-6">
-                    
-                    {/* Visual Title Header */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-800 pb-4">
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <span className="text-[10px] bg-zinc-950 text-zinc-400 px-2.5 py-0.5 rounded border border-zinc-850 font-sans">
-                            Identified food
-                          </span>
-                          <span className={`text-[10px] px-2 py-0.5 rounded uppercase font-bold border font-sans ${getStatusColor(verdict.inflammation_status)}`}>
-                            {verdict.inflammation_status === "Anti-inflammatory" ? "Cooling" : verdict.inflammation_status === "Neutral" ? "Neutral" : "Inflammatory"}
-                          </span>
-                        </div>
-                        <h3 className="text-xl font-bold font-sans text-white mt-1.5">
-                          {isChineseInput ? verdict.food_name_zh : verdict.food_name_en}
-                        </h3>
-                        {isChineseInput && (
-                          <p className="text-xs text-zinc-400 font-sans">{verdict.food_name_en}</p>
-                        )}
-                      </div>
-
-                      {/* Detected Context plate indicator */}
-                      <div className="text-right text-xs font-sans">
-                        <span className="text-zinc-500 block">Cooking context</span>
-                        <span className={`font-bold transition-colors ${
-                          verdict.context_detected.includes("Home") ? "text-emerald-400" : "text-amber-400"
-                        }`}>
-                          {verdict.context_detected.includes("Home") ? "🏠 Home cooked" : "🏪 Commercial oil suspected"}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Primary Score Dial */}
-                    <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-                      
-                      <div className="md:col-span-5 flex flex-col items-center justify-center text-center p-4 rounded-xl bg-zinc-950/80 border border-zinc-850">
-                        <span className="text-[11px] font-sans text-zinc-450 font-semibold block mb-2">
-                          發炎分數 (Inflammation Score)
-                        </span>
-                        <div className={`relative h-24 w-24 flex items-center justify-center rounded-full border-4 border-zinc-900 ${getScoreBg(inflammationScore)}`}>
-                          <div className="text-center">
-                            <span className="text-3xl font-extrabold font-sans text-white">
-                              {inflammationScore}
-                            </span>
-                            <span className="text-zinc-500 text-xs block font-sans">/100</span>
-                          </div>
-                        </div>
-                        <span className="text-xs font-semibold text-zinc-300 mt-2.5 font-sans">
-                          {inflammationScore <= 25 ? "☘️ 低發炎範疇" : inflammationScore <= 55 ? "⚡ 中度發炎警告" : "⛔ 高發炎警報"}
-                        </span>
-                      </div>
-
-                      {/* Officer Summary Callout */}
-                      <div className="md:col-span-7 space-y-3.5">
-                        <div className="bg-orange-500/5 hover:bg-orange-500/10 transition-colors border border-orange-500/20 rounded-lg p-4 relative">
-                          <div className="absolute top-2.5 right-2 aistudio-badge bg-rose-500/15 border border-rose-500/30 rounded text-[9px] font-sans px-2 py-0.5 text-rose-400 uppercase tracking-widest font-semibold">
-                            Verdict Case File
-                          </div>
-                          <h4 className="text-orange-400 font-sans text-xs uppercase tracking-wider font-bold mb-1.5 flex items-center gap-1">
-                            🚨 {isChineseInput ? "發炎偵查報告" : "Forensic verdict report"}
-                          </h4>
-                          <p className="text-xs text-zinc-200 leading-relaxed font-sans">
-                            {isChineseInput ? verdict.police_verdict_zh : verdict.police_verdict_en}
-                          </p>
-                        </div>
-
-                        {isChineseInput && (
-                          <div className="bg-zinc-950/60 border border-zinc-850 p-3 rounded-lg text-xs">
-                            <h4 className="text-zinc-400 font-sans text-[10px] uppercase font-bold tracking-wider mb-1">
-                              English analysis translation
-                            </h4>
-                            <p className="text-zinc-450 leading-relaxed">
-                              {verdict.police_verdict_en}
-                            </p>
-                          </div>
-                        )}
-                      </div>
-
-                    </div>
-
-                    {/* Identified key nutrients & micro factors */}
-                    <div className="space-y-3">
-                      <h4 className="text-xs font-sans text-zinc-400 uppercase tracking-wider border-b border-zinc-850 pb-1">
-                        Detected biomarkers & nutrients:
-                      </h4>
-                      
-                      <div className="grid grid-cols-1 gap-3.5">
-                        
-                        <div className="bg-zinc-950/40 border border-zinc-850/60 rounded-lg p-3 space-y-2">
-                          <span className="text-[10px] font-sans text-zinc-500 block uppercase">
-                            {isChineseInput ? "偵測到的生化因子 (繁體中文)" : "Key detected biomarkers"}
-                          </span>
-                          <div className="flex flex-wrap gap-1.5">
-                            {(isChineseInput ? verdict.key_nutrients_detected_zh : verdict.key_nutrients_detected_en).map((item, i) => {
-                              const isPro = item.includes("劣質") || item.includes("氧化") || item.includes("高") || item.includes("AGEs") || item.includes("Omega-6") || item.toLowerCase().includes("omega-6") || item.toLowerCase().includes("oxidized") || item.toLowerCase().includes("high") || item.toLowerCase().includes("sugar") || item.toLowerCase().includes("glycation");
-                              return (
-                                <span 
-                                  key={i} 
-                                  className={`text-[11px] px-2.5 py-1 rounded font-sans flex items-center gap-1.5 ${
-                                    isPro 
-                                      ? "bg-red-950/40 text-red-350 border border-red-900/40" 
-                                      : "bg-emerald-950/40 text-emerald-300 border border-emerald-900/30"
-                                  }`}
-                                >
-                                  <span className="text-[10px]">
-                                    {isPro ? "⚡" : "✓"}
-                                  </span>
-                                  {item}
-                                </span>
-                              );
-                            })}
-                          </div>
-                        </div>
-
-                      </div>
-                    </div>
-
-                    {/* Safe Advice Badge footer */}
-                    <div className="bg-zinc-950 border border-zinc-850 p-3.5 rounded-lg text-xs leading-relaxed flex items-start gap-3">
-                      <Info className="w-5 h-5 text-indigo-400 flex-shrink-0 mt-0.5" />
-                      <p className="text-zinc-400 font-sans">
-                        <strong>Functional medicine note:</strong> Cooking temperature, food synergy, and oil choice govern gut mucosal health. Clean meals protect against skin aging and preserve cellular mitochondria. Refuse low-cost canola or soybean salad oils when eating out.
-                      </p>
-                    </div>
-
-                  </div>
-                );
-              })()}
-
-              {/* Action reset state */}
               {verdict && !loading && (
-                <div className="border-t border-zinc-850 mt-5 pt-3.5 flex justify-end">
-                  <button
-                    onClick={() => {
-                      setVerdict(null);
-                      setPreviewUrl("");
-                      setImageFile(null);
-                      setError(null);
-                      setAdditionalNotes("");
-                      setBiometricTags([]);
-                      setIsHomeCooked(false);
-                      setRestaurantTags([]);
-                      setHomeCookedTags([]);
-                    }}
-                    className="text-xs bg-zinc-900 hover:bg-zinc-800 text-zinc-300 px-4 py-2 border border-zinc-805 rounded font-sans flex items-center gap-1.5 hover:text-white transition-all"
-                  >
-                    Clear plate and scan again <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
+                <ActiveVerdictView
+                  verdict={verdict}
+                  additionalNotes={additionalNotes}
+                  activeSkills={activeSkills}
+                  onReset={() => {
+                    setVerdict(null);
+                    setPreviewUrl("");
+                    setImageFile(null);
+                    setError(null);
+                    setAdditionalNotes("");
+                    setBiometricTags([]);
+                    setIsHomeCooked(false);
+                    setRestaurantTags([]);
+                    setHomeCookedTags([]);
+                  }}
+                />
               )}
 
             </div>
@@ -1360,106 +1230,26 @@ export default function App() {
           )}
 
           {activeTab === "history" && (
-            <div className="bg-zinc-900/60 border border-zinc-850 rounded-xl p-5 min-h-[450px] space-y-5">
-              <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
-                <div>
-                  <h3 className="text-sm font-semibold tracking-wide text-white font-sans flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-emerald-400" /> Local Scan Ledger
-                  </h3>
-                  <p className="text-xs text-zinc-400 font-sans mt-0.5">
-                    Your historical inflammation analysis logs stored locally in your browser. Click any record to reload its details.
-                  </p>
-                </div>
-                {history.length > 0 && (
-                  <button
-                    onClick={clearHistory}
-                    className="text-xs text-rose-400 hover:text-rose-300 bg-rose-950/20 hover:bg-rose-950/35 py-1.5 px-3 rounded border border-rose-900/40 font-sans transition-colors"
-                  >
-                    Clear Ledger
-                  </button>
-                )}
-              </div>
-
-              {history.length === 0 ? (
-                <div className="text-center py-16 text-zinc-500 font-sans space-y-3">
-                  <Clock className="w-10 h-10 text-zinc-650 mx-auto" />
-                  <p className="text-xs font-semibold text-zinc-300">No scan history recorded yet</p>
-                  <p className="text-[11px] text-zinc-550 max-w-xs mx-auto">
-                    Upload a photo of your meal or use a pre-configured option to trigger your first "Fire Scan". Logs will automatically populate here.
-                  </p>
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 gap-3 max-h-[500px] overflow-y-auto pr-1">
-                  {history.map((item) => {
-                    const v = item.verdict;
-                    if (!v) return null;
-                    const inflammationScore = 100 - v.anti_inflammatory_score;
-                    
-                    return (
-                      <div
-                        key={item.id}
-                        onClick={() => {
-                          setVerdict(v);
-                          setPreviewUrl(item.image);
-                          setIsHomeCooked(item.isHomeCooked);
-                          setAdditionalNotes(item.additionalNotes || "");
-                          if (item.isHomeCooked) {
-                            setHomeCookedTags(item.selectedTags || []);
-                          } else {
-                            setRestaurantTags(item.selectedTags || []);
-                          }
-                          setBiometricTags(item.biometricTags || []);
-                          setActiveTab("verdict");
-                        }}
-                        className="p-3 bg-zinc-950/80 rounded-lg border border-zinc-850 hover:border-zinc-750 transition-all cursor-pointer flex items-center justify-between gap-4 group"
-                      >
-                        <div className="flex items-center gap-3 min-w-0">
-                          {item.image ? (
-                            <img
-                              src={item.image}
-                              alt={v.food_name_en || v.food_name_zh}
-                              className="w-12 h-12 rounded object-cover border border-zinc-800 flex-shrink-0"
-                              referrerPolicy="no-referrer"
-                            />
-                          ) : (
-                            <div className="w-12 h-12 rounded bg-zinc-900 border border-zinc-850 flex items-center justify-center text-zinc-600 flex-shrink-0">
-                              <Flame className="w-5 h-5" />
-                            </div>
-                          )}
-                          <div className="min-w-0">
-                            <h4 className="text-xs font-bold text-zinc-200 truncate group-hover:text-rose-400 transition-colors font-sans">
-                              {v.food_name_en || v.food_name_zh} {v.food_name_en && v.food_name_zh && <span className="text-zinc-500 font-normal font-sans text-[10px]">({v.food_name_zh})</span>}
-                            </h4>
-                            <p className="text-[10px] text-zinc-500 font-mono mt-0.5">
-                              {new Date(item.timestamp).toLocaleString("en-US")} | {v.context_detected === "Home-Cooked" ? "🏠 Home-Cooked" : "🏪 Restaurant"}
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="flex items-center gap-3 flex-shrink-0">
-                          <div className="text-right">
-                            <span className="text-[10px] text-zinc-500 font-sans block">Inflame Score</span>
-                            <span className={`text-xs font-bold font-mono ${
-                              inflammationScore >= 56 ? "text-rose-400" : inflammationScore >= 21 ? "text-orange-400" : "text-emerald-400"
-                            }`}>
-                              {inflammationScore} / 100
-                            </span>
-                          </div>
-                          
-                          <button
-                            onClick={(e) => deleteHistoryItem(item.id, e)}
-                            className="p-1.5 rounded bg-zinc-900 border border-zinc-850 text-zinc-500 hover:text-rose-400 hover:border-rose-950 hover:bg-rose-950/20 transition-all cursor-pointer"
-                            title="Delete record"
-                          >
-                            <X className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
+            <HistoryLedger
+              history={history}
+              onClear={clearHistory}
+              onSelect={(item) => {
+                const v = item.verdict;
+                if (!v) return;
+                setVerdict(v);
+                setPreviewUrl(item.image);
+                setIsHomeCooked(item.isHomeCooked);
+                setAdditionalNotes(item.additionalNotes || "");
+                if (item.isHomeCooked) {
+                  setHomeCookedTags(item.selectedTags || []);
+                } else {
+                  setRestaurantTags(item.selectedTags || []);
+                }
+                setBiometricTags(item.biometricTags || []);
+                setActiveTab("verdict");
+              }}
+              onDelete={deleteHistoryItem}
+            />
           )}
 
           {activeTab === "trend" && (
@@ -1636,100 +1426,7 @@ export default function App() {
                     </div>
 
                     <div className="h-44 w-full">
-                      {(() => {
-                        const chartData = [...history].reverse();
-                        const width = 500;
-                        const height = 140;
-                        const paddingX = 40;
-                        const paddingY = 20;
-
-                        if (chartData.length < 1) return null;
-
-                        const points = chartData.map((item, index) => {
-                          const v = item.verdict;
-                          const score = v ? (100 - v.anti_inflammatory_score) : 50;
-                          const x = paddingX + (index * (width - paddingX * 2)) / (chartData.length === 1 ? 1 : chartData.length - 1);
-                          const y = height - paddingY - (score * (height - paddingY * 2)) / 100;
-                          return { x, y, score, name: v ? (v.food_name_en || v.food_name_zh) : "Unknown" };
-                        });
-
-                        let d = "";
-                        points.forEach((p, idx) => {
-                          if (idx === 0) d += `M ${p.x} ${p.y}`;
-                          else d += ` L ${p.x} ${p.y}`;
-                        });
-
-                        return (
-                          <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-full">
-                            <line x1={paddingX} y1={paddingY} x2={width - paddingX} y2={paddingY} stroke="#1f2937" strokeDasharray="3,3" />
-                            <line x1={paddingX} y1={(height) / 2} x2={width - paddingX} y2={(height) / 2} stroke="#1f2937" strokeDasharray="3,3" />
-                            <line x1={paddingX} y1={height - paddingY} x2={width - paddingX} y2={height - paddingY} stroke="#374151" />
-
-                            <text x={paddingX - 10} y={paddingY + 4} fill="#6b7280" fontSize="8" textAnchor="end" className="font-mono">100</text>
-                            <text x={paddingX - 10} y={(height) / 2 + 3} fill="#6b7280" fontSize="8" textAnchor="end" className="font-mono">50</text>
-                            <text x={paddingX - 10} y={height - paddingY + 3} fill="#6b7280" fontSize="8" textAnchor="end" className="font-mono">0</text>
-
-                            {points.length > 1 && (
-                              <path
-                                d={d}
-                                fill="none"
-                                stroke="url(#line-grad)"
-                                strokeWidth="3"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                              />
-                            )}
-
-                            {points.map((p, idx) => (
-                              <g key={idx} className="group cursor-pointer">
-                                <circle
-                                  cx={p.x}
-                                  cy={p.y}
-                                  r="4"
-                                  fill={p.score >= 56 ? "#f87171" : p.score >= 21 ? "#fb923c" : "#34d399"}
-                                  stroke="#09090b"
-                                  strokeWidth="1.5"
-                                />
-                                <circle
-                                  cx={p.x}
-                                  cy={p.y}
-                                  r="8"
-                                  fill="transparent"
-                                  className="hover:fill-zinc-400/20 transition-all"
-                                />
-                                <title>{`${p.name}: ${p.score} pts`}</title>
-                              </g>
-                            ))}
-
-                            {points.map((p, idx) => {
-                              const item = chartData[idx];
-                              const dObj = new Date(item.timestamp);
-                              const dateStr = `${dObj.getMonth() + 1}/${dObj.getDate()}`;
-                              return (
-                                <text
-                                  key={idx}
-                                  x={p.x}
-                                  y={height - 4}
-                                  fill="#9ca3af"
-                                  fontSize="7"
-                                  textAnchor="middle"
-                                  className="font-mono"
-                                >
-                                  {dateStr}
-                                </text>
-                              );
-                            })}
-
-                            <defs>
-                              <linearGradient id="line-grad" x1="0" y1="0" x2="1" y2="0">
-                                <stop offset="0%" stopColor="#f43f5e" />
-                                <stop offset="50%" stopColor="#fb923c" />
-                                <stop offset="100%" stopColor="#10b981" />
-                              </linearGradient>
-                            </defs>
-                          </svg>
-                        );
-                      })()}
+                      <MetricRadarChart history={history} />
                     </div>
                   </div>
 
