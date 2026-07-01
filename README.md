@@ -184,8 +184,10 @@ flowchart TD
 - Coordinator Agent: Processes the raw user upload through the Context Router, which coordinates processing by utilizing the Resilient Model Fallback Pool to guarantee zero downtime and maximum reliability.
 
 ### Secialist Skills Layer
+ <br>
 
- **Secialist Skills List**
+ **(1) Secialist Skills List**
+ <br>
  <br>
 InflameCop implements a production-grade Agent Skills architecture designed to mitigate **Context Rot** and eliminate the attention dilution inherent in traditional LLM pipelines. Instead of relying on a fragile, single monolithic prompt—which frequently triggers **stochastic hallucinations** and cost overruns—the system utilizes **Progressive Disclosure** via a centralized Context Router. 
 
@@ -223,8 +225,10 @@ InflameCop implements a production-grade Agent Skills architecture designed to m
 
 <br>
 
-**Specialist Skills Catalog** 
+**(2) Specialist Skills Catalog** 
 <br>
+<br>
+
 By executing 12 highly codified clinical and biochemical skills as isolated semantic APIs, InflameCop dynamically loads prompt fragments and data structures on demand. This runtime orchestration architecture achieves up to a **98% reduction in active context windows** and strictly enforces **deterministic data boundaries** across all tool, database, and inference layers.
 
 > [!NOTE]
