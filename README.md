@@ -420,16 +420,21 @@ Utilizes explicit, strongly-typed JSON schemas for Simulated Model Context Proto
 
 ## 🚀 Quick Start
 
-### Option 1. Run in Google AI Studio (Recommended)
+**⭐ Open in Google AI Studio** <br>
+🔗: https://ai.studio/apps/26eb5cbc-86a0-4baa-be75-3c7b8ef3b38b
+
+<br>
+
+**Option 1. Run in Google AI Studio (Recommended)** <br>
 
 1. Fork or clone this repository.
 2. Open the project in **Google AI Studio**.
 3. Create a `.env.local` file and add your Gemini API key.
 4. Click **Run** to launch InflameCop.
 
+ <br>
 
-
-### Option 2. Run Locally
+**Option 2. Run Locally** <br>
 
 **Prerequisites** <br>
 
@@ -625,19 +630,3 @@ Golden Scenarios / Reference Database / Red-Team Prompts
 <br>
 
 
-# Run and deploy your AI Studio app
-
-This contains everything you need to run your app locally.
-
-View your app in AI Studio: https://ai.studio/apps/26eb5cbc-86a0-4baa-be75-3c7b8ef3b38b
-
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
