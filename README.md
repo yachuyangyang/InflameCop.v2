@@ -5,41 +5,28 @@
 Instead of focusing on calories or macronutrients, InflameCop applies evidence-based functional medicine principles to detect inflammatory ingredients, evaluate physiological vulnerabilities, and generate personalized clinical insights through a modular, dynamically orchestrated agent architecture.
 
 
-### 🏆 Key Features
 
-✅ Analyze food photos for cellular inflammation risk in seconds
+## 🏆 Key Features
 
-✅ Detect hidden inflammatory triggers (AGEs, oxidized seed oils, high-heat cooking)
+✅ Analyze meal photos for hidden cellular inflammation risks in seconds
 
-✅ Personalized recommendations using biometric & lifestyle context
+✅ Detect invisible inflammatory triggers
+(AGEs, oxidized seed oils, high-heat cooking, refined carbohydrates)
 
-✅ Long-term inflammation trend tracking across meal history
+✅ Deliver personalized recommendations
+using biometric, lifestyle, and dietary context
 
-✅ Gamified "Witty Cop Verdict" for engaging health coaching
+✅ Track long-term inflammation trends
+through a privacy-first personal health ledger
 
-✅ Privacy-first local health ledger (no cloud storage)
+✅ Explain findings with evidence-grounded clinical insights
+instead of calorie or macronutrient counting
 
-✅ Dynamic Agent Skills architecture with on-demand skill loading
+✅ Gamify healthy eating with the Witty Cop Verdict
+for engaging and actionable health coaching
 
-✅ Evidence-grounded clinical reasoning powered by deterministic ingredient knowledge
 
-## ⚙️ Technical Highlights
 
-✅ **12 Modular Agent Skills** following the Agent Skills Standard
-
-✅ **Coordinator Agent** with dynamic routing & Progressive Disclosure (~98% context reduction)
-
-✅ **Gemini Multimodal Analysis** for food image understanding and clinical reasoning
-
-✅ **MCP-compatible Grounding Layer** for deterministic ingredient knowledge and user history
-
-✅ **Responsible AI by Design** (non-food detection, calorie blocking, factual grounding)
-
-✅ **Golden Scenario Evaluation Framework** with safety, grounding, and latency benchmarks
-
-✅ **Spec-Driven Development** using **AGENTS.md**, **SKILL.md**, and `/specs`
-
-✅ **Production-ready Architecture** built with React, Express, TypeScript, and Google AI Studio
 
 
 
@@ -67,6 +54,27 @@ Instead of focusing on calories or macronutrients, InflameCop applies evidence-b
 | **4** | 📚 **Deterministic Grounding** | LLMs may hallucinate ingredient properties or health claims. | An **MCP-compatible Grounding Layer** provides deterministic ingredient knowledge, clinical references, and user history. |
 | **5** | 🛡️ **Responsible AI** | Traditional nutrition apps encourage calorie obsession and unsafe dietary behaviors. | Multi-layer guardrails enforce **non-food detection**, **calorie leakage prevention**, and evidence-based functional medicine recommendations. |
 | **6** | 📈 **Continuous Evaluation** | Users cannot verify whether AI recommendations are reliable. | A built-in **Golden Scenario Evaluation Framework** validates routing accuracy, factual grounding, safety, and latency. |
+
+---
+# 4. Technical Highlights
+
+### Agent Design
+
+✅ 12 Modular Agent Skills
+
+✅ Coordinator Agent + Progressive Disclosure
+
+✅ MCP-compatible Grounding Layer
+
+✅ Responsible AI Guardrails
+
+### Engineering
+
+✅ Golden Scenario Evaluation Framework
+
+✅ Spec-Driven Development
+
+✅ Production-ready React + Express + TypeScript
 
 ---
 # 4. Architecture
@@ -816,25 +824,6 @@ The evaluation includes:
 >
 > Instead of loading all 12 expert prompts into every request, the Coordinator Agent first identifies the user's context and dynamically activates only the required Agent Skills. This Progressive Disclosure architecture dramatically reduces context size, token consumption, and inference latency while maintaining high reasoning quality.
 
-## 🏗️ Architecture Highlights
-
-- 🤖 **Agent-Native Design**
-  Built around autonomous Coordinator + Skill orchestration instead of a monolithic prompt, enabling scalable, maintainable, and production-ready AI workflows.
-  
-- 🎯 **Coordinator-Based Orchestration**  
-  A central Coordinator Agent classifies each request and dynamically dispatches it to the appropriate combination of specialized skills.
-
-- 🧩 **12 Modular Agent Skills**  
-  Specialized reasoning modules covering Gut Health, AGEs Detection, Seed Oil Analysis, Functional Medicine, and other nutrition domains.
-
-- 📦 **Progressive Disclosure Architecture**  
-  Loads only the required skill prompts, reducing the active context window by approximately **98%** and mitigating long-context reasoning degradation.
-
-- 🗄️ **Deterministic REST API Integration**  
-  Local Express API endpoints simulate the MCP specification to provide structured ingredient data, clinical references, and user history for grounded reasoning.
-
-- 🛡️ **Clinical Safety Guardrails**  
-  System-level policies prevent calorie and macronutrient discussions while encouraging evidence-informed nutritional guidance.
 
 ## 🌍 Real-World Impact
 
@@ -853,15 +842,190 @@ The evaluation includes:
 
 <br>
 
-# 8. Project Structure
-# 9. Hackathon Requirements Coverage
-# 10. Google AI Agents Intensive Course Mapping
-# 11. Development Timeline
-# 12. Future Roadmap
-# 13. References
+# 8. 📁 Project Structure
 
-# 14. Sample Analysis Output
-# 15. 🎓 Technologies Used
-# 16. 👥 Authors
-# 17. 🙏 Acknowledgments
+```text
+inflame-cop/
+├── server.ts                    # Full-stack Express server (Coordinator & API routes)
+├── AGENTS.md                    # Instructions and constraints for AI coding agents
+├── package.json                 # Project dependencies and build scripts
+├── .env.example                 # Environment variable template
+│
+├── specs/                       # Source of truth (Spec-Driven Development)
+│   ├── PRODUCT_SPEC.md
+│   ├── ARCHITECTURE_SPEC.md
+│   └── EVALUATION_SPEC.md
+│
+├── skills/                      # Agent Skills (Progressive Disclosure)
+│   ├── skill-01-image-guard/
+│   ├── skill-02-cook-classifier/
+│   ├── skill-03-cop-verdict/
+│   ├── skill-04-micronutrient/
+│   ├── skill-05-age-detector/
+│   ├── skill-06-seed-oil-analyst/
+│   ├── skill-07-gut-mucosal-shield/
+│   ├── skill-08-user-traits/
+│   ├── skill-09-biometric/
+│   ├── skill-10-dii-engine/
+│   ├── skill-11-historic-trend/
+│   └── skill-12-clinical-report/
+│
+├── src/
+│   ├── App.tsx
+│   ├── main.tsx
+│   ├── presets.ts
+│   ├── types.ts
+│   └── components/
+│       ├── ActiveVerdictView.tsx
+│       ├── HistoryLedger.tsx
+│       └── MetricRadarChart.tsx
+│
+└── README.md
+```
+
+### Key Directories
+
+| Directory | Purpose |
+|-----------|---------|
+| `/specs` | Source of truth following Spec-Driven Development |
+| `/skills` | 12 dynamically loaded Agent Skills following the Agent Skills Standard |
+| `/src` | React frontend and UI components |
+| `server.ts` | Coordinator Agent, routing, MCP-compatible tools, and Gemini orchestration |
+| `AGENTS.md` | Instructions for AI coding agents working on this repository |
+
+# 9. ✅ Hackathon Requirements Coverage
+
+- **Requirement:** Demonstrate at least **3 key concepts** from the **Google AI Agents Intensive** course.
+- **Results:** **6 / 6 concepts** *(exceeds requirement)*
+
+<br>
+
+**Legend**
+
+- ✅ Fully implemented
+- 🔄 Implemented using an alternative architecture or compatible design
+  
+
+| # | Key Concept | InflameCop Implementation | Evidence | ✓ |
+|:-:|-------------|---------------------------|----------|:-:|
+| **1** | **Agent / Multi-Agent System (ADK)** | Coordinator Agent orchestrates **12 specialized Agent Skills** through Progressive Disclosure and dynamic routing. | [Agent and Agent Skills Architecture](#agent-and-agent-skills-architecture) + `server.ts` | ✅ |
+| **2** | **MCP Server** | Uses an MCP-compatible grounding architecture instead of a standalone MCP Server. For this single-agent, single-runtime application, lightweight local REST resources provide the same deterministic knowledge retrieval while reducing deployment complexity and improving hackathon reproducibility. | [Runtime Architecture](#runtime-architecture) | 🔄 |
+| **3** | **Agent Skills** | **12 reusable Agent Skills** encapsulating prompts, guardrails, MCP tools, and structured outputs. |   [Agent and Agent Skills Architecture](#agent-and-agent-skills-architecture)+`skills/` | ✅ |
+| **4** | **Security Features** | Image validation, hallucination prevention, calorie leakage protection, and Responsible AI guardrails. | [Security Architecture](#security-architecture) + [Evaluation Summary](#-evaluation-summary) + `server.ts` | ✅ |
+| **5** | **Deployability** | Production-ready web application with streaming responses, structured JSON outputs, and cloud deployment. | Live Demo | ✅ |
+| **6** | **Antigravity** | AI-assisted development workflow powered by Google Antigravity CLI for rapid prototyping and iteration. | Demo Video | ✅ |
+
+
+# 10. 🎓 Google AI Agents Intensive Course Mapping
+
+InflameCop intentionally applies the engineering principles introduced throughout Google's **5-Day AI Agents Intensive Course**, translating them into a production-oriented AI Agent system.
+
+<br>
+
+**Legend**
+- ✅ Fully implemented
+- 🔄 Implemented using an alternative architecture or compatible design
+
+
+| Day | Whitepaper Theme | Evidence in InflameCop |
+|:---:|------------------|------------------------|
+| **1** | 🤖 **Vibe Coding** | ✅ Google AI Studio<br>✅ Natural-language programming<br>✅ AI-assisted development |
+| **2** | 🔧 **Tools & MCP** | ✅ MCP-compatible tools<br>✅ Deterministic grounding<br>✅ Local tool integration |
+| **3** | 🧩 **Agent Skills** | ✅ 12 Agent Skills<br>✅ Progressive Disclosure<br>✅ Dynamic skill loading |
+| **4** | 🛡️ **Responsible AI** | ✅ Input guardrails<br>✅ Factual grounding<br>✅ Agent evaluation |
+| **5** | 📐 **Spec-Driven Development** | ✅ AGENTS.md<br>✅ PRODUCT_SPEC.md<br>✅ ARCHITECTURE_SPEC.md<br>✅ EVALUATION_SPEC.md |
+
+> **Coverage:** ✅ Vibe Coding • 🔄 MCP • ✅ Agent Skills • ✅ Progressive Disclosure • ✅ Responsible AI • ✅ Evaluation • ✅ Spec-Driven Development
+
+
+# 11. 🗓️ Development Timeline
+
+The InflameCop journey began on **June 18, 2026**, when the initial product concept was conceived. Over the following weeks, the project evolved through iterative architecture design, agent refinement, evaluation engineering, and production hardening before the final submission on **July 6, 2026**.
+
+```text
+┌────────────────────────┐     ┌────────────────────────┐     ┌────────────────────────┐
+│   Jun 18 – Jun 22      │     │   Jun 23 – Jun 27      │     │   Jun 28 – Jun 30      │
+├────────────────────────┤     ├────────────────────────┤     ├────────────────────────┤
+│ 💡 Product Discovery   │ ──> │ 🤖 Agent Architecture │ ──>  │ 📚 Technical Hardening │
+│ Product vision &       │     │ Coordinator, 12 Skills │     │ Specs, README,         │
+│ functional medicine    │     │ Progressive Disclosure │     │ evaluation framework   │
+└────────────────────────┘     └────────────────────────┘     └────────────────────────┘
+                                                                      │
+                                                                      ▼
+                               ┌────────────────────────┐     ┌────────────────────────┐
+                               │    Jul 4 – Jul 6       │ <── │    Jul 1 – Jul 3       │
+                               ├────────────────────────┤     ├────────────────────────┤
+                               │ 🚀 Final Submission    │     │ 🧪 Evaluation & Safety │
+                               │ Demo, polish, build,   │     │ Golden scenarios,      │
+                               │ deployment & packaging │     │ red-team, benchmarks   │
+                               └────────────────────────┘     └────────────────────────┘
+```
+**Development Period:** June 18 – July 6, 2026 (~19 days)
+
+**Estimated Development Effort:** ~72 hours
+
+| Phase | Focus | Effort |
+|:------|:------|-------:|
+| Product Design | Functional medicine research, product vision, user journey | 8 h |
+| Agent Architecture | Coordinator, 12 Agent Skills, Progressive Disclosure | 10 h |
+| Implementation | React UI, Express backend, Gemini integration | 8 h |
+| Evaluation | Golden scenarios, grounding validation, safety testing | 15 h |
+| Documentation | README, SKILL.md, architecture diagrams, specifications | 20 h |
+| Final Polish | UI refinement, GitHub, submission materials | 12 h |
+
+# 12. 🔮 Future Roadmap
+
+| Category | Next Step | Expected Impact |
+|:---------|:----------|:----------------|
+| 🎮 **Product Experience** | Gamified health challenges, streaks, achievements, and a cleaner mobile-first UI | Increase long-term engagement and healthy habit formation |
+| 🤖 **Agent Intelligence** | Self-improving Agent Skills, long-term memory, and explainable reasoning traces | More personalized, adaptive, and transparent recommendations |
+| 🛡️ **Security & Reliability** | AI Code Review Skill, prompt injection defense, automated regression tests, and CI evaluation pipeline | Improve security, maintainability, and production readiness |
+| 🔌 **MCP Ecosystem** | Upgrade the current MCP-compatible grounding layer into a standards-compliant MCP Server exposing ingredient databases, clinical literature, and user health profiles as reusable tools | Enable interoperability with external AI agents and MCP-native applications |
+| 🌐 **Production Platform** | Cloud user profiles, encrypted cross-device synchronization, wearable integrations, and scalable cloud deployment | Transform InflameCop into a production-ready personal health assistant |
+
+
+# 13. 📚 References
+
+InflameCop's problem framing, clinical logic, and agent architecture were informed by the following public health, nutrition science, and AI engineering references.
+
+1. **Chronic Inflammation & Disease Burden**  
+   Furman, D., Campisi, J., Verdin, E., et al. (2019). *Chronic inflammation in the etiology of disease across the life span.* Nature Medicine, 25(12), 1822–1832.  
+   https://doi.org/10.1038/s41591-019-0675-0
+
+2. **Noncommunicable Diseases & Lifestyle Risk Factors**  
+   World Health Organization (WHO). *Noncommunicable diseases — Fact sheet.*  
+   https://www.who.int/news-room/fact-sheets/detail/noncommunicable-diseases
+
+3. **Global Dietary Risk & Mortality**  
+   GBD 2017 Diet Collaborators. (2019). *Health effects of dietary risks in 195 countries, 1990–2017: a systematic analysis for the Global Burden of Disease Study 2017.* The Lancet, 393(10184), 1958–1972.  
+   https://doi.org/10.1016/S0140-6736(19)30041-8
+
+4. **Dietary Inflammatory Index (DII)**  
+   Shivappa, N., Steck, S. E., Hurley, T. G., Hussey, J. R., & Hébert, J. R. (2014). *Designing and developing a literature-derived, population-based dietary inflammatory index.* Public Health Nutrition, 17(8), 1689–1696.  
+   https://doi.org/10.1017/S1368980013002115
+
+5. **Advanced Glycation End-products (AGEs) Food Database**  
+   Uribarri, J., Woodruff, S., Goodman, S., et al. (2010). *Advanced glycation end products in foods and a practical guide to their reduction in the diet.* Journal of the American Dietetic Association, 110(6), 911–916.e12.  
+   https://doi.org/10.1016/j.jada.2010.03.018
+
+6. **NOVA Food Classification & Ultra-Processed Foods**  
+   Monteiro, C. A., Cannon, G., Levy, R. B., et al. (2019). *Ultra-processed foods: what they are and how to identify them.* Public Health Nutrition, 22(5), 936–941.  
+   https://doi.org/10.1017/S1368980018003762
+
+7. **Google AI Agents Intensive Course**  
+   Google & Kaggle. *5-Day AI Agents: Intensive Vibe Coding Course with Google.*  
+   https://www.kaggle.com/learn-guide/5-day-agents-vibecoding
+
+# 14.  🙏 Acknowledgments
+
+- 🫰 Kaggle 5-Day AI Agents: Intensive Vibe Coding Course With Google 📝 amazing course, I love it.
+- 💖 Kaggle Discord Community 📝 thanks for the company and the support.
+- 🧙‍♀️ Google Vibe Coding Whitepapers Authors (Too Many 👨‍🏫 🧑🏻‍🌾 👩🏼‍⚖️) 📝 I've learned so much! really structured well.
+- 🍔 Ubereats 📝 latenight hakathon pal who fills my stomach
+
+
+
+
+
+
 
