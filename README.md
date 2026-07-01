@@ -386,7 +386,7 @@ Instead of embedding every diagnostic capability into a single prompt, a **Coord
 
 
 
-### Security Features Flow Chart
+### Security Flow Chart
 
 ```text
 
@@ -471,7 +471,7 @@ Locks model outputs via strict <code>responseSchema</code> to hardcoded enums (<
 
 <br>
 
-### Security Deep Dive: Static Controls & Development Safeguards
+### Static Controls & Development Safeguards
 
 <br>
 
@@ -610,10 +610,10 @@ Golden Scenarios / Reference Database / Red-Team Prompts
 │     → Oxidized Omega-6 exposure risk                                     │
 │                                                                          │
 │ ✓ Skill 08 — User Traits Contextualizer                                  │
-│     → Gut sensitivity modifier applied                                   │
+│     → Gut sensitivity modifier applied                                    │
 │                                                                          │
 │ ✓ Skill 10 — DII Engine                                                  │
-│     → Dietary inflammatory score calculated                              │
+│     → Dietary inflammatory score calculated                               │
 │                                                                          │
 │ ✓ Skill 12 — Clinical Narrative Synthesizer                              │
 │     → Final clinical report assembled                                    │
