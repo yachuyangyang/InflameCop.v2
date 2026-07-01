@@ -131,21 +131,69 @@ Always include the core skills automatically: ${JSON.stringify(coreSkills)}
 
 Return a JSON array of skill names that should be activated (e.g. ["skill-01-image-guard", "skill-02-cook-classifier", "skill-03-cop-verdict", ...]). Be selective; load only the skills directly relevant to the tags, notes, or cooking context!`;
 
-    console.log("[Coordinator Router] Invoking Gemini-3.5-Flash to route agent skills...");
-    const response = await ai.models.generateContent({
-      model: "gemini-3.5-flash",
-      contents: [{ text: routerPrompt }],
-      config: {
-        responseMimeType: "application/json",
-        responseSchema: {
-          type: Type.ARRAY,
-          items: { type: Type.STRING },
-          description: "List of skill names to activate"
+    const models = ["gemini-3.5-flash", "gemini-flash-latest", "gemini-3.1-flash-lite", "gemini-2.5-flash", "gemini-2.5-pro"];
+    let responseText = "";
+    let lastError: any = null;
+
+    for (const model of models) {
+      let attempt = 0;
+      const maxAttemptsForModel = 2;
+      let success = false;
+      while (attempt < maxAttemptsForModel && !success) {
+        try {
+          console.log(`[Coordinator Router] Invoking model ${model} (attempt ${attempt + 1}/${maxAttemptsForModel}) to route agent skills...`);
+          const response = await ai.models.generateContent({
+            model: model,
+            contents: [{ text: routerPrompt }],
+            config: {
+              responseMimeType: "application/json",
+              responseSchema: {
+                type: Type.ARRAY,
+                items: { type: Type.STRING },
+                description: "List of skill names to activate"
+              }
+            }
+          });
+          responseText = response.text || "[]";
+          success = true;
+        } catch (err: any) {
+          lastError = err;
+          let errStr = "";
+          try {
+            errStr = JSON.stringify(err);
+          } catch (_) {}
+          const errMsg = (String(err.message || err.status || "") + " " + errStr).toLowerCase();
+          console.warn(`[Coordinator Router] Model ${model} failed on routing attempt ${attempt + 1}:`, errMsg);
+
+          if (
+            errMsg.includes("503") ||
+            errMsg.includes("unavailable") ||
+            errMsg.includes("overloaded") ||
+            errMsg.includes("429") ||
+            err.status === 503 ||
+            err.status === 429
+          ) {
+            attempt++;
+            if (attempt < maxAttemptsForModel) {
+              const waitTime = 1200;
+              console.log(`[Coordinator Router] Sleeping for ${waitTime}ms before retrying routing model ${model}...`);
+              await new Promise((resolve) => setTimeout(resolve, waitTime));
+            }
+          } else {
+            break; // Try next model in priority order
+          }
         }
       }
-    });
+      if (success) {
+        break;
+      }
+    }
 
-    const activeNames: string[] = JSON.parse(response.text || "[]");
+    if (!responseText) {
+      throw lastError || new Error("All model routing layers exhausted or failed.");
+    }
+
+    const activeNames: string[] = JSON.parse(responseText.trim());
     const result = Array.from(new Set([...coreSkills, ...activeNames]));
     const finalSkills = result.filter(name => skills.some(s => s.name === name));
     console.log("[Coordinator Router] Route decisions complete. Activated skills:", finalSkills);

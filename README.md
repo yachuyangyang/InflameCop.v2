@@ -400,7 +400,7 @@ Instead of embedding every diagnostic capability into a single prompt, a **Coord
 │ ──────────────────────────────────────────────────────────────────────────── │
 │ Layer: Active Defense                                                        │
 │                                                                              │
-│ ✓ Strictly filters out non-food images.                                      │
+│ ✓ Strictly filters out non-food images.                                       │
 └──────────────────────────────────────────────────────────────────────────────┘
                                 │
                                 │ ✅ Validated
@@ -433,7 +433,7 @@ Instead of embedding every diagnostic capability into a single prompt, a **Coord
 │ ──────────────────────────────────────────────────────────────────────────── │
 │ Layer: Data & Model Integrity                                                │
 │                                                                              │
-│ ✓ Strict JSON Schema defines boundary outputs.                               │
+│ ✓ Strict JSON Schema defines boundary outputs.                                │
 └──────────────────────────────────────────────────────────────────────────────┘
                                 │
                                 ▼
@@ -587,7 +587,7 @@ Golden Scenarios / Reference Database / Red-Team Prompts
 │                                                                          │
 │ ✓ Meal Context: Out-of-home / Restaurant                                 │
 │ ✓ Cooking Method: Commercial Deep Frying                                 │
-│ ✓ User Profile: Gut Sensitive                                            │
+│ ✓ User Profile: Gut Sensitive                                             │
 │ ✓ Decision: Activate 7 of 12 Specialist Skills                           │
 └──────────────────────────────────────────────────────────────────────────┘
                                     │
@@ -598,9 +598,9 @@ Golden Scenarios / Reference Database / Red-Team Prompts
 │ Activated Skills                                                         │
 │                                                                          │
 │ ✓ Skill 01 — Image Guard                                                 │
-│     → Food verified                                                      │
+│     → Food verified                                                       │
 │                                                                          │
-│ ✓ Skill 02 — Cook Classifier                                             │
+│ ✓ Skill 02 — Cook Classifier                                              │
 │     → Commercial fryer detected                                          │
 │                                                                          │
 │ ✓ Skill 05 — AGEs Detector                                               │
@@ -624,11 +624,11 @@ Golden Scenarios / Reference Database / Red-Team Prompts
 │ 📚 MCP-compatible Grounding Layer                                        │
 │                                                                          │
 │ ✓ Ingredient lookup                                                      │
-│     • Canola / Soybean Oil → Pro-inflammatory                            │
-│     • Refined Wheat Batter → High Glycemic Load                          │
+│     • Canola / Soybean Oil → Pro-inflammatory                             │
+│     • Refined Wheat Batter → High Glycemic Load                           │
 │                                                                          │
 │ ✓ User History                                                           │
-│     • Rolling 7-day inflammation trend                                   │
+│     • Rolling 7-day inflammation trend                                    │
 │                                                                          │
 │ ✓ Clinical Grounding                                                     │
 │     • AGEs evidence                                                      │
@@ -1122,7 +1122,7 @@ The InflameCop journey began on **June 18, 2026**, when the initial product conc
 ┌────────────────────────┐     ┌────────────────────────┐     ┌────────────────────────┐
 │   Jun 18 – Jun 22      │     │   Jun 23 – Jun 27      │     │   Jun 28 – Jun 30      │
 ├────────────────────────┤     ├────────────────────────┤     ├────────────────────────┤
-│ 💡 Product Discovery   │ ──> │ 🤖 Agent Architecture │ ──>  │ 📚 Technical Hardening │
+│ 💡 Product Discovery   │ ──> │ 🤖 Agent Architecture  │ ──> │ 📚 Technical Hardening │
 │ Product vision &       │     │ Coordinator, 12 Skills │     │ Specs, README,         │
 │ functional medicine    │     │ Progressive Disclosure │     │ evaluation framework   │
 └────────────────────────┘     └────────────────────────┘     └────────────────────────┘
@@ -1198,10 +1198,3 @@ InflameCop's problem framing, clinical logic, and agent architecture were inform
 - 💖 Kaggle Discord Community 📝 thanks for the company and the support.
 - 🧙‍♀️ Google Vibe Coding Whitepapers Authors (Too Many 👨‍🏫 🧑🏻‍🌾 👩🏼‍⚖️) 📝 I've learned so much! really structured well.
 - 🍔 Ubereats 📝 latenight hakathon pal who fills my stomach without fail
-
-
-
-
-
-
-
