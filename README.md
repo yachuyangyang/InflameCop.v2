@@ -58,7 +58,7 @@ for engaging and actionable health coaching
 ---
 # 4. Technical Highlights
 
-### Agent Design
+**Agent Design**<br>
 
 ✅ 12 Modular Agent Skills
 
@@ -68,7 +68,9 @@ for engaging and actionable health coaching
 
 ✅ Responsible AI Guardrails
 
-### Engineering
+<br>
+
+**Engineering**<br>
 
 ✅ Golden Scenario Evaluation Framework
 
@@ -177,10 +179,11 @@ flowchart TD
     DataLayer --> FinalOutput([📋 Output: Dynamic Clinical Report & Witty Chinese Polish Output]):::output
 ```
 
-**Orchestration Layer** <br>
+### Orchestration Layer
+
 - Coordinator Agent: Processes the raw user upload through the Context Router, which coordinates processing by utilizing the Resilient Model Fallback Pool to guarantee zero downtime and maximum reliability.
 
-**Secialist Skills Layer** <br>
+### Secialist Skills Layer
 
  **Secialist Skills List**
  <br>
@@ -276,7 +279,7 @@ By executing 12 highly codified clinical and biochemical skills as isolated sema
 
 <br>
 
-**Data & Knowledge Layer** <br>
+### Data & Knowledge Layer
 - 🗄️ Mount Sinai AGE DB (STATIC_INGREDIENTS):
      - A curated dataset based on clinical studies from the Mount Sinai School of Medicine mapping advanced glycation end-products (AGEs) across food groups.
 - 📚 WHO Chronic Disease Index (& Anti-Aging Literature):
