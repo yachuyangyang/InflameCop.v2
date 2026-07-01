@@ -820,21 +820,21 @@ within 3 hours before sleep
     "accumulated_glycation_load": "High",
     "mucosal_integrity_index": "Sub-optimal"
   },
-  "trend_insights": [
+  "trend_insights": {
     "A 64% restaurant meal ratio is driving systemic lipid peroxide accumulation.",
     "Severe depletion of prebiotic fiber intake on days with high-stress biometric overlays.",
     "Glycotoxin accumulation peaked on consecutive mid-week commercial dinner scans."
-  ],
-  "personalized_recommendations": [
+  },
+  "personalized_recommendations": {
     "Execute a 48-hour home-cooked extra virgin olive oil reset protocol to suppress inflammatory cytokines.",
     "Consume mucilaginous protective foods (okra, chia seeds) prior to restaurant dining to coat the mucosal barrier.",
     "Utilize acidic marinades (lemon/ACV) on high-temp cooked proteins to block active advanced glycation.",
     "Restrict eating window to a minimum 12-hour overnight cellular repair window to aid gut epithelial healing."
-  ],
-  "activated_trend_skills": [
+  },
+  "activated_trend_skills": {
     "skill-11-historic-trend-analyzer",
     "skill-12-clinical-narrative-synthesizer"
-  ]
+  }
 }
 
 </details>
