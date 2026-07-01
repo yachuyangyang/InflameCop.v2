@@ -651,8 +651,8 @@ Golden Scenarios / Reference Database / Red-Team Prompts
 # 12. Future Roadmap
 # 13. References
 
-13 Sample Analysis Output
- 14 🎓 Technologies Used
- 15 👥 Authors
-16 🙏 Acknowledgments
+# 14. Sample Analysis Output
+# 15. 🎓 Technologies Used
+# 16. 👥 Authors
+# 17. 🙏 Acknowledgments
 
