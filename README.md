@@ -1,5 +1,6 @@
-# InflameCop: Uncovering hidden inflammation, one meal at a time.
-> An AI nutrition agent that uncovers hidden cellular inflammation risks from everyday meals using multimodal reasoning, specialized Agent Skills, and evidence-grounded clinical insights.
+# InflameCop: AI Meal Inflammation Detective.
+> **Snap a meal. Reveal hidden inflammation.**
+> Analyzes meal photos to detect hidden inflammation risks and deliver personalized, evidence-grounded health insights.
 
 ![Gemini](https://img.shields.io/badge/Gemini-2.5%20Flash-orange)
 ![12 Agent Skills](https://img.shields.io/badge/Agent%20Skills-12-success)
@@ -7,6 +8,7 @@
 ![MCP Compatible](https://img.shields.io/badge/MCP-Compatible-blue)
 ![Local First](https://img.shields.io/badge/Privacy-Local%20First-success)
 ![Functional Medicine](https://img.shields.io/badge/Domain-Functional%20Medicine-brightgreen)
+
 
 
 # 1. Project Overview
