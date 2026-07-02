@@ -93,25 +93,27 @@ for engaging and actionable health coaching
 ---
 # 4. Technical Highlights
 
-**Agent Design**<br>
+>Technical Snapshot
+>- 12 Specialized Agent Skills
+>- 1 Coordinator Agent
+>- 4 Functional Skill Groups
+>- Progressive Disclosure Architecture
+>- MCP-Compatible Grounding Layer
+>- Golden Scenario Evaluation Suite
+>- Production-ready React + Express + TypeScript
 
-✅ 12 Modular Agent Skills
+## 4. Technical Highlights
 
-✅ Coordinator Agent + Progressive Disclosure
-
-✅ MCP-compatible Grounding Layer
-
-✅ Responsible AI Guardrails
-
-<br>
-
-**Engineering**<br>
-
-✅ Golden Scenario Evaluation Framework
-
-✅ Spec-Driven Development
-
-✅ Production-ready React + Express + TypeScript
+| Capability | Implementation | Evidence |
+|------------|----------------|----------|
+| 🧠 **Agent Architecture** | Coordinator + **12 Agent Skills** | Architecture Diagram |
+| 🧩 **Progressive Disclosure** | On-demand Skill Activation | Runtime Flow |
+| ⚡ **Agent Skills** | 12 Reusable Skill Modules | `skills/` |
+| 🔗 **MCP-Compatible Grounding** | Local REST Knowledge Layer | `server.ts` |
+| 🛡️ **Responsible AI** | Validation + Guardrails | Evaluation + `server.ts` |
+| 📊 **Evaluation** | Golden Scenario Test Suite | Evaluation Summary |
+| 📄 **Spec-Driven Development** | SA + Skill Contracts | `/docs` |
+| 🚀 **Production Engineering** | React + Express + TypeScript | Live Demo |
 
 ---
 # 5. Architecture
