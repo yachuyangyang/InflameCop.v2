@@ -6,6 +6,7 @@ interface HistoryLedgerProps {
   onClear: () => void;
   onSelect: (item: any) => void;
   onDelete: (id: string, e: React.MouseEvent) => void;
+  onLoadDemo?: () => void;
 }
 
 export const HistoryLedger: React.FC<HistoryLedgerProps> = ({
@@ -13,49 +14,69 @@ export const HistoryLedger: React.FC<HistoryLedgerProps> = ({
   onClear,
   onSelect,
   onDelete,
+  onLoadDemo,
 }) => {
   return (
     <div className="bg-zinc-900/60 rounded-xl p-5 min-h-[450px] space-y-5">
-      <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
-        <div>
-          <h3 className="text-sm font-semibold tracking-wide text-white font-sans flex items-center gap-2">
-            <Clock className="w-4 h-4 text-emerald-400" /> Local Scan Ledger
-          </h3>
-          <p className="text-xs text-zinc-400 font-sans mt-0.5">
-            Your historical inflammation analysis logs stored locally in your browser. Click any record to reload its details.
-          </p>
+      <div className="flex justify-between items-center pb-1 border-b border-zinc-800">
+        <div className="text-xs font-bold text-zinc-400">
+          Scans Ledger ({history.length} active logs)
         </div>
-        {history.length > 0 && (
-          <button
-            onClick={onClear}
-            className="text-xs text-rose-400 hover:text-rose-300 bg-rose-950/20 hover:bg-rose-950/35 py-1.5 px-3 rounded border border-rose-900/40 font-sans transition-colors cursor-pointer"
-          >
-            Clear Ledger
-          </button>
-        )}
+        <div className="flex gap-2 mb-2">
+          {onLoadDemo && (
+            <button
+              onClick={onLoadDemo}
+              className="text-xs text-orange-400 hover:text-orange-300 bg-orange-950/20 hover:bg-orange-950/35 py-1.5 px-3 rounded border border-orange-900/40 font-sans transition-colors cursor-pointer"
+            >
+              Load Demo Data (3 Months)
+            </button>
+          )}
+          {history.length > 0 && (
+            <button
+              onClick={onClear}
+              className="text-xs text-rose-400 hover:text-rose-300 bg-rose-950/20 hover:bg-rose-950/35 py-1.5 px-3 rounded border border-rose-900/40 font-sans transition-colors cursor-pointer"
+            >
+              Clear Ledger
+            </button>
+          )}
+        </div>
       </div>
 
       {history.length === 0 ? (
-        <div className="text-center py-16 text-zinc-500 font-sans space-y-3">
+        <div className="text-center py-16 text-zinc-500 font-sans space-y-4">
           <Clock className="w-10 h-10 text-zinc-650 mx-auto" />
           <p className="text-xs font-semibold text-zinc-300">No scan history recorded yet</p>
           <p className="text-[11px] text-zinc-550 max-w-xs mx-auto">
             Upload a photo of your meal or use a pre-configured option to trigger your first "Fire Scan". Logs will automatically populate here.
           </p>
+          {onLoadDemo && (
+            <button
+              onClick={onLoadDemo}
+              className="px-4 py-2 text-xs font-bold rounded-xl bg-gradient-to-r from-rose-600 to-orange-600 hover:from-rose-500 hover:to-orange-500 text-white shadow-lg transition-all cursor-pointer"
+            >
+              ⚡ Instant Seed 3-Month Demo Ledger
+            </button>
+          )}
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-3 max-h-[500px] overflow-y-auto pr-1">
-          {history.map((item) => {
+          {history.map((item, index) => {
             const v = item.verdict;
             if (!v) return null;
             const inflammationScore = 100 - v.anti_inflammatory_score;
 
             return (
-              <div
-                key={item.id}
-                onClick={() => onSelect(item)}
-                className="p-3 bg-zinc-950/80 rounded-lg border border-zinc-850 hover:border-zinc-750 transition-all cursor-pointer flex items-center justify-between gap-4 group"
-              >
+              <React.Fragment key={item.id}>
+                {index === 0 && (
+                  <div className="text-[11px] font-bold text-rose-400 uppercase tracking-wider mb-1 mt-1 font-sans flex items-center gap-1.5 pl-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span>
+                    Recently Added
+                  </div>
+                )}
+                <div
+                  onClick={() => onSelect(item)}
+                  className="p-3 bg-zinc-950/80 rounded-lg border border-zinc-850 hover:border-zinc-750 transition-all cursor-pointer flex items-center justify-between gap-4 group"
+                >
                 <div className="flex items-center gap-3 min-w-0">
                   {item.image ? (
                     <img
@@ -110,7 +131,8 @@ export const HistoryLedger: React.FC<HistoryLedgerProps> = ({
                   </button>
                 </div>
               </div>
-            );
+            </React.Fragment>
+          );
           })}
         </div>
       )}

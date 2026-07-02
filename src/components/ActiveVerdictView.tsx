@@ -15,11 +15,10 @@ export const ActiveVerdictView: React.FC<ActiveVerdictViewProps> = ({
   activeSkills,
   onReset,
 }) => {
-  const isChineseInput = /[\u4e00-\u9fa5]/.test(additionalNotes || "");
-  const inflammationScore = 100 - verdict.anti_inflammatory_score;
+  const inflammationScore = 100 - (verdict?.anti_inflammatory_score ?? 50);
 
   const getStatusColor = (status: string | undefined) => {
-    if (!status) return "text-zinc-400";
+    if (!status) return "text-zinc-400 border-zinc-800 bg-zinc-950/20";
     if (status === "Anti-inflammatory") return "text-emerald-400 border-emerald-500/30 bg-emerald-950/20";
     if (status === "Neutral") return "text-yellow-400 border-yellow-500/30 bg-yellow-950/20";
     return "text-red-400 border-red-500/30 bg-red-950/20";
@@ -36,24 +35,26 @@ export const ActiveVerdictView: React.FC<ActiveVerdictViewProps> = ({
       {/* Visual Title Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-800 pb-4">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center flex-wrap gap-2">
             <span className="text-[10px] bg-zinc-950 text-zinc-400 px-2.5 py-0.5 rounded border border-zinc-850 font-sans">
               Identified food
             </span>
-            <span className={`text-[10px] px-2 py-0.5 rounded uppercase font-bold border font-sans ${getStatusColor(verdict.inflammation_status)}`}>
-              {verdict.inflammation_status === "Anti-inflammatory" ? "Cooling" : verdict.inflammation_status === "Neutral" ? "Neutral" : "Inflammatory"}
+            <span className={`text-[10px] px-2 py-0.5 rounded uppercase font-bold border font-sans ${getStatusColor(verdict?.inflammation_status)}`}>
+              {verdict?.inflammation_status === "Anti-inflammatory" ? "Cooling" : verdict?.inflammation_status === "Neutral" ? "Neutral" : "Inflammatory"}
             </span>
+            {verdict?.is_fallback && (
+              <span className="text-[10px] bg-amber-950/40 text-amber-400 border border-amber-900/40 px-2 py-0.5 rounded font-sans flex items-center gap-1 font-semibold animate-pulse" title="Using High-Fidelity Local Fallback Solver because the Gemini API is rate-limited on the free tier.">
+                ⚠️ Local Engine
+              </span>
+            )}
           </div>
           <h3 className="text-xl font-bold font-sans text-white mt-1.5">
-            {isChineseInput ? verdict.food_name_zh : verdict.food_name_en}
+            {verdict?.food_name_en || verdict?.food_name_zh}
           </h3>
-          {isChineseInput && (
-            <p className="text-xs text-zinc-400 font-sans">{verdict.food_name_en}</p>
-          )}
         </div>
 
         {/* Detected Context plate indicator */}
-        {!verdict.context_detected.includes("Home") && (
+        {!(verdict?.context_detected || "Home-Cooked").includes("Home") && (
           <div className="text-right text-xs font-sans">
             <span className="text-zinc-500 block">Cooking context</span>
             <span className="font-bold text-amber-400 transition-colors">
@@ -67,7 +68,7 @@ export const ActiveVerdictView: React.FC<ActiveVerdictViewProps> = ({
       <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
         <div className="md:col-span-5 flex flex-col items-center justify-center text-center p-4 rounded-xl bg-zinc-950/80 border border-zinc-850">
           <span className="text-[11px] font-sans text-zinc-450 font-semibold block mb-2">
-            發炎分數
+            Inflammation Score
           </span>
           <div className={`relative h-24 w-24 flex items-center justify-center rounded-full border-4 border-zinc-900 ${getScoreBg(inflammationScore)}`}>
             <div className="text-center">
@@ -78,7 +79,7 @@ export const ActiveVerdictView: React.FC<ActiveVerdictViewProps> = ({
             </div>
           </div>
           <span className="text-xs font-semibold text-zinc-300 mt-2.5 font-sans">
-            {inflammationScore <= 25 ? "☘️ 低發炎範圍" : inflammationScore <= 55 ? "⚡ 中度發炎警告" : "⛔ 高發炎警報"}
+            {inflammationScore <= 25 ? "☘️ Low Inflammation Range" : inflammationScore <= 55 ? "⚡ Moderate Inflammation Warning" : "⛔ High Inflammation Alert"}
           </span>
         </div>
 
@@ -86,23 +87,12 @@ export const ActiveVerdictView: React.FC<ActiveVerdictViewProps> = ({
         <div className="md:col-span-7 space-y-3.5">
           <div className="bg-orange-500/5 hover:bg-orange-500/10 transition-colors border border-orange-500/20 rounded-lg p-4 relative">
             <h4 className="text-orange-400 font-sans text-xs uppercase tracking-wider font-bold mb-1.5 flex items-center gap-1">
-              🚨 {isChineseInput ? "發炎偵查報告" : "Forensic verdict report"}
+              🚨 Forensic Verdict Report
             </h4>
             <p className="text-xs text-zinc-200 leading-relaxed font-sans">
-              {isChineseInput ? verdict.police_verdict_zh : verdict.police_verdict_en}
+              {verdict?.police_verdict_en || verdict?.police_verdict_zh}
             </p>
           </div>
-
-          {isChineseInput && (
-            <div className="bg-zinc-950/60 border border-zinc-850 p-3 rounded-lg text-xs">
-              <h4 className="text-zinc-400 font-sans text-[10px] uppercase font-bold tracking-wider mb-1">
-                English analysis translation
-              </h4>
-              <p className="text-zinc-450 leading-relaxed">
-                {verdict.police_verdict_en}
-              </p>
-            </div>
-          )}
         </div>
       </div>
 
@@ -114,27 +104,32 @@ export const ActiveVerdictView: React.FC<ActiveVerdictViewProps> = ({
         <div className="grid grid-cols-1 gap-3.5">
           <div className="bg-zinc-950/40 border border-zinc-850/60 rounded-lg p-3 space-y-2">
             <span className="text-[10px] font-sans text-zinc-500 block uppercase">
-              {isChineseInput ? "偵測到的生化因子 (繁體中文)" : "Key detected biomarkers"}
+              Key detected biomarkers
             </span>
             <div className="flex flex-wrap gap-1.5">
-              {(isChineseInput ? verdict.key_nutrients_detected_zh : verdict.key_nutrients_detected_en).map((item, i) => {
-                const isPro = item.includes("劣質") || item.includes("氧化") || item.includes("高") || item.includes("AGEs") || item.includes("Omega-6") || item.toLowerCase().includes("omega-6") || item.toLowerCase().includes("oxidized") || item.toLowerCase().includes("high") || item.toLowerCase().includes("sugar") || item.toLowerCase().includes("glycation");
-                return (
-                  <span
-                    key={i}
-                    className={`text-[11px] px-2.5 py-1 rounded font-sans flex items-center gap-1.5 ${
-                      isPro
-                        ? "bg-red-950/40 text-red-355 border border-red-900/40"
-                        : "bg-emerald-950/40 text-emerald-300 border border-emerald-900/30"
-                    }`}
-                  >
-                    <span className="text-[10px]">
-                      {isPro ? "⚡" : "✓"}
+              {(() => {
+                const rawNutrients = verdict?.key_nutrients_detected_en || verdict?.key_nutrients_detected_zh;
+                const nutrients = Array.isArray(rawNutrients) ? rawNutrients : [];
+                return nutrients.map((item, i) => {
+                  if (!item) return null;
+                  const isPro = item.includes("劣質") || item.includes("氧化") || item.includes("高") || item.includes("AGEs") || item.includes("Omega-6") || item.toLowerCase().includes("omega-6") || item.toLowerCase().includes("oxidized") || item.toLowerCase().includes("high") || item.toLowerCase().includes("sugar") || item.toLowerCase().includes("glycation");
+                  return (
+                    <span
+                      key={i}
+                      className={`text-[11px] px-2.5 py-1 rounded font-sans flex items-center gap-1.5 ${
+                        isPro
+                          ? "bg-red-950/40 text-red-355 border border-red-900/40"
+                          : "bg-emerald-950/40 text-emerald-300 border border-emerald-900/30"
+                      }`}
+                    >
+                      <span className="text-[10px]">
+                        {isPro ? "⚡" : "✓"}
+                      </span>
+                      {item}
                     </span>
-                    {item}
-                  </span>
-                );
-              })}
+                  );
+                });
+              })()}
             </div>
           </div>
         </div>

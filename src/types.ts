@@ -14,6 +14,7 @@ export interface InflameVerdict {
   police_verdict_en: string;
   police_verdict_zh: string;
   forensic_insights?: ForensicInsight[];
+  is_fallback?: boolean;
 }
 
 export interface AnalysisRequest {
