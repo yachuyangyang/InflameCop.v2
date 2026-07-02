@@ -70,6 +70,10 @@ for engaging and actionable health coaching
 * **The Silent Epidemic**: Chronic inflammation drives **50% of global deaths**, causing **68% of urban professionals** to suffer from daily fatigue and "brain fog."
 * **The Dietary Triggers**: **70%–80%** of these conditions are diet-driven. Modern restaurant dining exposes consumers to a toxic **20:1 Omega-6 ratio** (via cheap seed oils) and a **2,200% surge in Advanced Glycation End-products (AGEs)** from high-temperature frying, which actively shuts down cellular energy (mitochondria).
 * **The Legacy Blindspot**: In a $4.3T wellness market, 100% of mass-market nutrition apps are completely blind to these molecular triggers. They force users into tedious calorie-counting while letting hidden inflammatory damage slip through.
+
+## Market Gap
+<img width="1216" height="621" alt="Screenshot 2026-07-02 at 10 02 31 PM" src="https://github.com/user-attachments/assets/09e8ab63-5b4f-4453-a528-5f92ef48669a" />
+
 ---
 # 3. Why an Agentic Architecture?
 
