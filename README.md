@@ -102,8 +102,6 @@ for engaging and actionable health coaching
 >- Golden Scenario Evaluation Suite
 >- Production-ready React + Express + TypeScript
 
-## 4. Technical Highlights
-
 | Capability | Implementation | Evidence |
 |------------|----------------|----------|
 | 🧠 **Agent Architecture** | Coordinator + **12 Agent Skills** | Architecture Diagram |
