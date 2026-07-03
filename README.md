@@ -126,7 +126,7 @@ for engaging and actionable health coaching
   - Source: `/AGENT.md`
   - Source: `server.ts` →  `discoverSkills()` & `routeSkills()`
 
-#### Resilient Multi-Model Runtime
+#### Runtime Orchestration & Multi-Model Failover
 - Automatic failover across Gemini models: "gemini-3.1-flash-lite", "gemini-3.5-flash", "gemini-2.5-flash"
   - Source: `server.ts` → `runGeminiWithFallback()`
 - Graceful degradation under quota/rate limits
@@ -272,8 +272,11 @@ Instead of embedding every diagnostic capability into a single prompt, a **Coord
                            │
                            ▼
 ┌──────────────────────────────────────────────────────────────┐
-│ 4. Gemini 2.5 Flash                                          │
+│ 4. Gemini 3.1 Flash Lite                                     │
 │    Multi-Skill Clinical Reasoning                            │
+│                                                              │
+│    • Multi-Model Failover: "gemini-3.1-flash-lite",          │
+│       "gemini-3.5-flash", "gemini-2.5-flash"                 │
 └──────────────────────────────────────────────────────────────┘
                            │
                            ▼
@@ -304,7 +307,7 @@ Instead of embedding every diagnostic capability into a single prompt, a **Coord
 | Component | Implementation |
 |:----------|:---------------|
 | **Orchestration** | Coordinator–Specialist Agent Architecture |
-| **Reasoning** | Gemini 2.5 Flash |
+| **Reasoning** | Multi-Model Failover: "gemini-3.1-flash-lite", "gemini-3.5-flash", "gemini-2.5-flash"  |
 | **Skill Execution** | Progressive Disclosure (dynamic `SKILL.md` loading) |
 | **Grounding** | MCP-compatible deterministic local knowledge layer |
 | **Safety** | Multi-layer Responsible AI guardrails |
