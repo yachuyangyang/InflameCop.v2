@@ -9,6 +9,12 @@
 ![Local First](https://img.shields.io/badge/Privacy-Local%20First-success)
 ![Functional Medicine](https://img.shields.io/badge/Domain-Functional%20Medicine-brightgreen)
 
+# InflameCop
+
+🌐 **Live Demo Web App**: https://inflamecop-414538310808.asia-east1.run.app/
+🎥 **Demo Video** 
+📄 **Kaggle Writeup** 
+
 ---
 
 # 1. Project Overview
