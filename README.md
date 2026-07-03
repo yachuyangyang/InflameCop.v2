@@ -123,6 +123,14 @@ for engaging and actionable health coaching
 ### Orchestration Layer
 
 - Coordinator Agent: Processes the raw user upload through the Context Router, which coordinates processing by utilizing the Resilient Model Fallback Pool to guarantee zero downtime and maximum reliability.
+  - Source: `/AGENT.md`
+  - Source: `server.ts` →  `discoverSkills()` & `routeSkills()`
+
+#### Resilient Multi-Model Runtime
+- Automatic failover across Gemini models: "gemini-3.1-flash-lite", "gemini-3.5-flash", "gemini-2.5-flash"
+  - Source: `server.ts` → `runGeminiWithFallback()`
+- Graceful degradation under quota/rate limits
+- Continuous availability without user interruption
 
 ### Secialist Skills Layer
  <br>
@@ -599,7 +607,7 @@ Golden Scenarios / Reference Database / Red-Team Prompts
 
 
 
-#### (2) Final Clinical Report
+#### (2) Meal Check Output
 
 ```text
 🔬 InflameCop Clinical Meal Audit
