@@ -117,7 +117,8 @@ for engaging and actionable health coaching
 # 5. Architecture
 ## Agent and Agent Skills Architecture
 
-<img width="1536" height="1024" alt="InflameCop Agent_Architecture" src="https://github.com/user-attachments/assets/131f169f-a785-430f-8291-0a67c2b7a3c0" />
+
+<img width="1535" height="1024" alt="ChatGPT Image Jul 3, 2026, 11_54_14 AM" src="https://github.com/user-attachments/assets/23d0242c-4dc6-417b-998c-65fb6ee4fadc" />
 
 
 ### Orchestration Layer
