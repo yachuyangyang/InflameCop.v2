@@ -1016,7 +1016,7 @@ inflame-cop/
 | **3** | **Agent Skills** | **12 reusable Agent Skills** encapsulating prompts, guardrails, MCP tools, and structured outputs. |   [Agent and Agent Skills Architecture](#agent-and-agent-skills-architecture)+`skills/` | ✅ |
 | **4** | **Security Features** | Image validation, hallucination prevention, calorie leakage protection, and Responsible AI guardrails. | [Security Architecture](#security-architecture) + [Evaluation Summary](#-evaluation-summary) + `server.ts` | ✅ |
 | **5** | **Deployability** | Production-ready web application with streaming responses, structured JSON outputs, and cloud deployment. | Live Demo | ✅ |
-| **6** | **Antigravity** | AI-assisted development workflow powered by Google Antigravity CLI for rapid prototyping and iteration. | Demo Video | ✅ |
+| **6** | **Antigravity** | InflameCop was initially prototyped using Google Antigravity, leveraging AI-assisted code generation, iterative debugging, artifact-based development, and automated project management. Development later continued in Google AI Studio Build due to Antigravity quota limits while preserving the same agentic development workflow. | Demo Video | ✅ |
 
 
 # 11. 🎓 Google AI Agents Intensive Course Alignment
