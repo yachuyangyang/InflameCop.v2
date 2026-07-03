@@ -385,18 +385,42 @@ InflameCop implements a strict **Defense-in-Depth** pipeline directly mapped to 
 <summary><b>[1] Active Input Guard (Active Defense Layer)</b></summary>
 Enforces <code>is_food: boolean</code> pre-validation at the gateway to instantly quarantine non-food uploads. 
 <b>→ Blocks Multimodal Prompt Injection and cuts 80% invalid token waste.</b>
+
+```ts
+// Active Input Guard
+if (jsonResult.is_food === "false") return HTTP_400;
+```
+
+  
 </details>
 
 <details >
 <summary><b>[2] Payload Sanitization (Egress & Sandboxing)</b></summary>
 Intercepts and vector-quarantines risky formats (<code>.svg</code>/<code>.xml</code>) into sterile 1x1 safe PNG strings before reaching the model.
 <b>→ Neutralizes XXE (XML External Entity) and Vision Engine injection vulnerabilities.</b>
+
+```ts
+// Gemini Vision does not support SVG inputs.
+// Convert SVG uploads into a safe placeholder PNG before inference.
+
+if (mimeType.includes("svg") || mimeType.includes("xml")) {
+    finalMimeType = "image/png";
+    finalImageData = SAFE_PLACEHOLDER_IMAGE;
+}
+```
+
 </details>
 
 <details >
 <summary><b>[3] Resilient Model Fallback Pool (Runtime & Observability)</b></summary>
-Wraps inference with a 5-tier Gemini matrix allowing up to 2 adaptive retries per tier.
+Wraps inference with a 3-tier Gemini matrix allowing up to 2 adaptive retries per tier.
 <b>→ Guarantees 99.9% operational uptime against API rate-limits (429) or sudden cloud outages.</b>
+
+```ts
+const executeWithFallback = async () => {
+  const models = ["gemini-3.1-flash-lite", "gemini-3.5-flash", "gemini-2.5-flash"];
+  // 3-tier Gemini matrix allowing up to 2 adaptive retries per tier...
+```
 </details>
 
 <details >
