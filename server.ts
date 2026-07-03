@@ -131,7 +131,7 @@ Always include the core skills automatically: ${JSON.stringify(coreSkills)}
 
 Return a JSON array of skill names that should be activated (e.g. ["skill-01-image-guard", "skill-02-cook-classifier", "skill-03-cop-verdict", ...]). Be selective; load only the skills directly relevant to the tags, notes, or cooking context!`;
 
-    const models = ["gemini-3.5-flash", "gemini-flash-latest", "gemini-3.1-flash-lite", "gemini-2.5-flash", "gemini-2.5-pro"];
+    const models = ["gemini-3.1-flash-lite", "gemini-3.5-flash", "gemini-2.5-flash", "gemini-2.5-pro"];
     let responseText = "";
     let lastError: any = null;
 
@@ -257,13 +257,24 @@ app.post("/api/analyze", async (req, res) => {
     // Handle SVG images (e.g. from preset buttons) since Gemini Vision API doesn't support vector models
     if (mimeType.includes("svg") || mimeType.includes("xml")) {
       finalMimeType = "image/png";
-      finalImageData = "iVBOR0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=";
+      finalImageData = "iVBOR0KGgoAAAANSUhEUgAAAIAAAACACAIAAABMXPacAAABKklEQVR4nO3RMQ0AAAjAMKQjHRk9WBUs2Wyo0QHfNQBrANYArAFYA7AGYA3AGoA1AGsA1gCsAVgDsAZgDcAagDUAawDWAKwBWAOwBmANwBqANQBrANYArAFYA7AGYA3AGoA1AGsA1gCsAVgDsAZgDcAagDUAawDWAKwBWAOwBmANwBqANQBrANYArAFYA7AGYA3AGoA1AGsA1gCsAVgDsAZgDcAagDUAawDWAKwBWAOwBmANwBqANQBrANYArAFYA7AGYA3AGoA1AGsA1gCsAVgDsAZgDcAagDUAawDWAKwBWAOwBmANwBqANQBrANYArAFYA7AGYA3AGoA1AGsA1gCsAVgDsAZgDcAagDUAawDWAKwBWAOwBmANwBqANQBrANYArAFYA7AGYA3AGoA1AGsA1gCsAVgDsAZgDcAagDUAawDWAKwBWAOwBmANwBqANQBrANYArAFYA7AGYAdIQgWhIi9a5AAAAABJRU5ErkJggg==";
+    }
+
+    // Robust base64 cleaning to prevent double quotes, newlines, or backslashes from breaking decoding
+    if (typeof finalImageData === "string") {
+      let clean = finalImageData.trim();
+      const prefixMatch = clean.match(/^data:[^;]+;base64,/i);
+      if (prefixMatch) {
+        clean = clean.substring(prefixMatch[0].length);
+      }
+      clean = clean.replace(/['"\\\s]/g, "");
+      finalImageData = clean;
     }
 
     const imagePart = {
       inlineData: {
         mimeType: finalMimeType,
-        data: finalImageData, // base64 string
+        data: finalImageData, // cleaned base64 string
       },
     };
 
@@ -338,7 +349,7 @@ app.post("/api/analyze", async (req, res) => {
     // Use resilient retry executor supporting active model fallbacks and low-latency backoff
     const executeWithFallback = async () => {
       // Robust priority model pool with ultra-resilient fallback aliases for high availability
-      const models = ["gemini-3.5-flash", "gemini-3.1-flash-lite", "gemini-2.5-flash", "gemini-1.5-flash"];
+      const models = ["gemini-3.1-flash-lite", "gemini-3.5-flash", "gemini-2.5-flash"];
       let lastError: any = null;
 
       for (const model of models) {
@@ -349,10 +360,12 @@ app.post("/api/analyze", async (req, res) => {
             console.log(`[InflameCop Server] Evaluating food using model ${model} (attempt ${attempt + 1}/${maxAttemptsForModel})...`);
             const response = await ai.models.generateContent({
               model: model,
-              contents: [
-                imagePart,
-                { text: promptText },
-              ],
+              contents: {
+                parts: [
+                  imagePart,
+                  { text: promptText },
+                ]
+              },
               config: {
                 responseMimeType: "application/json",
                 responseSchema: {
@@ -435,7 +448,7 @@ app.post("/api/analyze", async (req, res) => {
                 },
               },
             });
-            return response;
+            return { response, model };
           } catch (err: any) {
             lastError = err;
             let errStr = "";
@@ -472,12 +485,13 @@ app.post("/api/analyze", async (req, res) => {
 
     let jsonResult;
     try {
-      const response = await executeWithFallback();
+      const { response, model } = await executeWithFallback();
       const textOutput = response.text;
       if (!textOutput) {
         throw new Error("No response text returned from the Gemini API model layers.");
       }
       jsonResult = JSON.parse(textOutput.trim());
+      jsonResult.model_used = model;
     } catch (apiErr: any) {
       console.warn("[InflameCop Server] Gemini API failed or rate limited. Activating High-Fidelity Local Fallback Solver...", apiErr);
       
@@ -576,7 +590,8 @@ app.post("/api/analyze", async (req, res) => {
         police_verdict_en: verdictEn,
         police_verdict_zh: verdictZh,
         forensic_insights: insights,
-        is_fallback: true
+        is_fallback: true,
+        model_used: "High-Fidelity Local Solver"
       };
     }
 
@@ -674,7 +689,7 @@ const STATIC_INGREDIENTS: Record<string, IngredientData> = {
 // Helper function to run Gemini text generation with fallback
 async function runGeminiWithFallback(promptText: string, responseSchema?: any) {
   const ai = getGemini();
-  const models = ["gemini-3.1-flash-lite", "gemini-3.5-flash", "gemini-2.5-flash", "gemini-1.5-flash"];
+  const models = ["gemini-3.1-flash-lite", "gemini-3.5-flash", "gemini-2.5-flash"];
   let lastError = null;
 
   for (const model of models) {
@@ -690,7 +705,7 @@ async function runGeminiWithFallback(promptText: string, responseSchema?: any) {
         contents: promptText,
         config: config,
       });
-      return response;
+      return { response, model };
     } catch (err: any) {
       lastError = err;
       // Log cleanly to keep platform log checks happy
@@ -749,12 +764,13 @@ app.post("/api/mcp/ingredient_inflammation_db", async (req, res) => {
 
     let parsed;
     try {
-      const aiRes = await runGeminiWithFallback(prompt, responseSchema);
-      const text = aiRes.text;
+      const { response, model } = await runGeminiWithFallback(prompt, responseSchema);
+      const text = response.text;
       if (!text) {
         throw new Error("No text returned from Gemini for ingredient lookup.");
       }
       parsed = JSON.parse(text.trim());
+      parsed.model_used = model;
     } catch (apiErr: any) {
       console.warn("[InflameCop Server] Gemini ingredient search failed or rate limited. Activating High-Fidelity Local Fallback Solver...", apiErr);
       const isEnglish = /^[a-zA-Z\s]+$/.test(trimmedName);
@@ -921,12 +937,13 @@ app.post("/api/mcp/analyze_trend", async (req, res) => {
 
     let parsed;
     try {
-      const aiRes = await runGeminiWithFallback(promptText, trendSchema);
-      const text = aiRes.text;
+      const { response, model } = await runGeminiWithFallback(promptText, trendSchema);
+      const text = response.text;
       if (!text) {
         throw new Error("No response text returned from Gemini for trend analysis.");
       }
       parsed = JSON.parse(text.trim());
+      parsed.model_used = model;
     } catch (apiErr: any) {
       console.warn("[InflameCop Server] Gemini trend analysis failed or rate limited. Activating High-Fidelity Local Fallback Solver...", apiErr);
       
@@ -966,7 +983,8 @@ app.post("/api/mcp/analyze_trend", async (req, res) => {
         risk_level: calculatedRiskLevel,
         top_anti_inflammatory_foods: ["Extra Virgin Olive Oil", "Okra / Natto", "Sashimi / Salmon"],
         top_pro_inflammatory_foods: ["High-Temp Fried Chicken", "Refined Sugar", "Oxidized Seed Oils"],
-        is_fallback: true
+        is_fallback: true,
+        model_used: "High-Fidelity Local Solver"
       };
     }
     

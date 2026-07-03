@@ -15,7 +15,7 @@ export const PRESETS: PresetMeal[] = [
   {
     id: "preset_fried_chicken",
     name_en: "Night Market Fried Chicken & Fries",
-    name_zh: "夜市鹽酥雞與炸薯條",
+    name_zh: "",
     isHomeCooked: false,
     notes: "Late night craving from a street stall.",
     emoji: "🍗",
@@ -26,7 +26,7 @@ export const PRESETS: PresetMeal[] = [
   {
     id: "preset_salmon_salad",
     name_en: "Okra, Natto & Egg Anti-Inflame Bowl",
-    name_zh: "納豆秋葵溫泉蛋養腸黏膜碗",
+    name_zh: "",
     isHomeCooked: true,
     notes: "[🏠 Home Cooked with Good Oils] Okra, natto, garlic, wild yam, pasture egg yolk.",
     emoji: "🥗",
@@ -37,7 +37,7 @@ export const PRESETS: PresetMeal[] = [
   {
     id: "preset_grilled_salmon",
     name_en: "Grilled Salmon with Veggies & Olive Oil",
-    name_zh: "香煎野生鮭魚與冷壓橄欖油時蔬",
+    name_zh: "",
     isHomeCooked: true,
     notes: "[🏠 Home Cooked with Good Oils] Wild coho salmon, seasonal broccoli, and high-quality extra virgin olive oil cooked under light heat.",
     emoji: "🐟",

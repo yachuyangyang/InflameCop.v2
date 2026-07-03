@@ -19,7 +19,8 @@ import {
   Activity,
   Plus,
   Sparkles,
-  Zap
+  Zap,
+  Compass
 } from "lucide-react";
 import { InflameVerdict } from "./types";
 import { ActiveVerdictView } from "./components/ActiveVerdictView";
@@ -465,7 +466,7 @@ export default function App() {
     } else if (riskLevel === "Medium") {
       return `Not bad bestie, but we are definitely living on the **edge of inflammation**! 💀 With an average score of **${avgInflammation}/100**, it's giving balanced but slightly chaotic energy. Let's swap those sneaky triggers and stay locked in!`;
     } else {
-      return `Slay! You are literally a **mitochondrial goddess** right now! 👑 With an average inflammation score of **${avgInflammation}/100**, this is pure main-character energy. Flawless victory, keep shining!`;
+      return `Slay! You are literally a **mitochondrial goddess** right now! 👑 With an average inflammation score of **${avgInflammation}/100**, this is pure main-character energy, keep shining!`;
     }
   };
 
@@ -475,13 +476,10 @@ export default function App() {
     
     const createItem = (
       daysAgo: number, 
-      nameZh: string, 
       nameEn: string, 
       isHome: boolean, 
       score: number, 
-      keyNutrientsZh: string[], 
       keyNutrientsEn: string[], 
-      verdictZh: string, 
       verdictEn: string, 
       insights: any[], 
       img: string
@@ -500,14 +498,14 @@ export default function App() {
         verdict: {
           is_food: true,
           food_name_en: nameEn,
-          food_name_zh: nameZh,
+          food_name_zh: "",
           context_detected: isHome ? "Home-Cooked" : "Out-of-Home/Restaurant",
           inflammation_status: status,
           anti_inflammatory_score: score,
           key_nutrients_detected_en: keyNutrientsEn,
-          key_nutrients_detected_zh: keyNutrientsZh,
+          key_nutrients_detected_zh: [],
           police_verdict_en: verdictEn,
-          police_verdict_zh: verdictZh,
+          police_verdict_zh: "",
           forensic_insights: insights
         },
         active_skills: ["skill-02-cook-classifier", "skill-06-seed-oil-analyst", "skill-07-gut-mucosal-shield"]
@@ -518,13 +516,10 @@ export default function App() {
       // Healthy May (75-85 days ago)
       createItem(
         82,
-        "納豆秋葵溫泉蛋養腸黏膜碗",
         "Okra, Natto & Egg Anti-Inflame Bowl",
         true,
         88,
-        ["秋葵黏蛋白", "納豆激酶", "優質卵磷脂", "膳食纖維"],
         ["Okra Mucin", "Nattokinase", "Lecithin", "Dietary Fiber"],
-        "太頂了，老鐵！你的腸胃屏障正在被黏液蛋白溫柔地擁抱著。這絕對是一場無懈可擊的黏膜修復勝仗！",
         "Pure excellence, bestie! Your gut lining is living its absolute best life. This is what we call a flawless victory!",
         [
           { title: "Gut Mucosal Shielding", description: "Mucilage from okra provides highly soothing, soluble prebiotic matrix shielding your gut epithelial lining." },
@@ -534,13 +529,10 @@ export default function App() {
       ),
       createItem(
         78,
-        "香煎野生鮭魚與冷壓橄欖油時蔬",
         "Grilled Salmon with Veggies & Olive Oil",
         true,
         92,
-        ["Omega-3 脂肪酸", "單元不飽和脂肪酸 (油酸)", "多酚類", "蘿蔔硫素"],
         ["Omega-3 Fatty Acids", "Oleic Acid", "Polyphenols", "Sulforaphane"],
-        "直接封神！你簡直是線粒體維護界的天花板！這個野生鮭魚的 Omega-3 正源源不絕地撲滅你細胞內的微小火苗！",
         "Slay! You are literally a mitochondrial goddess right now! Absolute main-character energy, keep shining!",
         [
           { title: "Membrane Fluidity Optimization", description: "Marine Omega-3 fatty acids integrate directly into cellular lipid bilayers, lowering systemic oxidability." },
@@ -550,13 +542,10 @@ export default function App() {
       ),
       createItem(
         65,
-        "鮮蔬玉米番茄堅果沙拉",
         "Fresh Salad with Corn, Tomato & Nuts",
         true,
         82,
-        ["茄紅素", "維生素 E", "植物多酚", "膳食纖維"],
         ["Lycopene", "Vitamin E", "Phytonutrients", "Fiber Matrix"],
-        "太讚了！滿滿的抗氧化植物化學因子，正在強力中和身體內的自由基，這是一餐乾淨又無負擔的細胞洗禮！",
         "Excellent choice! Heavy phytonutrient profile neutralizing oxidation pathways.",
         [
           { title: "Lycopene Cell Protection", description: "Lycopene offers targeted protection against LDL oxidation, defending vascular health." },
@@ -568,13 +557,10 @@ export default function App() {
       // Wild Junk-food June (35-45 days ago)
       createItem(
         45,
-        "夜市鹽酥雞與炸薯條",
         "Night Market Fried Chicken & Fries",
         false,
         18,
-        ["高溫裂解植物油", "糖化終產物 (AGEs)", "反式脂肪酸"],
         ["Oxidized Seed Oils", "Advanced Glycation End-products", "Trans Fats"],
-        "完蛋了老鐵！你的細胞正在默默流淚，這簡直是種子油與高溫油炸的雙重地獄打擊！趕緊來杯冷壓橄欖油和水救火吧！",
         "Oh my god bestie, your cells are low-key screaming for help! We need a serious seed-oil intervention, like, yesterday.",
         [
           { title: "Lipid Peroxidation Alert", description: "Deep-fried industrial seed oils degrade into highly toxic acrolein and lipid aldehydes, damaging membrane stability." },
@@ -584,13 +570,10 @@ export default function App() {
       ),
       createItem(
         38,
-        "炸魚漢堡",
         "Fried Fish Burger",
         false,
         25,
-        ["反式脂肪", "高溫精煉大豆油", "精緻白麵粉", "高果糖糖漿"],
         ["Trans Fats", "Oxidized Soy Oil", "Refined Wheat Flour", "High-Fructose Corn Syrup"],
-        "這波操作真的大可不必，老鐵！這個高度加工的漢堡直接拉響了你線粒體屏障的紅色警戒！",
         "This is giving major red flag energy bestie, we gotta save your mitochondrial barrier before it sends a full-on distress flare.",
         [
           { title: "Vascular Endothelial Stress", description: "Refined carbs coupled with rancid deep-fry fats generate acute oxidative stress inside vascular walls." },
@@ -600,13 +583,10 @@ export default function App() {
       ),
       createItem(
         28,
-        "蒲燒鰻魚飯",
         "Kabayaki Eel Rice (Unadon)",
         false,
         45,
-        ["糖化醬汁", "高升糖白米飯", "Omega-3 脂肪酸 (部分高溫流失)"],
         ["Caramelized Glaze", "High-Glycemic Rice", "Heat-Degraded Omega-3"],
-        "看起來精緻但暗藏玄機！濃郁的甜醬汁是糖化終產物 AGEs 的溫床。下次請搭配一點綠色蔬菜來延緩升糖吧！",
         "It's giving 'balanced but slightly chaotic' energy. We're keeping it together, but let's level up those clean fats!",
         [
           { title: "Glycated Matrix Load", description: "Slow-baked sticky sweet sauce promotes advanced glycation in proteins." },
@@ -618,13 +598,10 @@ export default function App() {
       // Moderate/Healing late June (8-15 days ago)
       createItem(
         12,
-        "夜市鹽酥雞與炸薯條",
         "Night Market Fried Chicken & Fries",
         false,
         20,
-        ["高溫裂解植物油", "糖化終產物 (AGEs)", "反式脂肪酸"],
         ["Oxidized Seed Oils", "Advanced Glycation End-products", "Trans Fats"],
-        "老鐵，夜市的香味很誘人，但高溫重複使用的油品簡直是自由基炸彈！答應我，下次吃完一定要補充足夠的維生素 C 和綠茶多酚好嗎？",
         "Your cells are screaming for help under this oil storm! Drink plenty of water and load up on fresh berries to counteract.",
         [
           { title: "Industrial Omega-6 Infiltration", description: "Frequent consumption of street stall seed oils completely skew your cellular Omega-6 to Omega-3 ratio, driving low-grade chronic inflammation." }
@@ -633,13 +610,10 @@ export default function App() {
       ),
       createItem(
         8,
-        "烤全魚佐馬鈴薯與番茄",
         "Grilled Whole Fish with Potatoes & Tomatoes",
         false,
         72,
-        ["優質魚類蛋白質", "硒", "單元不飽和脂肪 (橄欖油)", "鉀離子"],
         ["Astaxanthin", "Selenium", "Olive Oleic Acid", "Potassium Matrix"],
-        "算你過關，老鐵！烤全魚提供了優質的微量元素與 Omega-3，如果能讓店家少放點沙拉油就完美了！",
         "Not bad bestie, but we are definitely living on the edge of inflammation! Let's swap those sneaky triggers and stay locked in.",
         [
           { title: "Oxidative Balance Control", description: "Selenium and marine fatty acids offer powerful support for thyroid function and mitochondrial clearance." }
@@ -650,13 +624,10 @@ export default function App() {
       // Perfect Slay early July (1-3 days ago)
       createItem(
         3,
-        "納豆秋葵溫泉蛋養腸黏膜碗",
         "Okra, Natto & Egg Anti-Inflame Bowl",
         true,
         88,
-        ["秋葵黏蛋白", "納豆激酶", "優質卵磷脂", "膳食纖維"],
         ["Okra Mucin", "Nattokinase", "Lecithin", "Dietary Fiber"],
-        "太頂了，老鐵！你的腸胃屏障正在被黏液蛋白溫柔地擁抱著。這絕對是一場無懈可擊的黏膜修復勝仗！",
         "Pure excellence, bestie! Your gut lining is living its absolute best life. This is what we call a flawless victory!",
         [
           { title: "Gut Mucosal Shielding", description: "Mucilage from okra provides highly soothing, soluble prebiotic matrix shielding your gut epithelial lining." }
@@ -665,13 +636,10 @@ export default function App() {
       ),
       createItem(
         1,
-        "香煎野生鮭魚與冷壓橄欖油時蔬",
         "Grilled Salmon with Veggies & Olive Oil",
         true,
         92,
-        ["Omega-3 脂肪酸", "單元不飽和脂肪酸 (油酸)", "多酚類", "蘿蔔硫素"],
         ["Omega-3 Fatty Acids", "Oleic Acid", "Polyphenols", "Sulforaphane"],
-        "直接封神！你簡直是線粒體維護界的天花板！這個野生鮭魚的 Omega-3 正源源不絕地撲滅你細胞內的微小火苗！",
         "Slay! You are literally a mitochondrial goddess right now! Absolute main-character energy, keep shining!",
         [
           { title: "Membrane Fluidity Optimization", description: "Marine Omega-3 fatty acids integrate directly into cellular lipid bilayers, lowering systemic oxidability." }
@@ -680,7 +648,7 @@ export default function App() {
       )
     ];
   };
-  
+
   const loadDemoHistory = () => {
     const seeded = getSeedHistory();
     setHistory(seeded);
@@ -1816,7 +1784,7 @@ export default function App() {
                       onClick={loadDemoHistory}
                       className="text-[10px] font-bold text-orange-400 hover:text-orange-300 transition-colors bg-orange-950/15 border border-orange-900/30 px-2.5 py-1 rounded-md cursor-pointer flex items-center gap-1 hover:bg-orange-950/25 active:scale-95"
                     >
-                      ⚡ Seed 3-Month Demo Data
+                      ⚡ Populate 3-Month History
                     </button>
                   </div>
                   
@@ -1882,11 +1850,11 @@ export default function App() {
                     <p className="text-[11px] text-zinc-550 max-w-sm mx-auto">
                       The Trend Agent requires at least one local scan record to run its analysis. Perform a few scans from the Left Control Panel, or instantly load our gorgeous pre-built 3-month timeline dataset.
                     </p>
-                    <button
+                     <button
                       onClick={loadDemoHistory}
                       className="px-4 py-2 text-xs font-bold rounded-xl bg-gradient-to-r from-rose-600 to-orange-600 hover:from-rose-500 hover:to-orange-500 text-white shadow-lg transition-all cursor-pointer inline-flex items-center gap-1.5"
                     >
-                      ⚡ Instant Seed 3-Month Demo Ledger
+                      ⚡ Populate 3-Month History Logs
                     </button>
                   </div>
                 ) : (() => {
@@ -2041,12 +2009,17 @@ export default function App() {
 
                       {/* Report Dossier card */}
                       <div className="bg-zinc-950/80 border border-zinc-850 p-5 rounded-lg space-y-4">
-                        <div className="flex items-center justify-between border-b border-zinc-850 pb-2.5">
-                          <div className="flex items-center gap-2">
-                            <FileText className="w-4 h-4 text-orange-400" />
+                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between border-b border-zinc-850 pb-2.5 gap-2">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <FileText className="w-4 h-4 text-orange-400 flex-shrink-0" />
                             <h4 className="text-xs font-bold text-zinc-100 uppercase tracking-wide">
                               Report Dossier • Elite Analytics Synthesis
                             </h4>
+                            {trendData && !trendLoading && trendData.model_used && (
+                              <span className="text-[10px] bg-indigo-950/50 text-indigo-300 border border-indigo-900/50 px-2 py-0.5 rounded font-mono font-semibold flex items-center gap-1" title="The specific AI model that compiled this report.">
+                                🤖 {trendData.model_used}
+                              </span>
+                            )}
                           </div>
                           
                           {trendData && !trendLoading && (
@@ -2113,95 +2086,363 @@ export default function App() {
             )}
 
             {activeTab === "ingredient" && (
-              <div className="bg-zinc-900/60 rounded-xl p-5 min-h-[450px] space-y-6 animate-fade-in">
-
-                <div className="bg-zinc-950 border border-zinc-850 rounded-lg p-5 space-y-4">
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={ingredientSearchText}
-                      onChange={(e) => setIngredientSearchText(e.target.value)}
-                      placeholder="Enter an ingredient, e.g., Green Tea, Soy Oil, Ghee..."
-                      className="flex-1 bg-zinc-900 border border-zinc-800 rounded px-3 py-1.5 text-xs text-white focus:outline-none focus:border-orange-500 font-sans"
-                      onKeyDown={(e) => e.key === "Enter" && inspectIngredient()}
-                    />
-                    <button
-                      onClick={() => inspectIngredient()}
-                      disabled={ingredientLoading || !ingredientSearchText.trim()}
-                      className="bg-orange-650 hover:bg-orange-600 disabled:bg-zinc-900 disabled:border-zinc-850 disabled:text-zinc-650 text-white font-bold text-xs py-1.5 px-4 rounded border border-orange-500 disabled:border-zinc-800 transition-colors cursor-pointer"
-                    >
-                      {ingredientLoading ? "Inspecting..." : "Search"}
-                    </button>
-                  </div>
-
-                  <div className="flex flex-wrap gap-1.5">
-                    <span className="text-[10px] text-zinc-500 self-center mr-1">Quick Select:</span>
-                    {["Okra", "Natto", "Soybean Oil", "Refined Sugar", "Salmon", "Fried Chicken"].map((tag) => (
-                      <button
-                        key={tag}
-                        onClick={() => {
-                          setIngredientSearchText(tag);
-                          inspectIngredient(tag);
-                        }}
-                        className="px-2 py-0.5 rounded text-[10px] bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-orange-400 transition-all font-sans cursor-pointer"
-                      >
-                        {tag}
-                      </button>
-                    ))}
-                  </div>
-
-                  {ingredientLoading && (
-                    <div className="py-4 text-center">
-                      <div className="h-5 w-5 border border-zinc-800 border-t-orange-500 rounded-full animate-spin mx-auto" />
-                      <span className="text-[10px] text-orange-400 font-mono mt-2 block animate-pulse">
-                        CALLING MCP TOOL: ingredient_inflammation_db...
-                      </span>
+              <div className="space-y-6 animate-fade-in">
+                {/* Visual Header Banner */}
+                <div className="bg-zinc-900/40 border border-zinc-900 rounded-xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2">
+                      <Sparkles className="w-4 h-4 text-orange-400" />
+                      <h3 className="text-sm font-bold text-zinc-200 tracking-wide font-sans">
+                        Gut Bio-Active & Ingredient Auditor
+                      </h3>
                     </div>
-                  )}
+                    <p className="text-xs text-zinc-400 font-sans">
+                      Verify cellular inflammatory profiles, lipid oxidation thresholds, and direct microbiome prebiotic activity.
+                    </p>
+                  </div>
+                  <div className="hidden sm:flex items-center gap-4 text-right">
+                    <div className="p-2 bg-emerald-950/20 border border-emerald-900/40 rounded-lg">
+                      <span className="block text-[9px] text-zinc-500 uppercase font-mono font-bold">Database Coverage</span>
+                      <span className="text-xs font-bold text-emerald-400 font-sans">100% Bio-actives</span>
+                    </div>
+                  </div>
+                </div>
 
-                  {ingredientError && (
-                    <p className="text-xs text-rose-400 font-sans">{ingredientError}</p>
-                  )}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                  {/* Left Column: Explorer Board */}
+                  <div className="lg:col-span-5 space-y-5">
+                    {/* Search & Inputs */}
+                    <div className="bg-zinc-900/60 rounded-xl p-5 border border-zinc-850/60 space-y-4">
+                      <label className="block text-xs font-mono text-zinc-400 uppercase tracking-wider font-semibold">
+                        Search Ingredient Profile
+                      </label>
+                      <div className="relative flex gap-2">
+                        <div className="relative flex-1">
+                          <span className="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-zinc-500">
+                            <Search className="w-3.5 h-3.5" />
+                          </span>
+                          <input
+                            type="text"
+                            value={ingredientSearchText}
+                            onChange={(e) => setIngredientSearchText(e.target.value)}
+                            placeholder="Type an ingredient (e.g. Okra, Soybean Oil)..."
+                            className="w-full bg-zinc-950 border border-zinc-800 hover:border-zinc-750 focus:border-orange-500 rounded-lg pl-8 pr-3 py-2 text-xs text-white focus:outline-hidden font-sans transition-all"
+                            onKeyDown={(e) => e.key === "Enter" && inspectIngredient()}
+                          />
+                        </div>
+                        <button
+                          onClick={() => inspectIngredient()}
+                          disabled={ingredientLoading || !ingredientSearchText.trim()}
+                          className="bg-orange-600 hover:bg-orange-500 disabled:bg-zinc-900 disabled:border-zinc-850 disabled:text-zinc-650 text-white font-bold text-xs py-2 px-4 rounded-lg border border-orange-500/30 disabled:border-zinc-800 transition-all cursor-pointer flex items-center gap-1.5 active:scale-95"
+                        >
+                          {ingredientLoading ? (
+                            <RefreshCw className="w-3 h-3 animate-spin" />
+                          ) : (
+                            "Inspect"
+                          )}
+                        </button>
+                      </div>
 
-                  {ingredientResult && ingredientResult.success && (
-                    <div className="p-4 bg-zinc-900/60 rounded border border-zinc-850 flex items-start gap-4 animate-fade-in">
-                      <div className="text-center flex-shrink-0">
-                        <span className="text-[9px] text-zinc-500 block uppercase font-mono">Stress Score</span>
-                        <span className={`text-2xl font-black font-mono ${
-                          ingredientResult.data.inflammation_score >= 56 
-                            ? "text-rose-400" 
-                            : ingredientResult.data.inflammation_score >= 21 
-                            ? "text-orange-400" 
-                            : "text-emerald-400"
-                        }`}>
-                          {ingredientResult.data.inflammation_score}
+                      {/* Organized Bento Category Quick-select Grid */}
+                      <div className="space-y-4 pt-1.5">
+                        {/* Anti-Inflammatory Superstars */}
+                        <div className="space-y-1.5">
+                          <span className="block text-[9px] font-mono text-emerald-400 uppercase tracking-wider font-bold flex items-center gap-1.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                            🌱 Gut Healing & Anti-Inflammatory
+                          </span>
+                          <div className="flex flex-wrap gap-1.5">
+                            {[
+                              { label: "Turmeric", value: "Turmeric" },
+                              { label: "Natto", value: "Natto" },
+                              { label: "Okra", value: "Okra" },
+                              { label: "Salmon", value: "Salmon" },
+                              { label: "Olive Oil", value: "Olive Oil" },
+                              { label: "Green Tea", value: "Green Tea" },
+                              { label: "Avocado", value: "Avocado" },
+                              { label: "Ginger", value: "Ginger" },
+                              { label: "Garlic", value: "Garlic" },
+                              { label: "Blueberry", value: "Blueberry" }
+                            ].map((tag) => (
+                              <button
+                                key={tag.value}
+                                onClick={() => {
+                                  setIngredientSearchText(tag.value);
+                                  inspectIngredient(tag.value);
+                                }}
+                                className={`px-2 py-1 rounded-md text-[10px] bg-emerald-950/15 hover:bg-emerald-950/30 border border-emerald-900/30 text-emerald-400 hover:text-emerald-200 hover:border-emerald-700 transition-all font-sans font-semibold cursor-pointer flex items-center gap-1 active:scale-95 ${
+                                  ingredientSearchText.toLowerCase() === tag.value.toLowerCase() ? "ring-1 ring-emerald-500 bg-emerald-950/40 border-emerald-600 text-emerald-100" : ""
+                                }`}
+                              >
+                                {tag.label}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Pro-Inflammatory Hazards */}
+                        <div className="space-y-1.5 pt-1">
+                          <span className="block text-[9px] font-mono text-rose-400 uppercase tracking-wider font-bold flex items-center gap-1.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span>
+                            🔥 Inflammatory Triggers (Oxidative / AGEs)
+                          </span>
+                          <div className="flex flex-wrap gap-1.5">
+                            {[
+                              { label: "Soybean Oil", value: "Soybean Oil" },
+                              { label: "Refined Sugar", value: "Refined Sugar" },
+                              { label: "Sausage", value: "Sausage" },
+                              { label: "White Bread", value: "White Bread" },
+                              { label: "Fried Chicken", value: "Fried Chicken" },
+                              { label: "Instant Noodles", value: "Instant Noodles" }
+                            ].map((tag) => (
+                              <button
+                                key={tag.value}
+                                onClick={() => {
+                                  setIngredientSearchText(tag.value);
+                                  inspectIngredient(tag.value);
+                                }}
+                                className={`px-2 py-1 rounded-md text-[10px] bg-rose-950/15 hover:bg-rose-950/30 border border-rose-900/30 text-rose-400 hover:text-rose-200 hover:border-rose-700 transition-all font-sans font-semibold cursor-pointer flex items-center gap-1 active:scale-95 ${
+                                  ingredientSearchText.toLowerCase() === tag.value.toLowerCase() ? "ring-1 ring-rose-500 bg-rose-950/40 border-rose-600 text-rose-100" : ""
+                                }`}
+                              >
+                                {tag.label}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Bio-metrics Indicator Widget */}
+                    <div className="bg-zinc-900/30 border border-zinc-900 rounded-xl p-4 space-y-3">
+                      <div className="flex items-center gap-2">
+                        <Activity className="w-3.5 h-3.5 text-zinc-400 animate-pulse" />
+                        <span className="text-[10px] uppercase font-mono font-bold tracking-wider text-zinc-400">
+                          Intestinal Integrity Metrics
                         </span>
                       </div>
-                      
-                      <div className="min-w-0 space-y-1">
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold text-zinc-200 font-sans">
-                            {ingredientResult.data.ingredient}
-                          </span>
-                          <span className={`px-1.5 py-0.5 rounded text-[8px] font-bold ${
-                            ingredientResult.data.category === 'Pro-inflammatory' 
-                              ? 'bg-rose-950/40 text-rose-400 border border-rose-900/40' 
-                              : ingredientResult.data.category === 'Anti-inflammatory' 
-                              ? 'bg-emerald-950/40 text-emerald-400 border border-emerald-900/40' 
-                              : 'bg-zinc-900 text-zinc-400 border border-zinc-800'
-                          }`}>
-                            {ingredientResult.data.category === 'Pro-inflammatory' ? '🔥 Pro-inflammatory' : ingredientResult.data.category === 'Anti-inflammatory' ? '🌱 Anti-inflammatory' : '⚪ Neutral'}
-                          </span>
-                          <span className="text-[8px] text-zinc-550 font-mono italic">
-                            Source: {ingredientResult.source}
-                          </span>
+                      <div className="grid grid-cols-2 gap-3 text-zinc-500 font-mono text-[9px] leading-relaxed">
+                        <div className="bg-zinc-950/40 border border-zinc-900/60 p-2.5 rounded-lg space-y-1">
+                          <span className="text-zinc-400 font-semibold block">Prebiotic Precursors</span>
+                          <span className="text-emerald-400 font-bold block text-xs">Akkermansia Food</span>
+                          <span className="text-zinc-500">Stimulates protective mucin secretion and fuels enterocyte defense.</span>
                         </div>
-                        <p className="text-xs text-zinc-300 font-sans leading-relaxed">
-                          {ingredientResult.data.reason}
-                        </p>
+                        <div className="bg-zinc-950/40 border border-zinc-900/60 p-2.5 rounded-lg space-y-1">
+                          <span className="text-zinc-400 font-semibold block">Seed Oil Oxidation</span>
+                          <span className="text-rose-400 font-bold block text-xs">Lipid Peroxidation</span>
+                          <span className="text-zinc-500">Triggers cellular oxidative stress and compromises mitochondrial walls.</span>
+                        </div>
                       </div>
                     </div>
-                  )}
+                  </div>
+
+                  {/* Right Column: Beautiful Glowing Audit Display Screen */}
+                  <div className="lg:col-span-7 flex flex-col h-full">
+                    {ingredientLoading ? (
+                      <div className="flex-1 min-h-[350px] bg-zinc-900/60 border border-zinc-850/60 rounded-xl p-8 flex flex-col items-center justify-center space-y-4">
+                        <div className="relative">
+                          <div className="h-10 w-10 border border-zinc-800 border-t-orange-500 rounded-full animate-spin" />
+                          <Activity className="w-4 h-4 text-orange-400 absolute inset-0 m-auto animate-pulse" />
+                        </div>
+                        <div className="space-y-1.5 text-center">
+                          <h4 className="text-xs font-bold text-zinc-300 font-sans">Evaluating Bio-active Profile</h4>
+                          <p className="text-[10px] text-orange-400 font-mono animate-pulse uppercase tracking-widest">
+                            Analyzing cellular pathways and prebiotic impact...
+                          </p>
+                        </div>
+                      </div>
+                    ) : ingredientError ? (
+                      <div className="flex-1 min-h-[350px] bg-zinc-900/60 border border-zinc-850/60 rounded-xl p-8 flex flex-col items-center justify-center text-center space-y-3">
+                        <Info className="w-8 h-8 text-rose-500" />
+                        <h4 className="text-xs font-bold text-zinc-300 font-sans">Audit Analysis Error</h4>
+                        <p className="text-xs text-rose-400 font-mono max-w-sm">{ingredientError}</p>
+                      </div>
+                    ) : ingredientResult && ingredientResult.success ? (() => {
+                      const score = ingredientResult.data.inflammation_score;
+                      const isHigh = score >= 56;
+                      const isMid = score >= 21 && score < 56;
+                      
+                      // Dynamic intelligent substitutes lookup based on matched terms
+                      let swapInfo = "";
+                      let synergyInfo = "";
+                      const nameLower = (ingredientResult.data.ingredient || "").toLowerCase();
+
+                      if (nameLower.includes("soybean") || nameLower.includes("oil")) {
+                        swapInfo = "Extra Virgin Olive Oil, Ghee (clarified butter), Avocado Oil, or Grass-fed Butter.";
+                      } else if (nameLower.includes("sugar")) {
+                        swapInfo = "Monk fruit extract, Stevia, or Raw local Honey in trace moderation.";
+                      } else if (nameLower.includes("bread") || nameLower.includes("wheat")) {
+                        swapInfo = "Authentic slow-fermented Sourdough, Almond flour flatbreads, or Lettuce wraps.";
+                      } else if (nameLower.includes("chicken") || nameLower.includes("fried")) {
+                        swapInfo = "Air-fried or convection-baked chicken dredged in arrowroot starch and brushed with Avocado oil.";
+                      } else if (nameLower.includes("sausage") || nameLower.includes("meat")) {
+                        swapInfo = "Grass-fed steak, pastured organic chicken thighs, or wild-caught sockeye salmon.";
+                      } else if (nameLower.includes("noodle")) {
+                        swapInfo = "Konjac (Shirataki) noodles, Kelp noodles, Buckwheat Soba, or zucchini ribbons.";
+                      }
+
+                      // Synergy boosters for healthy bio-actives
+                      if (nameLower.includes("turmeric")) {
+                        synergyInfo = "Pair with 1/4 tsp organic Black Pepper (piperine) to increase cellular curcumin absorption by up to 2000%.";
+                      } else if (nameLower.includes("natto")) {
+                        synergyInfo = "Consume raw and unheated with high-quality avocado fats to protect active nattokinase enzymes from stomach acid.";
+                      } else if (nameLower.includes("green tea")) {
+                        synergyInfo = "Add a generous squeeze of fresh lemon; Vitamin C significantly increases EGCG catechin bioavailability.";
+                      } else if (nameLower.includes("okra")) {
+                        synergyInfo = "Steam lightly rather than boiling to preserve mucosal water-soluble polysaccharide mucilage fibers.";
+                      } else if (nameLower.includes("salmon")) {
+                        synergyInfo = "Pair with wild rosemary and lemon to prevent oxidation of delicate high-dose Omega-3 (EPA/DHA) double bonds.";
+                      } else if (nameLower.includes("blueberry")) {
+                        synergyInfo = "Incorporate with a touch of grass-fed pasture fat (like full-fat Greek yogurt) to double absorption of anthocyanins.";
+                      } else if (nameLower.includes("olive")) {
+                        synergyInfo = "Keep strictly uncooked and drizzle fresh to preserve oleocanthal polyphenols which act as natural COX inhibitors.";
+                      } else if (nameLower.includes("garlic")) {
+                        synergyInfo = "Crush and expose to room temperature air for 10 minutes before cooking to synthesize maximum active allicin.";
+                      } else if (nameLower.includes("ginger")) {
+                        synergyInfo = "Steep raw ginger skin-on with hot water and lemon slices for an active gingerol prebiotic digestif tonic.";
+                      } else if (nameLower.includes("avocado")) {
+                        synergyInfo = "Drizzle with extra virgin olive oil and a pinch of unrefined sea salt to unlock fat-soluble carotenoids.";
+                      }
+
+                      return (
+                        <div className="flex-1 bg-zinc-900/60 border border-zinc-850/60 rounded-xl p-5 space-y-5 animate-fade-in flex flex-col justify-between">
+                          <div className="space-y-4">
+                            {/* Header details with glow indicators */}
+                            <div className="flex items-start justify-between gap-4">
+                              <div className="space-y-1">
+                                <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider ${
+                                  isHigh 
+                                    ? "bg-rose-950/45 text-rose-400 border border-rose-900/30" 
+                                    : isMid 
+                                    ? "bg-orange-950/45 text-orange-400 border border-orange-900/30" 
+                                    : "bg-emerald-950/45 text-emerald-400 border border-emerald-900/30"
+                                }`}>
+                                  {isHigh ? "🔥 Severe Inflammatory Trigger" : isMid ? "⚠️ Caution / Glycemic Stressor" : "🌱 Active Gut Shield"}
+                                </span>
+                                <h3 className="text-base font-bold text-zinc-100 font-sans tracking-tight">
+                                  {ingredientResult.data.ingredient}
+                                </h3>
+                              </div>
+
+                              <div className="text-right flex-shrink-0">
+                                <span className="text-[9px] text-zinc-500 font-mono uppercase block">Inflame Index</span>
+                                <span className={`text-3xl font-black font-mono leading-none ${
+                                  isHigh ? "text-rose-400" : isMid ? "text-orange-400" : "text-emerald-400"
+                                }`}>
+                                  {score}
+                                  <span className="text-zinc-650 text-xs font-normal">/100</span>
+                                </span>
+                              </div>
+                            </div>
+
+                            {/* Spectrum Slider bar */}
+                            <div className="space-y-2.5 bg-zinc-950/50 p-4 rounded-xl border border-zinc-900/80">
+                              <div className="flex justify-between text-[9px] font-mono text-zinc-500 font-semibold uppercase">
+                                <span>Anti-inflammatory (0)</span>
+                                <span>Neutral (50)</span>
+                                <span>Pro-inflammatory (100)</span>
+                              </div>
+                              <div className="relative h-2.5 w-full bg-gradient-to-r from-emerald-500 via-orange-400 to-rose-500 rounded-full">
+                                {/* Sliding dot positioned based on score */}
+                                <div 
+                                  className="absolute -top-1 w-4.5 h-4.5 bg-zinc-100 border border-zinc-950 rounded-full shadow-[0_0_10px_rgba(255,255,255,0.4)] flex items-center justify-center transition-all duration-500 ease-out"
+                                  style={{ left: `calc(${score}% - 9px)` }}
+                                >
+                                  <div className={`w-1.5 h-1.5 rounded-full ${isHigh ? "bg-rose-500" : isMid ? "bg-orange-500" : "bg-emerald-500"}`}></div>
+                                </div>
+                              </div>
+                            </div>
+
+                            {/* Detail Explanatory Box */}
+                            <div className="space-y-1.5">
+                              <span className="block text-[9px] font-mono text-zinc-500 uppercase tracking-wider font-semibold">
+                                Cellular Pathway Analysis
+                              </span>
+                              <p className="text-xs text-zinc-200 leading-relaxed font-sans bg-zinc-950/30 p-4 rounded-lg border border-zinc-900">
+                                {ingredientResult.data.reason}
+                              </p>
+                            </div>
+
+                            {/* Intestinal Barrier Threat or Support Rating */}
+                            <div className="p-3 bg-zinc-950/40 border border-zinc-900 rounded-lg space-y-1">
+                              <span className="text-[9px] text-zinc-500 font-mono uppercase font-semibold block">Intestinal Mucosa Vector</span>
+                              <div className="flex items-start gap-2 text-xs">
+                                {isHigh ? (
+                                  <>
+                                    <AlertTriangle className="w-4 h-4 text-rose-400 flex-shrink-0 mt-0.5" />
+                                    <span className="text-zinc-300">
+                                      <strong className="text-rose-400">Lipopolysaccharide (LPS) Risk:</strong> Feeds opportunistic proteobacteria, threatening intestinal tight junction protein integrity (occludin / zonulin).
+                                    </span>
+                                  </>
+                                ) : isMid ? (
+                                  <>
+                                    <Info className="w-4 h-4 text-orange-400 flex-shrink-0 mt-0.5" />
+                                    <span className="text-zinc-300">
+                                      <strong className="text-orange-400">Glycemic Mitigation:</strong> Pure starch or sugar profile requires fiber buffering to prevent sudden microvascular cytokine distress.
+                                    </span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <ShieldCheck className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
+                                    <span className="text-zinc-300">
+                                      <strong className="text-emerald-400">Intestinal Barrier Support:</strong> Enriches protective Akkermansia muciniphila or Bifidobacterium cultures, nourishing the protective gut mucosal lining.
+                                    </span>
+                                  </>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Dynamic Smart Swap or Synergy Section */}
+                          {(swapInfo || synergyInfo) && (
+                            <div className={`mt-4 p-4 rounded-xl border ${
+                              isHigh 
+                                ? "bg-rose-950/15 border-rose-900/30 text-rose-300" 
+                                : "bg-emerald-950/15 border-emerald-900/30 text-emerald-300"
+                            }`}>
+                              <span className="block text-[9px] font-mono uppercase tracking-wider font-bold mb-1">
+                                {isHigh ? "💡 Premium Gut Health Substitutes" : "🔥 Bio-availability Synergy Booster"}
+                              </span>
+                              <p className="text-xs leading-relaxed font-sans text-zinc-300">
+                                {isHigh ? swapInfo : synergyInfo}
+                              </p>
+                            </div>
+                          )}
+
+                          {/* Footer Info */}
+                          <div className="pt-3 border-t border-zinc-900/85 flex justify-between items-center text-[10px] text-zinc-500 font-mono">
+                            <span>Verifiable Audit</span>
+                            <span>Source: {ingredientResult.source}</span>
+                          </div>
+                        </div>
+                      );
+                    })() : (
+                      /* Standby State with Stunning UI and floating visual graphics */
+                      <div className="flex-1 min-h-[350px] bg-zinc-900/60 border border-zinc-850/60 rounded-xl p-8 flex flex-col items-center justify-center text-center space-y-6 animate-fade-in">
+                        <div className="relative">
+                          {/* Pulsing glow circles in background */}
+                          <div className="absolute inset-0 bg-orange-500/10 rounded-full filter blur-xl scale-125 animate-pulse" />
+                          <div className="w-16 h-16 rounded-full bg-zinc-950 border border-zinc-800 flex items-center justify-center relative">
+                            <Compass className="w-7 h-7 text-zinc-500 animate-spin-slow" />
+                          </div>
+                        </div>
+
+                        <div className="space-y-2 max-w-sm">
+                          <h4 className="text-xs font-bold text-zinc-200 font-sans">Audit Panel Standby</h4>
+                          <p className="text-[11px] text-zinc-400 font-sans leading-relaxed">
+                            No ingredient selected for deep-dive. Enter a custom ingredient name in the search bar or select any bio-active element on the left board to run the analysis.
+                          </p>
+                        </div>
+
+                        <div className="border border-zinc-900/80 bg-zinc-950/30 p-3 rounded-lg flex items-center gap-2 max-w-xs text-left">
+                          <Zap className="w-4 h-4 text-orange-400 flex-shrink-0" />
+                          <span className="text-[10px] font-mono text-zinc-500 leading-tight">
+                            Analyses incorporate lipid oxidation potentials, glycemic stress indicators, and prebiotic microbiome fuel ratings.
+                          </span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
             )}
@@ -2332,32 +2573,6 @@ export default function App() {
                   onChange={handleFileChange}
                 />
                 <canvas ref={canvasRef} className="hidden" />
-
-                 {/* Interactive Meal Presets */}
-                <div className="mt-3.5 pt-3 border-t border-zinc-900/60 space-y-2">
-                  <span className="block text-[9px] font-mono text-zinc-500 uppercase tracking-wider">
-                    ⚡ Sample Meal Check (Only for testing & demo, does not consume quota):
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {PRESETS.map((preset) => (
-                      <button
-                        key={preset.id}
-                        type="button"
-                        onClick={() => selectPreset(preset)}
-                        className="px-2 py-1 bg-zinc-950/40 hover:bg-zinc-900 border border-zinc-900/60 hover:border-zinc-800 transition-all flex items-center gap-1.5 text-left cursor-pointer group active:scale-95 rounded-md text-[10px] text-zinc-400 hover:text-zinc-200 font-sans"
-                        title={preset.name_en}
-                      >
-                        <span className="text-sm group-hover:scale-105 transition-transform">{preset.emoji}</span>
-                        <span className="truncate max-w-[140px] font-medium tracking-wide">
-                          {preset.name_en}
-                        </span>
-                        <span className="text-[8px] text-zinc-650 font-mono">
-                          ({preset.isHomeCooked ? "Home" : "Rest."})
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
               </div>
 
               {/* Interactive Cooking Fat Toggle */}
@@ -2443,16 +2658,6 @@ export default function App() {
                       </div>
                     </div>
 
-                    {/* Info notice */}
-                    <div className="bg-emerald-950/20 border border-emerald-800/20 rounded p-2.5 text-xs text-emerald-400 font-sans flex items-start gap-2.5">
-                      <ShieldCheck className="w-4 h-4 flex-shrink-0 mt-0.5 text-emerald-500" />
-                      <div>
-                        <span className="font-semibold block">[🏠 Home Cooked Standard]</span>
-                        {homeCookedTags.includes("Seed Oil ⚠️")
-                          ? "Seed oil presence declared at home. Scoring penalty applied accordingly."
-                          : "Evaluated with clean cooking fats (olive oil, butter, avocado/coconut oil)."}
-                      </div>
-                    </div>
                   </div>
                 ) : (
                   <div className="space-y-3.5 transition-all duration-300 ease-in-out">
@@ -2496,17 +2701,6 @@ export default function App() {
                             </button>
                           );
                         })}
-                      </div>
-                    </div>
-
-                    {/* Warning notice */}
-                    <div className="bg-amber-950/20 border border-amber-900/25 rounded p-2.5 text-xs text-amber-400 font-sans flex items-start gap-2.5">
-                      <AlertTriangle className="w-4 h-4 flex-shrink-0 mt-0.5 text-orange-500" />
-                      <div>
-                        <span className="font-semibold block">[🏪 Restaurant / Diner Standard]</span>
-                        {restaurantTags.includes("Seed Oil Free 🌿") 
-                          ? "Seed oil free context declared. Evaluation parameters adjusted to credit high-quality fat sources."
-                          : "Industrial seed oils (soybean, salad, canola) are assumed. Heavy scoring penalty applied."}
                       </div>
                     </div>
                   </div>
@@ -2564,6 +2758,34 @@ export default function App() {
                     placeholder="e.g. grass-fed steak, pasture eggs, turmeric, kimchi..."
                     className="w-full text-xs bg-zinc-950 text-zinc-200 border border-zinc-850 rounded-lg p-2.5 focus:border-rose-500 focus:outline-hidden min-h-[64px] font-sans"
                   />
+                </div>
+              </div>
+
+              {/* Preconfigured meal templates placed right above the action trigger button */}
+              <div className="bg-zinc-950/45 border border-zinc-900/60 p-3 rounded-lg space-y-2">
+                <span className="block text-[10px] font-mono text-zinc-500 uppercase tracking-wider font-semibold">
+                  ⚡ Preconfigured Meal Templates:
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {PRESETS.map((preset) => {
+                    let shortName = "Meal";
+                    if (preset.id === "preset_fried_chicken") shortName = "Fried Chicken";
+                    else if (preset.id === "preset_salmon_salad") shortName = "Salad";
+                    else if (preset.id === "preset_grilled_salmon") shortName = "Salmon";
+
+                    return (
+                      <button
+                        key={preset.id}
+                        type="button"
+                        onClick={() => selectPreset(preset)}
+                        className="px-2 py-1 bg-zinc-900 hover:bg-zinc-850 border border-zinc-800 hover:border-zinc-750 transition-all flex items-center gap-1.5 cursor-pointer group active:scale-95 rounded-md text-[10px] text-zinc-400 hover:text-zinc-200 font-sans font-semibold"
+                        title={preset.name_en}
+                      >
+                        <span className="text-xs group-hover:scale-105 transition-transform">{preset.emoji}</span>
+                        <span>{shortName}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 

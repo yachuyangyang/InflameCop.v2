@@ -47,16 +47,21 @@ export const ActiveVerdictView: React.FC<ActiveVerdictViewProps> = ({
                 ⚠️ Local Engine
               </span>
             )}
+            {verdict?.model_used && (
+              <span className="text-[10px] bg-indigo-950/50 text-indigo-300 border border-indigo-900/50 px-2 py-0.5 rounded font-mono flex items-center gap-1 font-semibold" title="The specific AI model that analyzed this meal.">
+                🤖 {verdict.model_used}
+              </span>
+            )}
           </div>
           <h3 className="text-xl font-bold font-sans text-white mt-1.5">
-            {verdict?.food_name_en || verdict?.food_name_zh}
+            {verdict?.food_name_en || "Analyzed Meal"}
           </h3>
         </div>
 
         {/* Detected Context plate indicator */}
         {!(verdict?.context_detected || "Home-Cooked").includes("Home") && (
           <div className="text-right text-xs font-sans">
-            <span className="text-zinc-500 block">Cooking context</span>
+            <span className="text-zinc-550 block">Cooking context</span>
             <span className="font-bold text-amber-400 transition-colors">
               🏪 Commercial oil suspected
             </span>
@@ -90,7 +95,7 @@ export const ActiveVerdictView: React.FC<ActiveVerdictViewProps> = ({
               🚨 Forensic Verdict Report
             </h4>
             <p className="text-xs text-zinc-200 leading-relaxed font-sans">
-              {verdict?.police_verdict_en || verdict?.police_verdict_zh}
+              {verdict?.police_verdict_en || "Verdict report not available in English."}
             </p>
           </div>
         </div>
@@ -108,11 +113,11 @@ export const ActiveVerdictView: React.FC<ActiveVerdictViewProps> = ({
             </span>
             <div className="flex flex-wrap gap-1.5">
               {(() => {
-                const rawNutrients = verdict?.key_nutrients_detected_en || verdict?.key_nutrients_detected_zh;
+                const rawNutrients = verdict?.key_nutrients_detected_en;
                 const nutrients = Array.isArray(rawNutrients) ? rawNutrients : [];
                 return nutrients.map((item, i) => {
                   if (!item) return null;
-                  const isPro = item.includes("劣質") || item.includes("氧化") || item.includes("高") || item.includes("AGEs") || item.includes("Omega-6") || item.toLowerCase().includes("omega-6") || item.toLowerCase().includes("oxidized") || item.toLowerCase().includes("high") || item.toLowerCase().includes("sugar") || item.toLowerCase().includes("glycation");
+                  const isPro = item.toLowerCase().includes("omega-6") || item.toLowerCase().includes("oxidized") || item.toLowerCase().includes("high") || item.toLowerCase().includes("sugar") || item.toLowerCase().includes("glycation") || item.toLowerCase().includes("peroxid") || item.toLowerCase().includes("trans fat") || item.toLowerCase().includes("fry") || item.toLowerCase().includes("industrial");
                   return (
                     <span
                       key={i}

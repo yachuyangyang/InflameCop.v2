@@ -102,39 +102,39 @@ export const MetricRadarChart: React.FC<MetricRadarChartProps> = ({ history, tre
         strokeWidth="1.5"
       />
 
-      {/* Y-axis labels */}
+      {/* Y-axis labels: Increased font size and contrast for maximum clarity */}
       <text
         x={paddingX - 10}
-        y={paddingY + 3}
-        fill="#52525b"
-        fontSize="8"
+        y={paddingY + 4}
+        fill="#a1a1aa"
+        fontSize="11"
         textAnchor="end"
-        className="font-mono font-medium"
+        className="font-mono font-semibold"
       >
         100
       </text>
       <text
         x={paddingX - 10}
-        y={height / 2 + 3}
-        fill="#52525b"
-        fontSize="8"
+        y={height / 2 + 4}
+        fill="#a1a1aa"
+        fontSize="11"
         textAnchor="end"
-        className="font-mono font-medium"
+        className="font-mono font-semibold"
       >
         50
       </text>
       <text
         x={paddingX - 10}
-        y={height - paddingY + 3}
-        fill="#52525b"
-        fontSize="8"
+        y={height - paddingY + 4}
+        fill="#a1a1aa"
+        fontSize="11"
         textAnchor="end"
-        className="font-mono font-medium"
+        className="font-mono font-semibold"
       >
         0
       </text>
 
-      {/* Timeline X-axis Tick Marks */}
+      {/* Timeline X-axis Tick Marks: Enhanced sizing and readability */}
       {ticks.map((tick, i) => (
         <g key={i}>
           <line
@@ -147,11 +147,11 @@ export const MetricRadarChart: React.FC<MetricRadarChartProps> = ({ history, tre
           />
           <text
             x={tick.x}
-            y={height - 8}
-            fill="#71717a"
-            fontSize="7.5"
+            y={height - 5}
+            fill="#a1a1aa"
+            fontSize="11"
             textAnchor="middle"
-            className="font-mono"
+            className="font-mono font-semibold"
           >
             {tick.label}
           </text>
@@ -238,17 +238,24 @@ export const MetricRadarChart: React.FC<MetricRadarChartProps> = ({ history, tre
 
       {/* Definitions of Gradients */}
       <defs>
-        {/* Horizontal Line Gradient: High Inflammation (Red) -> Low Inflammation (Green) */}
-        <linearGradient id="line-grad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#f43f5e" />
-          <stop offset="50%" stopColor="#fb923c" />
-          <stop offset="100%" stopColor="#10b981" />
+        {/* 
+          Vertical Line Gradient: Top of the chart is high inflammation (score 100 -> red-orange),
+          middle is moderate inflammation (score 50 -> warm orange/yellow),
+          and the bottom of the chart is low inflammation/healthy (score 0 -> emerald green).
+          By turning this vertical (x1=0, y1=0, x2=0, y2=1), the line color maps directly to the Y coordinate,
+          which mathematically aligns with physiological intuition: high-peaks look red/danger, while valleys look green/safe.
+        */}
+        <linearGradient id="line-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="10%" stopColor="#f43f5e" /> {/* Danger / High Inflammation Zone */}
+          <stop offset="50%" stopColor="#fb923c" /> {/* Warning / Moderate Inflammation Zone */}
+          <stop offset="90%" stopColor="#10b981" /> {/* Safe / Low Inflammation Zone */}
         </linearGradient>
 
-        {/* Vertical Wave Fading Area Gradient */}
+        {/* Vertical Wave Fading Area Gradient matching the high-inflammation-to-low aesthetic */}
         <linearGradient id="area-grad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#fb923c" stopOpacity="0.18" />
-          <stop offset="100%" stopColor="#fb923c" stopOpacity="0.0" />
+          <stop offset="10%" stopColor="#f43f5e" stopOpacity="0.18" />
+          <stop offset="50%" stopColor="#fb923c" stopOpacity="0.08" />
+          <stop offset="95%" stopColor="#10b981" stopOpacity="0.01" />
         </linearGradient>
       </defs>
     </svg>
