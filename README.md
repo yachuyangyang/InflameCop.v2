@@ -106,11 +106,11 @@ for engaging and actionable health coaching
 |------------|----------------|----------|
 | 🧠 **Agent Architecture** | Coordinator + **12 Agent Skills** | Architecture Diagram |
 | 🧩 **Progressive Disclosure** | On-demand Skill Activation | Runtime Flow |
-| ⚡ **Agent Skills** | 12 Reusable Skill Modules | `skills/` |
+| ⚡ **Agent Skills** | 12 Reusable Skill Modules | `/skills` |
 | 🔗 **MCP-Compatible Grounding** | Local REST Knowledge Layer | `server.ts` |
 | 🛡️ **Responsible AI** | Validation + Guardrails | Evaluation + `server.ts` |
 | 📊 **Evaluation** | Golden Scenario Test Suite | Evaluation Summary |
-| 📄 **Spec-Driven Development** | SA + Skill Contracts | `/docs` |
+| 📄 **Spec-Driven Development** | SA + Skill Contracts | `/specs` |
 | 🚀 **Production Engineering** | React + Express + TypeScript | Live Demo |
 
 ---
