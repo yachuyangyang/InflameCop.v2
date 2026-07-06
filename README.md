@@ -11,7 +11,7 @@
 
 
 - 🌐 **Live Demo Web App**: https://inflamecop-414538310808.asia-east1.run.app/
-- 🎥 **Demo Video** 
+- 🎥 **Demo Video**: https://youtu.be/jHjIGKpWLL0
 - 📄 **Kaggle Writeup** 
 
 ---
