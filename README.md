@@ -12,7 +12,7 @@
 
 - 🌐 **Live Demo Web App**: https://inflamecop-414538310808.asia-east1.run.app/
 - 🎥 **Demo Video**: https://youtu.be/jHjIGKpWLL0
-- 📄 **Kaggle Writeup** 
+- 📄 **Kaggle Writeup**: https://kaggle.com/competitions/vibecoding-agents-capstone-project/writeups/new-writeup-1782371274361 
 
 ---
 
