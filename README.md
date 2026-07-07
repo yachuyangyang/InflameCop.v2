@@ -848,8 +848,9 @@ within 3 hours before sleep
 
 ## 🚀 Quick Start
 
-**⭐ Open in Google AI Studio** <br>
-🔗: https://ai.studio/apps/26eb5cbc-86a0-4baa-be75-3c7b8ef3b38b
+- 🌐 **Open Production Web App**: https://inflamecop-414538310808.asia-east1.run.app/
+
+- ⭐ **Open in Google AI Studio**: https://ai.studio/apps/26eb5cbc-86a0-4baa-be75-3c7b8ef3b38b
 
 <br>
 
