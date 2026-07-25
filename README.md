@@ -1079,7 +1079,7 @@ inflame-cop/
 | **2** | 🔧 **Tools & MCP** | 🔄 MCP-compatible tools<br>✅ Deterministic grounding<br>✅ Local tool integration |
 | **3** | 🧩 **Agent Skills** | ✅ 12 Agent Skills<br>✅ Progressive Disclosure<br>✅ Dynamic skill loading |
 | **4** | 🛡️ **Responsible AI** | ✅ Input guardrails<br>✅ Factual grounding<br>✅ Agent evaluation |
-| **5** | 📐 **Spec-Driven Development** | ✅ AGENTS.md<br>✅ PRODUCT_SPEC.md<br>✅ ARCHITECTURE_SPEC.md<br>✅ EVALUATION_SPEC.md |
+| **5** | 📐 **Spec-Driven Development** | ✅ AGENTS.md<br>✅ 12 SKILL.md |
 
 
 
