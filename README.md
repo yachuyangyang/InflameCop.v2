@@ -727,7 +727,7 @@ Recommended Countermeasures:
 
 <br>
 
-### Case 2 — Single Meal Analysis
+### Case 2 — Trend Analysis
 
 #### (1) Runtime
 
